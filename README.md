@@ -1,3 +1,188 @@
-# Achievement Tracker updates
+# Achievement Tracker (Android app)
 
-The desktop app checks `release/latest.json` here for new versions. Do not edit these files by hand.
+A standalone Android app that tracks your Steam achievements on its own. No spreadsheet, no server.
+It talks only to the official Steam Web API.
+
+## Design
+
+- **No third-party libraries.** The app has no dependencies at all: its own JSON parser, the platform's
+  `HttpURLConnection`, SQLite through Android's own classes, and Android's own views.
+- **Two layers.** `core/` is plain Java with no Android code (Steam client, update logic, JSON, models).
+  `ui/` is a thin Android layer (screens, SQLite storage, network).
+- **Tested core.** `core-tests/run.sh` compiles the core with plain `javac` and runs the tests with no
+  libraries and no network.
+
+## What it does now
+
+The screens are laid out like the mobile web page, with the same colours and themes.
+
+- **Overview:** completion ring, stat tiles (games at 100%, hours, this week, backlog), Almost there, Quick wins, a progress chart (30 days, 90 days, all), milestones, backlog status bar, recent unlocks and recently played.
+- **Retro:** your RetroAchievements games with collected, hardcore and points tiles, search, All unlocks or Hardcore only, sort (closest to 100%, A to Z, most points), and a detail page with the game's icon and screenshot, your note and the missing achievements easiest first with points. Overview's Almost there, Recent unlocks and Milestones include Retro games.
+- **Retro import:** Import my Want to Play list on the Retro tab adds those games (with their achievement counts); Update now then fills in points, pictures and missing achievements.
+- **Games:** search, status chips (Active, Idle, Backlog, Completed), sort (closest to 100%, A to Z, most hours, recently played), status pills and progress bars.
+- **Game detail:** banner, progress, your status (tap one; tap it again to go back to automatic), notes, the missing achievements easiest first with the share of players who have each, and the store page.
+- **To buy:** banner cards, search, add a game by name, import your Steam wishlist (skips games you own, keeps your Steam order), tap a card to open its store page or remove it.
+- **Options:** Steam and RetroAchievements details with test buttons, themes (Dark, Black, Light, Midnight, Forest, Mocha, Paper, Custom, Match phone), your own theme colours with red, green and blue sliders, and 16 preset accent colours (or your own), accent colour, Discord and Patreon links.
+- **Update now** re-checks only games that are new, were played since the last check, or are over 14 days stale (60 per run).
+- **Alerts:** after every update the app announces games you finished (Steam 100%, RetroAchievements completed or mastered) and goals you passed (Steam achievements, games completed, hours, games mastered, RetroAchievements points). They go to your phone as notifications and/or to a Discord channel through a webhook, each with its own on/off switch in Options > Alerts, plus test buttons. The first update only notes where you are, and goals are not judged while games are still being checked, so importing a big library does not announce old goals.
+- **Background updates:** Options > Alerts can run the update by itself every 1, 3, 6, 12 or 24 hours (Android's JobScheduler, so the phone picks the exact time and may wait to save battery). Each run checks up to 60 Steam and 40 RetroAchievements games. Alerts fire from these runs too.
+- Banners use our own image loader with a memory and disk cache. No libraries.
+- Tapping an option, status or button keeps your scroll position on that screen; switching screens starts at the top.
+
+Recent unlocks fill in as games are re-checked, because the unlock time is only saved from this version on. The progress chart fills in one point per day.
+
+## Desktop program (no row limits)
+
+`desktop/` is a separate program for Windows, Mac and Linux that works like the sheet without Google's limits. It reuses the same tested core as the phone app (Steam, RetroAchievements, alerts, Discord) and keeps everything in one file on your computer (`~/.achievement-tracker/data.json`), so it holds as many games as your memory allows (100,000 games save in under a second).
+
+- **Sidebar layout**: Profile, Steam, RetroAchievements, To buy, Statistics and Settings, with your level always visible.
+- **Steam and To buy are banner cards.** Each Steam card shows the game's banner, its title in bold, a small coloured dot for the backlog status (the same colours as the sheet) and collected / total in the top right. To buy cards show the title and, small in the corner, the app id. Use **Sort by** (any column, ascending or descending) and Search; the list only draws what is on screen, so any size stays quick. Double-click a Steam card for the game info window.
+- **Game info window**: the banner, status (change it here), collected, done, left, hours, last played and last unlock; the achievements you still need in a roomy list; and your **Notes** in a panel on the right.
+- **RetroAchievements** stays a table: click a header to sort, drag columns to reorder, hide columns from **Columns**.
+- **Settings page**: one card each for Steam, RetroAchievements, Updating, Discord, Discord look, Desktop notifications and Backlog status colours, with Test buttons, Show/hide for keys, and one **Save changes** button. The desktop program has no connection to the Google Sheet; the sheet stands on its own.
+- **Options from the sheet, built in:** the **IDLE** threshold (days, weeks or months, or never) in Updating, and a **Discord look** card: short posts, which fields show, picture or none, a colour for each kind of post, a sender picture and a role to mention on finished games.
+- **Profile**: your Steam name, picture, Steam level and join year come from the linked account (a name you type in Edit showcase wins). The main card can be **dragged by its body and resized by its right or bottom edge**; right-click it to reset. Its place is remembered.
+- **Badge pop-ups** show a large badge, how far along you are and the XP it pays.
+- **Game banners** come from Steam and RetroAchievements, download in the background and are kept in `~/.achievement-tracker/images`, so each downloads once.
+- **XP and levels**: XP from achievements, finished games, hours and RetroAchievements mastery; levels from Newcomer up.
+- **Daily challenges**: three new challenges every day, XP paid once after an update, plus a streak.
+- **Badges**: 18 built-in badges, and **New badge** lets you make your own (name, icon text, colour, what it tracks and the goal).
+- **Showcase**: pin up to 6 finished games and badges to your profile, name your profile, and **Save profile picture** writes it as a PNG.
+- **Statistics**: totals, completion spread, achievements per day, most played, closest to 100%, RetroAchievements by console.
+- **Themes and customization**: **More > Appearance** has the themes, accent swatches, your own colours, text size, row spacing and row shading, applied live.
+- **RetroAchievements cards**: the game's first in-game screenshot as the background, the game icon bottom left, the title and console beside it.
+- **Finished games** get a glowing border (gold, your accent colour, rainbow or none; pick it in Appearance). Mastered retro games are always gold.
+- **Card size slider** above each card list (remembered), and the stats for the list sit in their own bar along the bottom of the window.
+- **Profile page**: every card (profile, challenges, showcase, badges) can be dragged and resized, and they never overlap (a **Reset layout** button on the page puts them all back): the others bounce away from the side you push them on; right-click for Reset.
+- **Tab animation**: pages fade and slide in when you switch.
+- **Levels page**: your level and XP, how every kind of XP is earned, the level road from 1 to 100 with titles, every badge with its XP, and prestige. The top level is 100 (495,000 XP); at 100 you can **Prestige**: your level resets to 1 and you gain a star (Bronze, Silver, Gold, Platinum, Diamond, Mythic). Everything else you earned stays.
+- **Pictures** are saved in `~/.achievement-tracker/images` the first time, shrunk once, kept in memory and loaded in the background as soon as a list opens, so cards do not flicker while you scroll.
+- **Start-up animation:** a trophy badge draws itself (rings, cup, ribbon, a glint) while the app opens.
+- **Profile, Statistics and Levels animate** when you open them: numbers count up, bars and the level ring fill.
+- **Profile cards snap** to the page edges and to each other when you drag or resize them close, and the bounce is tighter.
+- **Steam banners** fall back to other store pictures (and the store's own page data) when a game has no standard header. **Retro cards** now fetch every game's first in-game screenshot on the next update, so the background is the screenshot, not a copy of the icon.
+- **70 built-in badges** (ladders for achievements, games finished, retro mastery, hours, library size, points, levels, prestige and streaks). **The badge maker** has starter ideas, symbol and goal shortcuts, a live preview and a plain sentence of what earns it.
+- One colour picker (hue, saturation, brightness) everywhere, and a larger Appearance window.
+- **Notifications**: finished games, goals, each unlock, and level ups / badges / challenges can each be turned on separately for Discord and desktop notifications.
+- **Import library** (Steam page) adds every game you own straight away, without waiting for each one to be checked; **Import Want to Play** (RetroAchievements page) adds your Want to Play list. Both skip games already in the table, and **Update now** then fills in achievements, points and pictures. They are also in the **More** menu.
+- A totals line along the bottom, like the sheet's totals row.
+- **Update now** has no 60-game cap: it keeps going until every game is checked. It can also update by itself every N minutes while open.
+- **Export table as CSV** saves the current table for Excel or Google Sheets.
+
+The phone app does not have the profile, badges, statistics and showcase screens yet; the shared code behind them (`Xp`, `Challenges`, `Badges`, `Showcase`, `Stats`) is already in `core`.
+
+To run it you need Java 17 or newer (free from adoptium.net). Double-click `desktop/run.bat` (Windows) or run `desktop/run.sh`. To rebuild after changing the code run `sh desktop/build.sh`. Settings are in the program (Steam key and ID, RetroAchievements, Discord).
+
+## Google Sheet connection
+
+The Apps Script link method is gone: the sheet script no longer has an app connection. The service account method below still works.
+
+Optional. The app can read and write your Achievement Tracker sheet directly, with no Apps Script in between. It signs in as a Google *service account* (a robot account you create), using only Java's own crypto and the Sheets API over HTTPS.
+
+Setup, once:
+1. In the [Google Cloud console](https://console.cloud.google.com) create a project and enable the **Google Sheets API**.
+2. Create a **service account**, then add a **JSON key** to it and download the file.
+3. Open your sheet, click Share, and give the service account's email (it ends in `.iam.gserviceaccount.com`) **Editor** access.
+4. In the app, Options > Google Sheet: paste the sheet link, check the tab names (STEAM and RETRO by default), paste the whole key file, then **Save and test**.
+
+**Pull from sheet** brings in: statuses (kept only where they differ from the app's automatic status), games only the sheet knows about such as Family Sharing games (matched by APPID, so rows without one are skipped), your RETRO tab (each row is matched by its GAME ID first, then by name to a retro game the app already has; rows with neither are skipped and reported), and the GAMES TO BUY list. Achievement numbers from the sheet are used only for games the app has not checked itself.
+
+**Push to sheet** writes the statuses you set in the app into BACKLOG STATUS, and adds buy-list games the sheet does not have to the end of GAMES TO BUY (and BUY APPID if present). It never changes achievement counts or other columns.
+
+The key is stored in the app's private storage on the phone (backups are off). Anyone with the key can edit sheets shared with that service account, so share only the one sheet and keep the file private.
+
+## Roadmap
+
+- Nothing planned. Ideas: per-achievement unlock posts, a home screen widget.
+
+## Building
+
+Push to GitHub. The "Build APK" workflow runs the core tests, builds the debug APK and uploads it as an
+artifact named `AchievementTracker-debug-apk` (Actions tab, open the run, download at the bottom).
+Install the APK on your phone (allow installing from unknown sources).
+
+Locally, with Android Studio or the Android SDK and Gradle 8.7: `gradle assembleDebug`.
+
+## Status
+
+The core is tested. The Android screens have not been compiled or run yet; the first build may need fixes.
+
+## Desktop: recent additions
+
+- **Grid / list toggle** on the Steam, Retro and To buy pages.
+- **Showcase editor** and a tidier showcase card; the startup animation has curved ribbon text.
+- **More statistics**: an "Over time" line chart (30 days / 90 days / all time) for Steam achievements, games finished, hours, Retro achievements and Retro points, a daily activity heatmap, backlog status bars, and the rarest / easiest achievements you still need. The chart fills in from the daily snapshots the app records, so it grows as you use it.
+
+### Desktop: badges and Discord (Batch 3)
+
+- **Badges follow the sheet's goals.** Achievements 100 to 25,000, hours 100 to 10,000, games finished 1 to 500, retro mastered 1 to 100, retro points 1,000 to 100,000, plus games owned, levels, prestige and daily-challenge streaks. Your own badges are kept. Every badge you earn also posts like a goal post.
+- **Discord posts, one by one** (Settings): a title, colour and role to mention for each kind of post, with a "Send sample" button. Titles can use `{game} {done} {total} {pct} {name} {console}`.
+- **New posts** (all off until you switch them on under "Post when"): rare achievements (you choose what counts as rare, default 5% of players), a weekly summary on the day you choose, and a warning when an update runs into trouble (at most one every six hours).
+
+### Desktop: everything in one window
+
+Badge details and the badge maker, the showcase editor, appearance, game details, colour pickers, messages, questions and "save as" all open as a card inside the main window instead of a separate pop-up. Saving a file asks for a folder and a name inside the window (the Downloads folder is the default).
+
+### Desktop: settings cards, tab pause, trophies
+
+- **Settings** opens as a grid of cards (Steam, RetroAchievements, Updating, Discord, Notifications, Backlog colours, Look and feel). Click one to open it inside the window; "All settings" goes back. Save changes and Revert stay at the bottom.
+- **Tab switching** waits for the running animation to finish plus a pause (default 250 ms, 0 to 1000 ms under Look and feel) so animations no longer overlap.
+- **Prestige trophies** on the Levels page use the six trophy pictures (`desktop/res/prestige1..6.png`, cut from your sheet with the black background removed); tiers you have not reached are greyed out. Your trophy also shows next to your name on the profile.
+- **Level titles** each have a small emblem drawn in code (Newcomer to Immortal), on the level road, the sidebar level card and the profile.
+
+### Desktop: Steam Store prices (Batch 4)
+
+- The **To buy** cards show the current Steam Store price, the percent off when a game is on sale, and a "LOWEST SEEN" mark when it is at the lowest price the program has seen. Press **Check prices** to read them now; they are also read automatically every few hours after an update.
+- Steam does not publish a game's all-time low, and SteamDB has no public interface, so "lowest seen" starts counting from the first time the program read the price (so it needs at least two readings before it will call something the lowest).
+- Prices use your store country (Settings > Updating > Store country, two letters like `ca` or `us`). Sale posts (a game going on sale or hitting a new low) are off until you switch on "To buy games on sale..." under Discord or Notifications. Games added by name only have no price.
+- The price columns (Price, Discount, Lowest seen) can be sorted like any other.
+
+### Desktop: Batch 5a (navigation and safety)
+
+- **Ctrl+K** opens quick jump: type part of a name and press Enter to open that Steam / RetroAchievements game or go to a page.
+- **Right-click a card**: open details, open its store or RetroAchievements page, copy name / app id, and remove (To buy).
+- **Compact mode** (Settings > Look and feel > Cards and shortcuts, then Save): smaller, tighter cards.
+- Shortcuts: Ctrl+F search, F5 or Ctrl+R update, Ctrl+1..8 pages, Ctrl+, Settings.
+- **Backup and restore** (Settings > Backup and restore): a copy of the data file is saved once a day (newest 14 kept) in `~/.achievement-tracker/backups`; Back up now, and Restore any copy (the current data is backed up first).
+
+### Desktop: Batch 5b (Highlights and extras)
+
+- **Highlights page** (new, Ctrl+2): this week (with Weekly and Yearly recap pop-ups), Goals (total achievements, games finished, hours, achievements in a week), Next to finish, Rare achievements to chase (rarest locked ones), Timeline of latest unlocks, Since your last update, Tags and Pinned games.
+- **Profile**: a Recently played row at the top (click a game for its details) and a Layout menu (Standard, Stacked, Showcase on top); dragging cards still works.
+- **Pins and tags**: right-click a Steam or To buy card for Pin to the top / Tags. Tags show on the card; type `#tag` in the search box (or click a tag on Highlights) to see only those games.
+- **Sound and confetti**: after an update, a soft sound for new achievements, a fanfare plus confetti for a finished game or level up. Both can be switched off in Settings > Look and feel > Cards, sound and shortcuts.
+- **First-run card**: with no accounts yet, a short card asks for the Steam and RetroAchievements details and starts the first update.
+- The data file is now saved on a background thread so the window never waits on the disk.
+- Not done: HowLongToBeat time-to-beat (it has no public interface), and drawing only changed cards (the lists still redraw as a whole, which is fast enough at 200+ games).
+
+### Desktop: To buy store overview
+
+- Click a To buy card (or right-click > Store overview) for a page laid out like the Steam Store: screenshot viewer with a strip of small pictures (click the big picture's left or right side to flip), header picture, description, release date, developer, publisher, platforms, genre and feature chips, Metacritic score, current price with the discount, and the lowest price seen. "Open in Steam" opens the real page.
+- The details come from Steam's public store data and are kept for 3 days, so a page you have seen opens instantly. Prices follow your store country (Settings > Updating). Games added by name only have no page.
+
+### Discord: role by name
+
+- In Settings > Discord posts, "Role to mention" now takes the role's name (several separated by commas; `everyone` and `here` also work; a role number or pasted mention still works).
+- Webhooks cannot look names up, so names need a bot: add its token and your server id under Settings > Discord, then press Check bot. The roles are read once and remembered. If a name cannot be found the post still goes out, without the ping, and the update shows why.
+
+## Cleanup, symbol fonts and sharing
+- Removed Export table as CSV and the Table rows / Alternate row shading settings.
+- Statistics list cards (most played, closest, RetroAchievements, rarest, easiest) scroll when long.
+- `Look.safe` swaps in a symbol-capable font for checkmarks and stars, which Segoe UI lacks (the blank box in the level road).
+- Open in Steam now detects Steam from several registry keys and launches `steam://store/<id>` through `cmd /c start`; falls back to the browser only when Steam is not found.
+- `desktop/windows/Make-Share-Package.bat` (copy it into the Windows build folder): makes a slim runtime with jlink, an exe that does not need Java, and `AchievementTracker-Windows.zip`. Run `Make-Share-Package.bat "path\to\launch4jc.exe"`. Not tested on Windows.
+- Closing the window asks whether to minimise to the tray or close completely (with a Remember my choice box; Settings has Ask me each time).
+- Installer: `desktop/windows/Make-Installer.bat` + `Installer.iss` (copy both, and app.ico, into the Windows build folder). jlink slim runtime, jpackage app folder, Inno Setup 6 wraps it into `AchievementTracker-Setup.exe` (per-user install, Start menu, optional desktop shortcut, uninstaller). Not tested on Windows.
+
+## In-app updates
+- Settings > About and updates: shows the version (`desktop/res/version.txt`), an Update link, "Check now" and "Install and restart". The program also checks 8 seconds after start and every 6 hours (asks first; "Later" skips that version). Turn off with the checkbox.
+- The feed is a `latest.json` over https: `{"version","jar","sha256","notes"}`. The jar is downloaded next to the running one, checked against the sha256 and for being this program, then a small script waits for the program to exit, swaps the jar and starts it again. Data is untouched.
+- Making a release: `sh desktop/release.sh 1.1.0 "https://github.com/USER/REPO/releases/download/v1.1.0/achievement-tracker.jar" "What is new"` writes `release/achievement-tracker.jar` and `release/latest.json`. Upload both to a GitHub release tagged v1.1.0. The update link is `https://github.com/USER/REPO/releases/latest/download/latest.json`; put it in `desktop/res/feed.txt` before building the installer so every install already knows it.
+- Needs the install folder to be writable (the installer's per-user default is). Core logic tested (version compare, feed parsing, sha256); download and swap tested on Linux, the Windows swap script is not tested on Windows.
+- Update feed: raw files in github.com/cu186br/achievement-tracker-desktop (release/latest.json + jar), pushed by Claude on request; feed.txt holds the link.
+
+## 1.1.0
+Sort bar (Alphabetical A to Z default, direction button works, RetroAchievements Regular/Hardcore count), accent-free search, Steam community page opens in Steam, hover highlight on cards, update pop-up at start-up, settings text fills the card, achievements-needed cards, smooth wheel scrolling everywhere, rounded pop-ups, Recently played as a movable card, taller profile card, badge grid scrolls, easier Tags dialog. New `Look.wrapped` (plain-text wrapping that always fills its width) replaces HTML labels where the width mattered.
+
+## 1.1.6
+Choosing a theme in Settings > Look and feel applies it straight away (the window restyles and you stay in Look and feel); Apply now only covers text size and the finished-games border.
