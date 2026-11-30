@@ -189,3 +189,6 @@ Choosing a theme in Settings > Look and feel applies it straight away (the windo
 
 ## 1.1.7
 Statistics > Over time has a Fill from earned dates button. It reads the unlock date of every achievement you already earned (Steam: one request per game with progress; RetroAchievements: the date and points of each one) and fills in the history before the first snapshot the program saved itself, so the charts, per-day bars, weekly gain and heat map start with your real past. Real snapshots are kept; filled values never go above the first real total; running it again replaces the earlier fill. Hours played cannot be filled (no date exists), so that chart starts at your first real snapshot. Core: `Backfill`, `Trend.save`, `History.save`, `RaClient.Detail.earnedAt`.
+
+## 1.1.8
+Fixed the in-app update on Windows ("batch file cannot be found"): the helper script is now run directly instead of through `start` with an empty title (Java re-quoted it), the retry loop no longer uses a block that froze its counter, the script is written as UTF-8 so a user name with accents works, and javaw is used so no console stays open. Because 1.1.6 and older have the bug, update once by replacing the jar by hand; later updates work in-app.
