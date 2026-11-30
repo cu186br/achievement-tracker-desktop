@@ -1,1 +1,1 @@
-{"version":"1.1.2","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"8c6c7aa3ea96f35015ff778973516e277b50c8e1ea104f68f2346a1d4547c5de","notes":"Badge pop-up has no duplicate title bar"}
+{"version":"1.1.3","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"cf58493dfe7bac6efbd6c340ebe09f8e3815c8ff114694f41c8a715e5febf048","notes":"Fixed deleting custom badges, no title strip on small pop-ups"}
