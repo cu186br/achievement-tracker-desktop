@@ -195,3 +195,6 @@ Fixed the in-app update on Windows ("batch file cannot be found"): the helper sc
 
 ## 1.1.9
 The small question and message pop-ups (including the update available one) are now sized from the real text height, so long text is no longer cut off.
+
+## 1.2.0
+Settings > Discord has a Price webhook (optional). Sale and lowest-price posts for the To buy list go to it, so they can have their own channel; empty means the main webhook, as before. The "sample" post for prices uses it too. Everything else still uses the main webhook. Core: `Discord.hookFor`.
