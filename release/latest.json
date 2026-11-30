@@ -1,1 +1,1 @@
-{"version":"1.1.3","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"cf58493dfe7bac6efbd6c340ebe09f8e3815c8ff114694f41c8a715e5febf048","notes":"Fixed deleting custom badges, no title strip on small pop-ups"}
+{"version":"1.1.4","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"e93f7275f7b6c1864b7c009f83995b24f4c93c96e29451e46365634599c8dd88","notes":"Settings cards flow into a grid"}
