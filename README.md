@@ -204,3 +204,6 @@ To buy prices always show the currency code first, then the amount (for example 
 
 ## 1.3.0
 New Favourites page (between To buy and Statistics; Ctrl+1 to Ctrl+9 now cover all nine pages). Right-click a Steam or RetroAchievements card and choose Add to favourites (or Remove from favourites). The page has a Steam and a RetroAchievements list with counts, and the same sort, search, list/grid view and card size as the other pages. Right-click menus (cards, the More menu, profile cards) are restyled: card colour, thin outline, roomy rows, soft highlight, thin dividers (`Look.popup`, `Look.menuItem`, `Look.menuSeparator`). Core: `Favourites`.
+
+## 1.3.1
+Sorting by Collected (and Hardcore on RetroAchievements) now orders games by how much of each game is done (collected over total), not by the bare count. Ties go to the game with more achievements; games with no achievements go last.
