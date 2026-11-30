@@ -192,3 +192,6 @@ Statistics > Over time has a Fill from earned dates button. It reads the unlock 
 
 ## 1.1.8
 Fixed the in-app update on Windows ("batch file cannot be found"): the helper script is now run directly instead of through `start` with an empty title (Java re-quoted it), the retry loop no longer uses a block that froze its counter, the script is written as UTF-8 so a user name with accents works, and javaw is used so no console stays open. Because 1.1.6 and older have the bug, update once by replacing the jar by hand; later updates work in-app.
+
+## 1.1.9
+The small question and message pop-ups (including the update available one) are now sized from the real text height, so long text is no longer cut off.
