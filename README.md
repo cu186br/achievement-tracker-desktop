@@ -186,3 +186,6 @@ Sort bar (Alphabetical A to Z default, direction button works, RetroAchievements
 
 ## 1.1.6
 Choosing a theme in Settings > Look and feel applies it straight away (the window restyles and you stay in Look and feel); Apply now only covers text size and the finished-games border.
+
+## 1.1.7
+Statistics > Over time has a Fill from earned dates button. It reads the unlock date of every achievement you already earned (Steam: one request per game with progress; RetroAchievements: the date and points of each one) and fills in the history before the first snapshot the program saved itself, so the charts, per-day bars, weekly gain and heat map start with your real past. Real snapshots are kept; filled values never go above the first real total; running it again replaces the earlier fill. Hours played cannot be filled (no date exists), so that chart starts at your first real snapshot. Core: `Backfill`, `Trend.save`, `History.save`, `RaClient.Detail.earnedAt`.
