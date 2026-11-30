@@ -198,3 +198,6 @@ The small question and message pop-ups (including the update available one) are 
 
 ## 1.2.0
 Settings > Discord has a Price webhook (optional). Sale and lowest-price posts for the To buy list go to it, so they can have their own channel; empty means the main webhook, as before. The "sample" post for prices uses it too. Everything else still uses the main webhook. Core: `Discord.hookFor`.
+
+## 1.2.1
+To buy prices always show the currency code first, then the amount (for example CAD 9.99), on cards, in list view and in sale posts. Text in Settings, Highlights, Levels, the Steam store page and the first-run screen now wraps instead of being cut off: tick-box labels, row labels, hints beside controls (new `check()`, `row()`, `wrap()` in SettingsPanel), and the Weekly summary / Rare means row is split in two so it fits. `Prices.Info.label()` and `Prices.tag`.

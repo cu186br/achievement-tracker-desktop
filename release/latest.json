@@ -1,1 +1,1 @@
-{"version":"1.2.0","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"6462341dd632c50a40beca42acaad0b2c59ec91f79ed17e095130eb2e1a5d31a","notes":"Separate Discord webhook for price posts"}
+{"version":"1.2.1","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"c97e28f1e4d75510cf3c3359597b67dbeafed81b97c1f281ff9fb7bd10134039","notes":"Currency code on prices, text wrapping fixes"}
