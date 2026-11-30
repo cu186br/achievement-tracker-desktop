@@ -1,1 +1,1 @@
-{"version":"1.1.4","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"e93f7275f7b6c1864b7c009f83995b24f4c93c96e29451e46365634599c8dd88","notes":"Settings cards flow into a grid"}
+{"version":"1.1.5","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"531c903b17540e7bbe7365c9d799314ed9a07c780f2372429d46021dcd1e6602","notes":"Store country drop-down; changing it refreshes prices and store pages"}
