@@ -201,3 +201,6 @@ Settings > Discord has a Price webhook (optional). Sale and lowest-price posts f
 
 ## 1.2.1
 To buy prices always show the currency code first, then the amount (for example CAD 9.99), on cards, in list view and in sale posts. Text in Settings, Highlights, Levels, the Steam store page and the first-run screen now wraps instead of being cut off: tick-box labels, row labels, hints beside controls (new `check()`, `row()`, `wrap()` in SettingsPanel), and the Weekly summary / Rare means row is split in two so it fits. `Prices.Info.label()` and `Prices.tag`.
+
+## 1.3.0
+New Favourites page (between To buy and Statistics; Ctrl+1 to Ctrl+9 now cover all nine pages). Right-click a Steam or RetroAchievements card and choose Add to favourites (or Remove from favourites). The page has a Steam and a RetroAchievements list with counts, and the same sort, search, list/grid view and card size as the other pages. Right-click menus (cards, the More menu, profile cards) are restyled: card colour, thin outline, roomy rows, soft highlight, thin dividers (`Look.popup`, `Look.menuItem`, `Look.menuSeparator`). Core: `Favourites`.
