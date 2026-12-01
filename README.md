@@ -132,7 +132,7 @@ Settings > Look and feel:
 - **Themes** (Dark, Black, Light, Midnight, Forest, Mocha, Paper and more) and 16 accent colours or your own, plus your own background, card and text colours with one colour picker (hue, saturation, brightness) and a Reset button.
 - **Text size** (11 to 20, default 20), compact cards, card size, percentage on cards, the finished-games border, and the backlog status colours.
 - **Tab animation pause** (0 to 1000 ms), start-up and prestige animations, sound and confetti switches.
-- Statistics, Profile and Levels animate when you open them (numbers count up, bars fill).
+- Statistics, Profile and Levels animate the first time you open them in a session (numbers count up, bars fill).
 - **F11** goes full screen.
 
 ## Keyboard shortcuts
