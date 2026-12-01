@@ -241,3 +241,6 @@ Levels: the XP amounts in "How you earn XP" sit a little further from the scroll
 
 ## 1.6.0
 Prestige animation. When you confirm "Prestige now" on the Levels page, the window fades to dark, then the level ring fills to 100, turns to the tier colour and bursts, and that tier's trophy (Bronze to Mythic) rises out of the flash with light rays and embers. "PRESTIGE n" appears, the XP bar drains back to level 1 and the tier chip shows. Click, Enter, Space or Esc ends it at any time; the prestige is saved before it starts. It follows the same animations switch as the start-up animation (`-Dat.animations=off`) and plays the level-up sound.
+
+## 1.6.1
+Developer tools. For people on a short list (kept in the program as hashes of the Steam profile name, `desktop/res/devusers.txt`; add one with `sh desktop/devuser.sh "Steam name"`), Settings > About and updates shows a "Developer access" box. Entering the right password turns on More > Developer tools on that computer (Lock turns it off). The window has buttons for the prestige animation (any tier), confetti and sounds, sample Discord posts of every kind, prestige +1 / reset (with a backup first), a pretend update pop-up and a diagnostics copy. This keeps the menu from casual users; it is not protection against someone who edits the program.
