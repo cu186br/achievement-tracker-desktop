@@ -319,3 +319,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - Sorting: when rows tie on the column you sort by, they are put in alphabetical order by name (in both directions).
 - Settings > Discord: the "Discord posts, one by one" card now spans the full width under the other two cards (up to a wider limit), so its Title, Colour and Role boxes have more room.
 - Discord posts: each colour box has a Reset button that clears it back to the built-in colour (next to Pick...).
+
+## 1.10.0
+
+- Backups: only the newest 5 are kept. Older ones are deleted by themselves, also when the program starts. Settings > Backup and restore has a new Open backup folder button.
+- To buy: right-click a game and choose Hide. A hidden game is left off the list and never posts a sale or lowest-price message (Discord or desktop). Tick Show hidden games above the list to see them (marked "hidden") and right-click to unhide.
