@@ -328,3 +328,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.11.0
 
 - Settings cards now spread sideways instead of running down the page: each card is wider (up to 1300 px, one card per row), and on a wide window the short labelled options inside a card sit two to a row. Titles, notes, buttons and tall option lists still run the full width. On a narrower window the options stay in one column as before.
+
+## 1.12.0
+
+- Statistics > Over time: click the graph to open a larger, more detailed one. It has a value axis and date ticks, a hover read-out (date, value and the change since the previous saved day), ranges of 30 / 90 / 180 / 365 days or all time, a switch between the five series, a Smooth option, and summary boxes: start, now, change (and %), average per day, best single gain, days with gains, highest and lowest.
