@@ -207,3 +207,6 @@ New Favourites page (between To buy and Statistics; Ctrl+1 to Ctrl+9 now cover a
 
 ## 1.3.1
 Sorting by Collected (and Hardcore on RetroAchievements) now orders games by how much of each game is done (collected over total), not by the bare count. Ties go to the game with more achievements; games with no achievements go last.
+
+## 1.4.0
+The per-game unlock post now matches the Google Sheet's Last played card: title "Last played: <game>", fields Hours played (Steam) or Hardcore (RetroAchievements), Achievements x / y, New since last post, and a full-width list of New achievements with their descriptions ("and N more" when there are many), the sheet's Steam blue and RetroAchievements gold colours, the game picture (large for Steam, small for RetroAchievements), a RetroAchievements footer and a timestamp. Short posts fold the numbers into one line, as on the sheet. Notifications and the report use the one-line summary. This is the "Last played (new achievements)" kind in Settings > Discord; it is still off for Discord until ticked. Core: `Alerts.lastPlayed`, more detail on `Models.Unlock`, embed footer/timestamp/thumbnail in `Discord`.
