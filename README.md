@@ -247,3 +247,6 @@ Developer tools. For people on a short list (kept in the program as hashes of th
 
 ## 1.6.2
 New sounds, all made on the spot (no sound files): a two-note glassy chime for a new unlock, a rising chime arpeggio and a shimmering chord for a finished game, a bass thump, a bright run and a warm chord for a level up, and a new prestige sound (about nine seconds, a rising tone while the window fades, a heartbeat build, then a burst, chime cascade and sparkles) timed to the prestige animation, a whole tone higher for each tier. All have a little room echo and are mixed to a comfortable level. The prestige sound is made while the confirm question is on screen so it starts exactly with the animation, and it stops if you skip the animation. Developer tools has a "Prestige sound" button. Sound is still switched in Settings.
+
+## 1.6.3
+Sounds: removed the warble at the end. The pad tones no longer drift in pitch or beat against a detuned twin, the echo tail now loses its highs on every pass so it fades smoothly instead of ringing, and every sound ends with a longer, smoother fade.
