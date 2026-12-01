@@ -1,1 +1,1 @@
-{"version":"1.8.4","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"ab615c99a7b1698367da3cf86ee590405ca931d3f03d934e07b881fc6d41d24e","notes":"Profile scroll bar stays put while dragging a card"}
+{"version":"1.8.5","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"1cdfc1e1bbf9139de65530f7c6563050837f2064b0574b72f83bcbb31fa962d5","notes":"Fix duplicated menu buttons after Apply or Reset"}

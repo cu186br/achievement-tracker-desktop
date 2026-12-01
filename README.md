@@ -284,3 +284,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.8.4
 
 - Profile: while you hold a card, the page keeps its height, so the scroll bar does not shrink until you let go.
+
+## 1.8.5
+
+- Fixed: pressing Apply or Reset to defaults in Look and feel added a duplicate set of menu buttons on the left (a bug from the new draggable menu).
