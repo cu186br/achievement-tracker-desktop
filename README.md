@@ -300,3 +300,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.8.8
 
 - Profile: spacer cards. In Manage cards press Add a spacer as many times as you like (Remove last takes one away). A spacer is an empty card with a faint dashed outline; move and resize it like any other card to space the others out. Right-click a spacer to remove it.
+
+## 1.8.9
+
+- Spacer cards no longer show any text, only the faint dashed outline.
+- Recently played now holds all of your latest games (up to 12) with a side-to-side scroll bar when they do not all fit. Drag the bar, or hold Shift and use the mouse wheel; the plain wheel still scrolls the page.
