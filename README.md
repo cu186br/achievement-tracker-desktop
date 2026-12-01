@@ -261,3 +261,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Manage cards** (top right of the Profile page): tick which cards you want shown. You can also right-click a card and choose Hide this card. A hidden card keeps its place and the rest close up the gap.
 - **Goals card** on the Profile page: your current goals with progress bars, plus an Add a goal button.
 - **Rearrange the menu**: click and drag any button in the left menu up or down. The order is remembered, and Ctrl+1..9 follow it.
+
+## 1.8.1
+
+- **Developer tools: Test sounds** section with a button for each sound (ping, game finished, level up, and each of the six prestige tiers) plus Stop sound. They play even when sound is switched off in Settings.
