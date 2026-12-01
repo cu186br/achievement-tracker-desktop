@@ -305,3 +305,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - Spacer cards no longer show any text, only the faint dashed outline.
 - Recently played now holds all of your latest games (up to 12) with a side-to-side scroll bar when they do not all fit. Drag the bar, or hold Shift and use the mouse wheel; the plain wheel still scrolls the page.
+
+## 1.9.0
+
+- Developer access is now decided by Steam ID (the 17-digit number) instead of the Steam profile name, and three IDs are allowed. The password was changed, so anyone who unlocked before enters it again in Settings.
