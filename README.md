@@ -250,3 +250,8 @@ New sounds, all made on the spot (no sound files): a two-note glassy chime for a
 
 ## 1.6.3
 Sounds: removed the warble at the end. The pad tones no longer drift in pitch or beat against a detuned twin, the echo tail now loses its highs on every pass so it fades smoothly instead of ringing, and every sound ends with a longer, smoother fade.
+
+## 1.7.0
+- Profile: once you have prestiged, the player card shows your prestige trophy large, on a soft glow in the tier's colour (the small icon beside your name is gone).
+- Developer tools now opens as a card inside the window, like the other pop-ups, and asks for confirmation in the same style. The Discord sample post is removed (Settings > Discord has it).
+- Prestige count: a "Restore previous count" button puts the count back to what it was before the last change, whether the change was made in Developer tools or by a real prestige (pressing it again swaps back).
