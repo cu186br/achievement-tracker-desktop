@@ -219,3 +219,10 @@ The Steam page (and the Steam list on Favourites) has a "Hide games with no achi
 
 ## 1.4.3
 Cards show the percentage next to the achievement count (for example 30 / 50 · 60%) in grid and list view, on Steam, RetroAchievements (follows the Regular/Hardcore count) and Favourites. It is rounded down, so an unfinished game never reads 100%. Turn it off in Settings > Look and feel > Cards ("Percentage").
+
+## 1.5.0
+- Favourites show a small heart on their card (grid and list) on Steam, RetroAchievements and Everything pages.
+- Rarity: each update remembers the rare achievements you own (under 40% of players). Game details gain "Your rarest unlocks in this game" and Highlights gains "Your rarest achievements". Rarity fills as games are rechecked, or with Statistics > Fill from earned dates. Core: `Rarity`.
+- "Fill from earned dates" now works four games at a time.
+- Faster start: fonts and symbol checks are cached, and badge names no longer use slow HTML labels.
+- A backup is saved just before the program updates itself (the restore list is in Settings > Backup and restore).
