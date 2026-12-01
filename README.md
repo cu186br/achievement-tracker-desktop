@@ -265,3 +265,11 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.8.1
 
 - **Developer tools: Test sounds** section with a button for each sound (ping, game finished, level up, and each of the six prestige tiers) plus Stop sound. They play even when sound is switched off in Settings.
+
+## 1.8.2
+
+- Profile: the Daily challenges and Showcase cards start taller, and a card you switch back on in Manage cards now appears below the ones already showing.
+- Settings > Updating: each option's description now sits right under the option.
+- Settings > Discord: the bot token and server id (role names) are gone from the webhook section. A post's role is now typed as its number.
+- Backlog status colours moved into Look and feel.
+- Colour pickers have a Reset button (back to the default for the accent and custom colours, otherwise back to the colour you started with). "Pick any colour..." is now "Custom...".
