@@ -255,3 +255,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - Profile: once you have prestiged, the player card shows your prestige trophy large, on a soft glow in the tier's colour (the small icon beside your name is gone).
 - Developer tools now opens as a card inside the window, like the other pop-ups, and asks for confirmation in the same style. The Discord sample post is removed (Settings > Discord has it).
 - Prestige count: a "Restore previous count" button puts the count back to what it was before the last change, whether the change was made in Developer tools or by a real prestige (pressing it again swaps back).
+
+## 1.8.0
+
+- **Manage cards** (top right of the Profile page): tick which cards you want shown. You can also right-click a card and choose Hide this card. A hidden card keeps its place and the rest close up the gap.
+- **Goals card** on the Profile page: your current goals with progress bars, plus an Add a goal button.
+- **Rearrange the menu**: click and drag any button in the left menu up or down. The order is remembered, and Ctrl+1..9 follow it.
