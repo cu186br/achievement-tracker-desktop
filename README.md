@@ -309,3 +309,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.9.0
 
 - Developer access is now decided by Steam ID (the 17-digit number) instead of the Steam profile name, and three IDs are allowed. The password was changed, so anyone who unlocked before enters it again in Settings.
+
+## 1.9.1
+
+- Profile: moving or resizing a card no longer sends the scroll bar back to the top; the page stays where you were.
