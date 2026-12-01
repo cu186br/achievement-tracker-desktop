@@ -235,3 +235,6 @@ Cards show the percentage next to the achievement count (for example 30 / 50 · 
 
 ## 1.5.2
 The status pop-up on Steam cards is restyled: rounded box, the status colour dot, the status in bold and what it means in a softer line underneath.
+
+## 1.5.3
+Levels: the XP amounts in "How you earn XP" sit a little further from the scroll bar.
