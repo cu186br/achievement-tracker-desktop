@@ -1,1 +1,1 @@
-{"version":"1.8.6","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"d5c521793b1451311c547560a4e69ad75a2af6706271f6be9cb6bb2712db95dc","notes":"Smoother Profile card dragging"}
+{"version":"1.8.7","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"4f7c3050fc14be4d2aa6124781ac5f9eaec3de0709aca7d1bced08e18752a176","notes":"Profile cards bounce and snap up to the nearest point above"}

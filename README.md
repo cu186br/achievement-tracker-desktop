@@ -292,3 +292,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.8.6
 
 - Profile cards move more smoothly: cards in the way now always step down below the card you are holding (before they could jump sideways and back as you moved), they ease into place without bouncing, the snapping lines no longer shift while you drag, and the tall Badges card is measured once instead of on every frame, which removes the lag.
+
+## 1.8.7
+
+- Profile cards bounce into place again, and when you let go of a card, every card rises to the nearest snap point above it: the top of the page, or just under the card above.
