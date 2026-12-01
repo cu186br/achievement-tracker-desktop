@@ -340,3 +340,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.13.0
 
 - Goals: when adding a goal you can now pick one specific game (the new Game box, default "Any game"). A goal for one game counts that game's achievements or hours, and shows as "Achievements in <game>" or "Hours in <game>". Your existing goals are unchanged.
+
+## 1.14.0
+
+- Goals: the Game box is now a text box with suggestions as you type (matches that start with your text come first; use Up/Down and Enter, or click). Leave it empty for all games together.
+- Goals: many more things to count. For all games: achievements in the last 30 days, Steam games owned, average completion, reach a level, challenge streak, retro achievements, retro points and retro games mastered. For one game: achievements, hours played, or completion %.
