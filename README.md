@@ -213,3 +213,6 @@ The per-game unlock post now matches the Google Sheet's Last played card: title 
 
 ## 1.4.1
 Achievement descriptions in Discord posts: the Last played card lists each new achievement with its description (now also filled from Steam's own list when the saved one had none, and the new achievements are found from their unlock times when the saved list missed them), and the Rare achievement post now shows the description too. Steam gives no description for hidden achievements, so those show only the name.
+
+## 1.4.2
+The Steam page (and the Steam list on Favourites) has a "Hide games with no achievements" tick box next to the sort controls. It is remembered, and the Showing count and totals follow it. Core: `GridData.withAchievements`.
