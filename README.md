@@ -238,3 +238,6 @@ The status pop-up on Steam cards is restyled: rounded box, the status colour dot
 
 ## 1.5.3
 Levels: the XP amounts in "How you earn XP" sit a little further from the scroll bar.
+
+## 1.6.0
+Prestige animation. When you confirm "Prestige now" on the Levels page, the window fades to dark, then the level ring fills to 100, turns to the tier colour and bursts, and that tier's trophy (Bronze to Mythic) rises out of the flash with light rays and embers. "PRESTIGE n" appears, the XP bar drains back to level 1 and the tier chip shows. Click, Enter, Space or Esc ends it at any time; the prestige is saved before it starts. It follows the same animations switch as the start-up animation (`-Dat.animations=off`) and plays the level-up sound.
