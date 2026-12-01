@@ -6,8 +6,8 @@ Achievement Tracker keeps all of your game achievements in one place. It reads y
 
 On top of the tracking it adds things to keep you playing:
 
-- A **Profile** page with a level and XP system, daily challenges, a showcase of your favourite badges, a Goals card, and a prestige system with trophies and an animation.
-- **Highlights**, **Statistics**, **Favourites** and a **To buy** list that watches Steam Store prices.
+- A **Profile** page with a level and XP system, daily challenges, a showcase of your favourite badges, a Goals card (for everything together or for one game, with many things to count), and a prestige system with trophies and an animation.
+- **Highlights**, **Statistics** (click the Over time graph for a detailed one), **Favourites** and a **To buy** list that watches Steam Store prices.
 - **Discord posts** through a webhook when you unlock something, finish a game, hit a rare achievement or when a game goes on sale, plus a weekly summary.
 - **Desktop notifications**, sounds and confetti after an update, and automatic updating of the games in the background from the system tray.
 - Backups, restore, themes, custom colours and a draggable menu and Profile layout.
