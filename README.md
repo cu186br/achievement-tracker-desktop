@@ -1,5 +1,7 @@
 # Achievement Tracker (Android app)
 
+See [ABOUT.md](ABOUT.md) for what the tool is for and the libraries and APIs it uses.
+
 A standalone Android app that tracks your Steam achievements on its own. No spreadsheet, no server.
 It talks only to the official Steam Web API.
 
@@ -273,3 +275,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - Settings > Discord: the bot token and server id (role names) are gone from the webhook section. A post's role is now typed as its number.
 - Backlog status colours moved into Look and feel.
 - Colour pickers have a Reset button (back to the default for the accent and custom colours, otherwise back to the colour you started with). "Pick any colour..." is now "Custom...".
+
+## 1.8.3
+
+- Discord: the bot token, server id and Check bot button are back, so a post can ping a role by name. Type `everyone` or `here` in a post's role box to ping everyone, and give the webhook's role the Mention Everyone permission.
+- New file ABOUT.md: what the tool is for, plus the libraries and APIs it uses and how.
