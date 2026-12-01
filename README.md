@@ -216,3 +216,6 @@ Achievement descriptions in Discord posts: the Last played card lists each new a
 
 ## 1.4.2
 The Steam page (and the Steam list on Favourites) has a "Hide games with no achievements" tick box next to the sort controls. It is remembered, and the Showing count and totals follow it. Core: `GridData.withAchievements`.
+
+## 1.4.3
+Cards show the percentage next to the achievement count (for example 30 / 50 · 60%) in grid and list view, on Steam, RetroAchievements (follows the Regular/Hardcore count) and Favourites. It is rounded down, so an unfinished game never reads 100%. Turn it off in Settings > Look and feel > Cards ("Percentage").
