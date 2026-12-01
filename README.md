@@ -296,3 +296,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.8.7
 
 - Profile cards bounce into place again, and when you let go of a card, every card rises to the nearest snap point above it: the top of the page, or just under the card above.
+
+## 1.8.8
+
+- Profile: spacer cards. In Manage cards press Add a spacer as many times as you like (Remove last takes one away). A spacer is an empty card with a faint dashed outline; move and resize it like any other card to space the others out. Right-click a spacer to remove it.
