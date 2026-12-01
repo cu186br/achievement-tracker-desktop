@@ -288,3 +288,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.8.5
 
 - Fixed: pressing Apply or Reset to defaults in Look and feel added a duplicate set of menu buttons on the left (a bug from the new draggable menu).
+
+## 1.8.6
+
+- Profile cards move more smoothly: cards in the way now always step down below the card you are holding (before they could jump sideways and back as you moved), they ease into place without bouncing, the snapping lines no longer shift while you drag, and the tall Badges card is measured once instead of on every frame, which removes the lag.
