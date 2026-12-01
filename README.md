@@ -280,3 +280,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - Discord: the bot token, server id and Check bot button are back, so a post can ping a role by name. Type `everyone` or `here` in a post's role box to ping everyone, and give the webhook's role the Mention Everyone permission.
 - New file ABOUT.md: what the tool is for, plus the libraries and APIs it uses and how.
+
+## 1.8.4
+
+- Profile: while you hold a card, the page keeps its height, so the scroll bar does not shrink until you let go.
