@@ -324,3 +324,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - Backups: only the newest 5 are kept. Older ones are deleted by themselves, also when the program starts. Settings > Backup and restore has a new Open backup folder button.
 - To buy: right-click a game and choose Hide. A hidden game is left off the list and never posts a sale or lowest-price message (Discord or desktop). Tick Show hidden games above the list to see them (marked "hidden") and right-click to unhide.
+
+## 1.11.0
+
+- Settings cards now spread sideways instead of running down the page: each card is wider (up to 1300 px, one card per row), and on a wide window the short labelled options inside a card sit two to a row. Titles, notes, buttons and tall option lists still run the full width. On a narrower window the options stay in one column as before.
