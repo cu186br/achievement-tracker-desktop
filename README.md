@@ -336,3 +336,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.12.1
 
 - The default text size is now 20 (the largest setting). If you had already picked a size in Settings > Look and feel, your choice is kept; Reset to defaults goes back to 20.
+
+## 1.13.0
+
+- Goals: when adding a goal you can now pick one specific game (the new Game box, default "Any game"). A goal for one game counts that game's achievements or hours, and shows as "Achievements in <game>" or "Hours in <game>". Your existing goals are unchanged.
