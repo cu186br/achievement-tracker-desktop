@@ -226,3 +226,9 @@ Cards show the percentage next to the achievement count (for example 30 / 50 · 
 - "Fill from earned dates" now works four games at a time.
 - Faster start: fonts and symbol checks are cached, and badge names no longer use slow HTML labels.
 - A backup is saved just before the program updates itself (the restore list is in Settings > Backup and restore).
+
+## 1.5.1
+- Hover the coloured status dot on a Steam card to read the full status (for example "Status: Idle (not played for a while)"). Tooltips now match the theme.
+- The start-up animation no longer writes "ACHIEVEMENT TRACKER" on the ribbon.
+- Cards no longer show a second bubble repeating the collected count when sorting by Collected, Hardcore, Total or Done.
+- Full screen: press F11 (or More > Full screen) to fill the screen with no window frame; F11 or Esc goes back.
