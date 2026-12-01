@@ -232,3 +232,6 @@ Cards show the percentage next to the achievement count (for example 30 / 50 · 
 - The start-up animation no longer writes "ACHIEVEMENT TRACKER" on the ribbon.
 - Cards no longer show a second bubble repeating the collected count when sorting by Collected, Hardcore, Total or Done.
 - Full screen: press F11 (or More > Full screen) to fill the screen with no window frame; F11 or Esc goes back.
+
+## 1.5.2
+The status pop-up on Steam cards is restyled: rounded box, the status colour dot, the status in bold and what it means in a softer line underneath.
