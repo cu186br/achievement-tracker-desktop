@@ -313,3 +313,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.9.1
 
 - Profile: moving or resizing a card no longer sends the scroll bar back to the top; the page stays where you were.
+
+## 1.9.2
+
+- Sorting: when rows tie on the column you sort by, they are put in alphabetical order by name (in both directions).
+- Settings > Discord: the "Discord posts, one by one" card now spans the full width under the other two cards (up to a wider limit), so its Title, Colour and Role boxes have more room.
+- Discord posts: each colour box has a Reset button that clears it back to the built-in colour (next to Pick...).
