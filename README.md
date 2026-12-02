@@ -157,8 +157,6 @@ Settings > Look and feel:
 
 Settings > About and updates shows the version, **Check now** and **Install and restart**. The program also checks a few seconds after start and every 6 hours (it asks first, and "Later" skips that version). The new jar is downloaded, checked against its SHA-256 and that it is this program, then swapped in after the program exits and restarted. Your data is untouched. The feed is `release/latest.json` in the `cu186br/achievement-tracker-desktop` repository; the update needs a writable install folder (the installer's per-user default is).
 
-**Developer tools:** a short list of Steam IDs (kept as hashes in `desktop/res/devusers.txt`) can unlock a password-protected Developer access box in About and updates, which adds More > Developer tools (test the prestige animation, sounds, confetti, sample Discord posts and diagnostics). It only keeps the menu from casual users.
-
 ## Building from source
 
 Plain `javac`, no third-party libraries:
