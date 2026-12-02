@@ -374,3 +374,12 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.23.2
 
 - **Edit goals** now shows each goal as a card, like the goals on Highlights: title and progress on top, the bar, and Edit and Remove beside it. Dragging to reorder still works.
+
+### 1.23.3
+
+- **Menus tidied and regrouped.**
+  - Sidebar: Profile, Highlights, Levels, Statistics, then your libraries (Steam, RetroAchievements, Other games, Favourites, To buy), then Friends and Chat, then Settings. This is the order for new installs and after a reset; an order you set by dragging is kept.
+  - Settings: Look and feel, Updating, Notifications, Discord, Backup and restore, About and updates.
+  - More menu: your profile first (showcase, badge, picture), then imports, then Appearance, Full screen and Settings.
+  - Right-click on a game: open links, then favourite, pin and tags together, then copy, then hide or remove last.
+  - Right-click on a Profile card: the actions for that card first, then Manage cards and Reset all cards.
