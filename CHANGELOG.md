@@ -354,3 +354,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - Friends shows who is online, and the last profile you fetched is kept if the server cannot be reached. Any party member can invite friends.
 - Existing peer-to-peer friends are not carried over: sign up on the server and swap friend codes again.
 
+
+### 1.22.1
+
+- **Developer access check fixed.** The program now looks up your 17-digit Steam ID by itself when it starts (using your Steam key and profile name), so the check no longer waits for an update to run. A pasted `steamcommunity.com/profiles/...` or `/id/...` link in the Steam ID box works too.
