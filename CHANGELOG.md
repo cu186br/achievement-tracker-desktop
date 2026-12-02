@@ -370,3 +370,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.23.1
 
 - **Rearrange goals by dragging.** Click a goal and drag it up or down, on the Highlights Goals card or in the Edit goals window from Profile. The new order is saved when you let go.
+
+### 1.23.2
+
+- **Edit goals** now shows each goal as a card, like the goals on Highlights: title and progress on top, the bar, and Edit and Remove beside it. Dragging to reorder still works.
