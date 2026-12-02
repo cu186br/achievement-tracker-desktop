@@ -394,3 +394,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
   - **Discord**: the webhook card, a separate optional Role mentions card (bot token and server id), Discord look, and each kind of post.
   - **Backup and restore**, and **About and help** (version, program updates, developer access and a Keyboard shortcuts card).
 - Cards use less padding and shorter descriptions, and options only sit side by side when there is room for them, so larger text sizes no longer squash the fields.
+
+### 1.24.1
+
+- **Duplicate buttons removed.**
+  - To buy: the Remove selected button is gone. Select one or more games (Ctrl or Shift click), right-click, and choose Remove from To buy; it removes every selected game after one confirmation.
+  - More menu: Settings is gone (it is in the sidebar, and Ctrl+,), and the import entry for the page you are on is hidden when that page already has an Import button at the top.
