@@ -348,3 +348,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Parties**: create a party, invite friends, and chat together. The host's program keeps the party chat; members can leave, the host can end it. Join and leave notices appear in the chat.
 - New messages and party invites show in the bottom bar, and as a desktop notice when you are not looking at the Chat page.
 
+## 1.22.0
+
+- **Friends, chat and parties now run through a server again** (peer to peer needed open ports and both people online). The server is one Java file in `server/` and keeps friend codes, shared profiles, messages and parties; messages to an offline friend wait for them. Nobody needs to forward ports.
+- Friends shows who is online, and the last profile you fetched is kept if the server cannot be reached. Any party member can invite friends.
+- Existing peer-to-peer friends are not carried over: sign up on the server and swap friend codes again.
+

@@ -105,20 +105,14 @@ A grid of cards, each opening inside the window: Steam, RetroAchievements, Updat
 - **Daily, weekly and monthly challenges**: four new daily challenges (unlock achievements, finish a game, and play 1 to 5 hours), three weekly ones (new every Monday) and three monthly ones (new on the 1st). XP is paid once after an update. Only daily challenges count towards the streak. Finishing every challenge in a category pays a bonus (+100 daily, +300 weekly, +800 monthly). Each category lets you **Skip** one challenge per period (a day, a week, a month); the replacement is never one you could finish straight away. Play time comes from Steam hours going up and from the Other games page.
 - **Badges**: 70 built-in badges (ladders for achievements, games finished, retro mastery, hours, library size, points, levels, prestige and streaks) plus your own. **New badge** is a badge maker with starter ideas, symbol and goal shortcuts, a live preview and a plain sentence of what earns it. Click a badge for a large pop-up with your progress and the XP it pays. Every badge you earn can post to Discord.
 
-## Friends
+## Friends and chat
 
-The **Friends** page connects straight to your friends' programs: no server. Press **Turn on Friends** and the program listens while it is open. You get a **friend code** (it holds your name, internet address and port). Paste a friend's code and press Send request; when they accept, you can **View** their overview, badges, goals and showcase, or **Compare** stats side by side (the higher number lights up). If a friend is offline you still see the last profile you fetched from them.
+Friends, chat and parties use a small server you (or a friend) run: see `server/README.md` (one Java file, no libraries). In the app, open **Friends**, enter the server address and your name, and press **Create my account**. You get an 8 character **friend code**.
 
-- **Being reachable**: friends connect to your computer, so it must be reachable. Either forward TCP port 8788 (changeable) on your router to your PC, or both join a private network such as Tailscale or ZeroTier and type your address from it into "Address friends use". The page finds your internet address automatically if you leave that empty.
-- **What you share**: tick Overview, Badges, Goals and Showcase. Nothing else leaves your computer: no Steam key, no passwords. Connections are plain HTTP between you and the friends you accepted, and each friend has their own random key.
-
-### Chat and parties
-
-The **Chat** page has a conversation with each friend and one party.
-
-- **Direct messages**: pick a friend and type. If they are offline, your message waits (marked "waiting to send") and is delivered when they are back. Unread counts show next to each friend, and you get a line in the bottom bar (and a desktop notice, if those are on).
-- **Parties**: **Create a party**, then **Invite** friends from its header (they must be online to get the invite). The host's program keeps the party chat, so the party works while the host is open. Members do not have to be friends with each other. You can be in one party at a time; **Leave** or, as host, **End party**.
-- Messages are stored only on your computer and your friends' computers, and each message can be up to 500 characters.
+- **Friends**: send a request with someone's code; when they accept, you can **View** their overview, badges, goals and showcase, or **Compare** stats side by side (the higher number lights up). You can see who is online. Under "Share with friends" you choose which of the four parts you publish; it is sent after each update and whenever you change it. There are no passwords, and no Steam key or other private data leaves your computer.
+- **Chat** (own page): a conversation with each friend, with unread counts. Messages to someone who is offline wait on the server until they connect.
+- **Parties**: **Create a party**, invite friends from its header, and chat together. Any member can invite friends; you can be in one party at a time. **Leave**, or as host **End party** (which ends it for everyone). Join and leave notices appear in the chat.
+- New messages and invites show in the bottom bar, and as a desktop notice when you are not on the Chat page. Messages are saved on your computer too, and can be up to 500 characters.
 
 ## Goals
 
