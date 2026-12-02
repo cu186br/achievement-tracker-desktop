@@ -275,3 +275,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.15.10
 
 - Games named "beta" are now left out too, along with demos and playtests.
+
+## 1.15.11
+
+- The bottom-left status line no longer shows an error for games that could not be scanned; the pop-up list covers those.
