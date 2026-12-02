@@ -383,3 +383,14 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
   - More menu: your profile first (showcase, badge, picture), then imports, then Appearance, Full screen and Settings.
   - Right-click on a game: open links, then favourite, pin and tags together, then copy, then hide or remove last.
   - Right-click on a Profile card: the actions for that card first, then Manage cards and Reset all cards.
+
+### 1.24.0
+
+- **Settings reorganised and compacted.** Seven sections instead of eight, each holding what it is for:
+  - **Accounts**: Steam, RetroAchievements, and the new Store prices card (To buy prices and store country, moved from Updating).
+  - **Appearance**: Theme and colours first, then Cards and animations (compact mode, percentage, tab pause), then backlog status colours.
+  - **Sound and notifications**: desktop pop-ups, and sound, volume and confetti (moved from the old Cards, sound and shortcuts card).
+  - **Updating**: automatic updates, idle games, and running in the tray.
+  - **Discord**: the webhook card, a separate optional Role mentions card (bot token and server id), Discord look, and each kind of post.
+  - **Backup and restore**, and **About and help** (version, program updates, developer access and a Keyboard shortcuts card).
+- Cards use less padding and shorter descriptions, and options only sit side by side when there is room for them, so larger text sizes no longer squash the fields.
