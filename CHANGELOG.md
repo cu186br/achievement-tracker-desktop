@@ -270,4 +270,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ## 1.15.9
 
-- Demos and playtests are now left out. A game whose name has the whole word "demo" or "playtest" is not added or scanned, and one added earlier that was never scanned is hidden from the Steam list. Turn this off in Settings > Steam > Demos and playtests.
+- Demos, playtests and betas are now left out. A game whose name has the whole word "demo", "playtest" or "beta" is not added or scanned, and one added earlier that was never scanned is hidden from the Steam list. Turn this off in Settings > Steam > Demos, playtests, betas.
+
+## 1.15.10
+
+- Games named "beta" are now left out too, along with demos and playtests.
