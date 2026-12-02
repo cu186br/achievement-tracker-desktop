@@ -284,3 +284,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - Profile: the Recently played card is taller by default (a card you have already resized keeps its size; Reset layout applies the new height).
 - Scanning: Steam answers error 500 for many games that simply have no achievements. When that happens the game is now checked against Steam's public achievement list and store page, and if it has none it is marked as having no achievements instead of being reported as a failure. A game that does have achievements still shows up in the "could not be scanned" list.
+
+## 1.16.0
+
+- New Other games page for games outside Steam. Add a game, optionally pick its program (.exe), and its playtime is counted while the tracker is open and the program is running. You can also add or remove time by hand and edit the total. The hours are included in your Hours total. Programs running as administrator may not be visible to the tracker.

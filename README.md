@@ -66,6 +66,10 @@ Games you want. Cards show the current Steam Store price (with the currency code
 ### Favourites
 Right-click any Steam or RetroAchievements card and choose Add to favourites. The page lists them with the same sort, search and views. Favourites show a small heart on their cards.
 
+### Other games
+
+Games outside Steam. Add a game, optionally choose its program (.exe), and while the tracker is open and that program is running its time is counted (checked every 20 seconds). You can also add or take off time by hand, or edit the total. The hours count in your Hours total. Programs running as administrator may be invisible to the tracker; add time by hand for those.
+
 ### Statistics
 Totals, completion spread, achievements per day, most played, closest to 100%, RetroAchievements by console, a daily activity heat map, backlog status bars, and the rarest and easiest achievements you still need.
 
