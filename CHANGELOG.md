@@ -366,3 +366,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Goals card** scrolls on both the Profile and Highlights pages when there are more goals than fit.
 - **Edit goals**: Profile now has an Edit goals button (edit, remove or add each goal), and each goal on Highlights has an Edit button. Edited goals keep their place in the list.
 - **One scroll bar everywhere**: a faint groove with a rounded handle that widens on hover and turns the accent colour while dragging. It is used on every page, dialog, list and drop-down menu.
+
+### 1.23.1
+
+- **Rearrange goals by dragging.** Click a goal and drag it up or down, on the Highlights Goals card or in the Edit goals window from Profile. The new order is saved when you let go.
