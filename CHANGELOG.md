@@ -297,6 +297,12 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - The program update card moved from Settings to the bottom bar, at the right. On the Settings page it always shows your version with a Check for updates button; on every other page it appears only when a newer version has been found, outlined in green with Install and restart.
 
+## 1.17.1
+
+- The number beside the "Pause between tab animations" slider is back (it had wrapped out of view on a narrow card); the new Volume slider has its number beside it too.
+- Discord "Last played" posts now list every new achievement. Before, a long run of them stopped after 10 with "and N more". They now spill over into extra fields, and only a very long run (about 40 or more with descriptions) ends with "and N more" so the post still fits Discord's size limit.
+- Switching tabs: the page you leave now fades out quickly (about 0.1 s) before the next one loads and fades in, so the two never show on top of each other.
+
 ## 1.17.0
 
 - Settings > Look and feel: a Volume slider for the sounds (it applies straight away and plays a short ping when you let go).
