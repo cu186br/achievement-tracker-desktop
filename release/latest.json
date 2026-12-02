@@ -1,1 +1,1 @@
-{"version":"1.15.6","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"1cdcd33b20c812f8224c39236be1421cf53bd02dc9b133949cebf3df2a8b5833","notes":"Fixed the updater not restarting the program"}
+{"version":"1.15.7","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"0b15ec7668bab9494fe7b02acefb7b193961be22ce77d57b4f2ad534b9a68549","notes":"Discord post settings are now sub-cards"}

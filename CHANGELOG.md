@@ -259,3 +259,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.15.6
 
 - Fixed the updater closing the program without restarting it. The swap and restart is now done by a small Java helper instead of a temporary batch file, and it writes what it does to .achievement-tracker/update.log in your user folder.
+
+## 1.15.7
+
+- Settings > Discord: each kind of post under "Discord posts, one by one" is now its own sub-card, a little taller, with its title, colour and role boxes inside. The Reset and Pick buttons next to the colour box are no longer clipped.
