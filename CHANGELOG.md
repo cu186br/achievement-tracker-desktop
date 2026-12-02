@@ -327,3 +327,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - Fixed the Profile page flickering when you click a button low on the page (such as a challenge tab or Skip): the page now keeps its scroll position instead of jumping to the top and back.
 - Challenges are refreshed when you press Update now, and a challenge finished by playing a non-Steam game pays out and shows up straight away.
+
+## 1.19.0
+
+- **All-done bonus**: finish every challenge in a category and get extra XP once per period: +100 daily, +300 weekly, +800 monthly. The Profile card shows the bonus, it is listed on the Levels page, and it posts to Discord and notifications like a challenge.
