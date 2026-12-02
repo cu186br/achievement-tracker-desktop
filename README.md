@@ -111,7 +111,14 @@ The **Friends** page connects straight to your friends' programs: no server. Pre
 
 - **Being reachable**: friends connect to your computer, so it must be reachable. Either forward TCP port 8788 (changeable) on your router to your PC, or both join a private network such as Tailscale or ZeroTier and type your address from it into "Address friends use". The page finds your internet address automatically if you leave that empty.
 - **What you share**: tick Overview, Badges, Goals and Showcase. Nothing else leaves your computer: no Steam key, no passwords. Connections are plain HTTP between you and the friends you accepted, and each friend has their own random key.
-- Parties and text chat are planned for a later version.
+
+### Chat and parties
+
+The **Chat** page has a conversation with each friend and one party.
+
+- **Direct messages**: pick a friend and type. If they are offline, your message waits (marked "waiting to send") and is delivered when they are back. Unread counts show next to each friend, and you get a line in the bottom bar (and a desktop notice, if those are on).
+- **Parties**: **Create a party**, then **Invite** friends from its header (they must be online to get the invite). The host's program keeps the party chat, so the party works while the host is open. Members do not have to be friends with each other. You can be in one party at a time; **Leave** or, as host, **End party**.
+- Messages are stored only on your computer and your friends' computers, and each message can be up to 500 characters.
 
 ## Goals
 

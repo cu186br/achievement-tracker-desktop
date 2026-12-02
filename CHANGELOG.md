@@ -341,3 +341,10 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.20.1
 
 - **Friends is now peer to peer.** There is no server any more: the program listens for friends while it is open, your friend code contains your address, and friends connect straight to each other. If a friend is offline you can still see the last profile you fetched. Setup notes (port forwarding or Tailscale) are on the Friends page.
+
+## 1.21.0
+
+- **Chat** (new page): direct messages with friends, with unread counts, and messages written while a friend is offline are delivered when they come back.
+- **Parties**: create a party, invite friends, and chat together. The host's program keeps the party chat; members can leave, the host can end it. Join and leave notices appear in the chat.
+- New messages and party invites show in the bottom bar, and as a desktop notice when you are not looking at the Chat page.
+
