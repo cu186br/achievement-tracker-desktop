@@ -248,3 +248,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - The level bar in the bottom left of the menu now fills only at start-up, not each time you change page.
 - Steam: right-click a game and choose Hide from the Steam list to leave it off the Steam page. Tick Show hidden games (under the sort controls, next to Hide games with no achievements) to see hidden games again, marked "(hidden)", and unhide them the same way. Hidden games still count in updates, Statistics and Profile. The two tick boxes now sit on their own line so a large text size does not crowd the toolbar.
+
+## 1.15.1
+
+- Developer tools: new Setup card section with a Show button that previews the card new users see at first launch. It is only a preview: the boxes are empty, nothing is saved and no update starts.
+- The first-launch setup card is taller and wider, so all four boxes show at the larger default text size (before, the top and bottom rows were cut off).

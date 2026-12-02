@@ -1,1 +1,1 @@
-{"version":"1.15.0","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"e0079c10c52b5c5493800a9828bdd9dec5a43d7f73867cd5c1b52dccb935f565","notes":"Hide Steam games; menu level bar animates at start-up only"}
+{"version":"1.15.1","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"bd6b260afc08aab25f407637345a53bf2c66fa39930c9ff61cbda2ab9a3703f8","notes":"Dev tools: preview the setup card; setup card fits at the larger text size"}
