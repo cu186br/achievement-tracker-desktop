@@ -408,3 +408,11 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
   - Cards stack in one or two columns with no gaps, instead of equal-height boxes with empty space.
   - Long names end in "…" (and slide on hover) instead of running into the count beside them. This fixes Next to finish, Rare achievements, Timeline, Pinned games and the card titles.
   - The Goals card is lighter: each goal is a title, a count and a bar, with one Edit goals button and Add a goal below. You can still drag a goal to reorder it.
+
+### 1.24.3
+
+- **Friends:** the Compare button is gone from the friends list. Press View and use the Compare tab, next to Overview, Badges, Goals and Showcase.
+- **A friend's profile window is nicer.**
+  - A header card with their initial, name, level and title, and whether they are online.
+  - Overview stats line up with the label on the left and the value on the right, with thin dividers. Compare reads You | stat | Them, and the higher number is lit.
+  - Badges are cards in two columns, goals are cards with a bar like your own, and long text ends in "…".
