@@ -322,3 +322,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **A "Play for 1 to 5 hours" daily challenge** (weekly 5 to 15 hours, monthly 20 to 50 hours). Time counts when your Steam hours go up after an update and while a game on the Other games page is running.
 - **Skip button**: one skip per category per period (daily, weekly and monthly each get their own). The new challenge is never one you could already finish with today's progress. Finished challenges cannot be skipped.
 - Daily challenges are now four a day. Only daily challenges count towards the streak. Discord and desktop notices say whether a challenge was daily, weekly or monthly.
+
+## 1.18.1
+
+- Fixed the Profile page flickering when you click a button low on the page (such as a challenge tab or Skip): the page now keeps its scroll position instead of jumping to the top and back.
+- Challenges are refreshed when you press Update now, and a challenge finished by playing a non-Steam game pays out and shows up straight away.

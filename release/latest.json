@@ -1,1 +1,1 @@
-{"version":"1.18.0","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"9816c184b85370c9330e2e7f0661a080657181210bfd070c0dece8da1e7e1761","notes":"Weekly and monthly challenges, play-time challenge, skip button"}
+{"version":"1.18.1","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"0c4a18a256fbcd106f362baa81adbbe429455c74b0e743b46bba950f632bc155","notes":"Fix Profile flicker, challenges refresh after Update now"}
