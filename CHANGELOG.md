@@ -292,3 +292,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.16.1
 
 - Settings > Discord look: new "Game banner" switch for the 100% completed post. When on (the default) the game banner is shown on the post, also with short posts; when off the post has no picture. The Picture setting still controls the other kinds of post.
+
+## 1.16.2
+
+- Settings: updating the program now has its own card in the bottom right, above Save changes. It shows your version and a Check for updates button, and turns green with Install and restart when a newer version has been found.
