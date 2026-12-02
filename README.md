@@ -105,6 +105,10 @@ A grid of cards, each opening inside the window: Steam, RetroAchievements, Updat
 - **Daily, weekly and monthly challenges**: four new daily challenges (unlock achievements, finish a game, and play 1 to 5 hours), three weekly ones (new every Monday) and three monthly ones (new on the 1st). XP is paid once after an update. Only daily challenges count towards the streak. Finishing every challenge in a category pays a bonus (+100 daily, +300 weekly, +800 monthly). Each category lets you **Skip** one challenge per period (a day, a week, a month); the replacement is never one you could finish straight away. Play time comes from Steam hours going up and from the Other games page.
 - **Badges**: 70 built-in badges (ladders for achievements, games finished, retro mastery, hours, library size, points, levels, prestige and streaks) plus your own. **New badge** is a badge maker with starter ideas, symbol and goal shortcuts, a live preview and a plain sentence of what earns it. Click a badge for a large pop-up with your progress and the XP it pays. Every badge you earn can post to Discord.
 
+## Friends
+
+The **Friends** page connects to a friends server (the small program in `server/`, see `server/README.md`; run it on a PC or a VPS). Enter its address and your name, press **Create my account**, and you get a friend code. Add a friend with their code, they accept, and you can **View** their overview, badges, goals and showcase, or **Compare** stats side by side. Under "Share with friends" you choose which of the four parts you publish, and whether your profile is sent automatically after each update. Parties and text chat are planned for a later version.
+
 ## Goals
 
 The **Goals** card on Profile (and on Highlights) shows each goal with a progress bar. **Add a goal** opens a window:

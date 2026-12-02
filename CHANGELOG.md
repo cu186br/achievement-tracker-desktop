@@ -331,3 +331,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.19.0
 
 - **All-done bonus**: finish every challenge in a category and get extra XP once per period: +100 daily, +300 weekly, +800 monthly. The Profile card shows the bonus, it is listed on the Levels page, and it posts to Discord and notifications like a challenge.
+
+## 1.20.0
+
+- **Friends** (new page). Connect to a friends server (see `server/README.md`), get an 8 character friend code, send and accept requests, and see who is online. View a friend's **Overview, Badges, Goals and Showcase**, or **Compare** your stats side by side (the higher number lights up).
+- You choose what to share (overview, badges, goals, showcase) and whether your profile is published automatically after each update. No passwords, emails or Steam keys are stored on the server.
+- The friends server is one Java file with no libraries (`sh server/run.sh`).
