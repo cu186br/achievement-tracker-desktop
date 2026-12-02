@@ -81,7 +81,7 @@ A grid of cards, each opening inside the window: Steam, RetroAchievements, Updat
 ## Working with game lists
 
 - **Search** (accent-free; type `#tag` to show only games with that tag), **Sort by** any column in either direction (ties are put in alphabetical order), and a **Grid / List** toggle. Sorting by Collected orders games by how much of each is done.
-- **Card size** slider (remembered), **Hide games with no achievements**, and a totals bar along the bottom of the window.
+- **Card size** slider (remembered), **Hide games with no achievements**, **hide individual Steam games** (right-click > Hide from the Steam list; tick Show hidden games to bring them back), and a totals bar along the bottom of the window.
 - **Backlog status** per game: Active, Idle (not played for a while; you choose how long), Backlog or Completed, shown as a coloured dot (hover it for an explanation). You can set the status by hand and set it back to automatic. Finished games get a glowing border (gold, your accent, rainbow or none).
 - **Game info window** (double-click a card): banner, status, collected, done, left, hours, last played, last unlock, the achievements you still need (easiest first, with the share of players who have each), your rarest unlocks in the game, and your **Notes**.
 - **Right-click a card**: open details, open its Steam or RetroAchievements page (Steam opens in the Steam app when found), copy name or app id, add to favourites, **pin to the top**, edit **tags**, hide (To buy), remove.
@@ -132,7 +132,7 @@ Settings > Look and feel:
 - **Themes** (Dark, Black, Light, Midnight, Forest, Mocha, Paper and more) and 16 accent colours or your own, plus your own background, card and text colours with one colour picker (hue, saturation, brightness) and a Reset button.
 - **Text size** (11 to 20, default 20), compact cards, card size, percentage on cards, the finished-games border, and the backlog status colours.
 - **Tab animation pause** (0 to 1000 ms), start-up and prestige animations, sound and confetti switches.
-- Statistics, Profile and Levels animate the first time you open them in a session (numbers count up, bars fill).
+- Statistics, Profile and Levels animate the first time you open them in a session (numbers count up, bars fill); the level bar in the menu fills only at start-up.
 - **F11** goes full screen.
 
 ## Keyboard shortcuts

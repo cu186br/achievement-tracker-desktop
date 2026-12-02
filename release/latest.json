@@ -1,1 +1,1 @@
-{"version":"1.14.1","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"06e41cc125f20e2e369fa0b842bd7f21cfd9a50f46ad59a5a69b1cc07f10f188","notes":"Bar animations play only on the first open of a page"}
+{"version":"1.15.0","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"e0079c10c52b5c5493800a9828bdd9dec5a43d7f73867cd5c1b52dccb935f565","notes":"Hide Steam games; menu level bar animates at start-up only"}

@@ -243,3 +243,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.14.1
 
 - Bars, rings and counting numbers now animate only the first time each page is opened in a session. Going back to a page you have already seen shows it fully drawn straight away.
+
+## 1.15.0
+
+- The level bar in the bottom left of the menu now fills only at start-up, not each time you change page.
+- Steam: right-click a game and choose Hide from the Steam list to leave it off the Steam page. Tick Show hidden games (under the sort controls, next to Hide games with no achievements) to see hidden games again, marked "(hidden)", and unhide them the same way. Hidden games still count in updates, Statistics and Profile. The two tick boxes now sit on their own line so a large text size does not crowd the toolbar.
