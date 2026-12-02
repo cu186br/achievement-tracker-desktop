@@ -239,3 +239,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.15.1
 
 - The first-launch setup card is taller and wider, so all four boxes show at the larger default text size (before, the top and bottom rows were cut off).
+
+## 1.15.2
+
+- Profile: a card you drag can no longer be pulled down past the lowest card. It stops just under it, so you cannot leave a big empty gap at the bottom of the page. Use a spacer card if you want space.

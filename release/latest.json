@@ -1,1 +1,1 @@
-{"version":"1.15.1","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"bd6b260afc08aab25f407637345a53bf2c66fa39930c9ff61cbda2ab9a3703f8","notes":"Dev tools: preview the setup card; setup card fits at the larger text size"}
+{"version":"1.15.2","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"fa3d7c25b6e9ab59d0c02ae12b31b45d25fd309ac7e2a12eacd9a83682808e19","notes":"Profile cards cannot be dragged below the lowest card"}
