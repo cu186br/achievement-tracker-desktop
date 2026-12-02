@@ -1,1 +1,1 @@
-{"version":"1.15.11","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"855f75b7f6d55fa1f84caaad6ab0fd6e70ff79c7ae654c2915284fc19f498256","notes":"No scan error in the status line"}
+{"version":"1.15.12","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"c8f0334f42f38949e9c333cae9167c3e7b30b7807475cc03486718bf7166e69f","notes":"Taller Recently played card; 500s for games without achievements are no longer failures"}

@@ -279,3 +279,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.15.11
 
 - The bottom-left status line no longer shows an error for games that could not be scanned; the pop-up list covers those.
+
+## 1.15.12
+
+- Profile: the Recently played card is taller by default (a card you have already resized keeps its size; Reset layout applies the new height).
+- Scanning: Steam answers error 500 for many games that simply have no achievements. When that happens the game is now checked against Steam's public achievement list and store page, and if it has none it is marked as having no achievements instead of being reported as a failure. A game that does have achievements still shows up in the "could not be scanned" list.
