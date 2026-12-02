@@ -1,1 +1,1 @@
-{"version":"1.15.2","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"fa3d7c25b6e9ab59d0c02ae12b31b45d25fd309ac7e2a12eacd9a83682808e19","notes":"Profile cards cannot be dragged below the lowest card"}
+{"version":"1.15.3","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"9c2482c6169a8ef04105bc91928c79d362268c198ae69d77fee101400f4cac24","notes":"Move cards past tall cards: auto-scroll while dragging"}

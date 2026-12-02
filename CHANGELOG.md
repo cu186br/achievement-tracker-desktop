@@ -243,3 +243,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.15.2
 
 - Profile: a card you drag can no longer be pulled down past the lowest card. It stops just under it, so you cannot leave a big empty gap at the bottom of the page. Use a spacer card if you want space.
+
+## 1.15.3
+
+- Profile: a tall card no longer blocks you from moving another card past it. When you hold a card near the top or bottom edge of the window the page scrolls by itself, and once the middle of the card you hold is below the middle of another card, it drops in under that card instead of pushing it further down. While you hold a card the page height also no longer keeps growing.
