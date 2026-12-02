@@ -1,1 +1,1 @@
-{"version":"1.16.3","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"975a56ddd9752202f3aff9efc5c076a118a4f9c4fcca367eafe593362997f873","notes":"Update card moved to the bottom bar"}
+{"version":"1.17.0","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"374c23a18abfa41d4a8fdcaf23c72ea65bd254e46e9bb5bd0d8ec31dd46dbbf7","notes":"Volume slider, hidden-only filter, scrollbar fix, header line, no text recolour, RA list icons"}

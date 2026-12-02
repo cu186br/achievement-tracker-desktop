@@ -297,6 +297,15 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - The program update card moved from Settings to the bottom bar, at the right. On the Settings page it always shows your version with a Check for updates button; on every other page it appears only when a newer version has been found, outlined in green with Install and restart.
 
+## 1.17.0
+
+- Settings > Look and feel: a Volume slider for the sounds (it applies straight away and plays a short ping when you let go).
+- "Show hidden games" is now "Show only hidden games" on the Steam and To buy lists: it shows just the hidden ones, so they are easy to find and unhide.
+- A scroll bar inside a Profile card no longer lets the mouse drag the card while you hold the scroll bar.
+- A thin line now separates the top bar from the page on every tab.
+- The custom text colour option is gone; the text colour now follows the theme and always stays readable on your custom background and cards.
+- RetroAchievements list mode shows the game's icon instead of the banner.
+
 ## 1.16.2
 
 - Settings: updating the program now has its own card in the bottom right, above Save changes. It shows your version and a Check for updates button, and turns green with Install and restart when a newer version has been found.
