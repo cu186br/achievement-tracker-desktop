@@ -315,3 +315,10 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.16.2
 
 - Settings: updating the program now has its own card in the bottom right, above Save changes. It shows your version and a Check for updates button, and turns green with Install and restart when a newer version has been found.
+
+## 1.18.0
+
+- **Weekly and monthly challenges** next to the daily ones. The Profile card now has Daily, Weekly and Monthly tabs. Weekly ones renew every Monday, monthly ones on the 1st, with bigger XP rewards.
+- **A "Play for 1 to 5 hours" daily challenge** (weekly 5 to 15 hours, monthly 20 to 50 hours). Time counts when your Steam hours go up after an update and while a game on the Other games page is running.
+- **Skip button**: one skip per category per period (daily, weekly and monthly each get their own). The new challenge is never one you could already finish with today's progress. Finished challenges cannot be skipped.
+- Daily challenges are now four a day. Only daily challenges count towards the streak. Discord and desktop notices say whether a challenge was daily, weekly or monthly.

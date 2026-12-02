@@ -38,7 +38,7 @@ The menu on the left lists the pages; **drag a button up or down to reorder them
 ### Profile
 Your player card with name, picture, Steam level, join year, XP bar and (after prestiging) your prestige trophy. Below it are cards you can arrange freely:
 
-- **Recently played** (up to 12 games, with a side-to-side scroll bar; click a game for its details), **Daily challenges**, **Showcase**, **Badges** and **Goals**.
+- **Recently played** (up to 12 games, with a side-to-side scroll bar; click a game for its details), **Challenges** (Daily / Weekly / Monthly tabs), **Showcase**, **Badges** and **Goals**.
 - **Drag a card to move it, pull its right or bottom edge to resize it.** Cards snap to the page edges and to each other, never overlap, and bounce when others get in the way. When you let go, cards rise to the nearest snap point above them. The page keeps its scroll position while you work.
 - **Manage cards** (top right) switches cards on and off. A card you turn back on appears below the others. Right-click a card to hide it or reset it.
 - **Spacer cards**: in Manage cards, Add a spacer as many times as you like. A spacer is an empty, resizable card with a dashed outline that you use to space things out. Right-click one to remove it.
@@ -102,7 +102,7 @@ A grid of cards, each opening inside the window: Steam, RetroAchievements, Updat
 ## Levels, XP, badges and challenges
 
 - **XP** comes from achievements, finished games, hours played and RetroAchievements mastery. Levels run from Newcomer up to level 100, each title with its own emblem.
-- **Daily challenges**: three new challenges every day, XP paid once after an update, and a streak.
+- **Daily, weekly and monthly challenges**: four new daily challenges (unlock achievements, finish a game, and play 1 to 5 hours), three weekly ones (new every Monday) and three monthly ones (new on the 1st). XP is paid once after an update. Only daily challenges count towards the streak. Each category lets you **Skip** one challenge per period (a day, a week, a month); the replacement is never one you could finish straight away. Play time comes from Steam hours going up and from the Other games page.
 - **Badges**: 70 built-in badges (ladders for achievements, games finished, retro mastery, hours, library size, points, levels, prestige and streaks) plus your own. **New badge** is a badge maker with starter ideas, symbol and goal shortcuts, a live preview and a plain sentence of what earns it. Click a badge for a large pop-up with your progress and the XP it pays. Every badge you earn can post to Discord.
 
 ## Goals
