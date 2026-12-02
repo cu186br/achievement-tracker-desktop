@@ -267,3 +267,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.15.8
 
 - After an update, a list pops up with every game that could not be scanned (for example Steam answering error 500), with a Copy list button. Those games are skipped for that scan and tried again next time. Before, one failing game stopped the scan after the first batch and only the first error was mentioned.
+
+## 1.15.9
+
+- Demos and playtests are now left out. A game whose name has the whole word "demo" or "playtest" is not added or scanned, and one added earlier that was never scanned is hidden from the Steam list. Turn this off in Settings > Steam > Demos and playtests.
