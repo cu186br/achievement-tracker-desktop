@@ -251,3 +251,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.15.4
 
 - RetroAchievements has renamed the Keys section to Applications. The setup card, Settings > RetroAchievements and the README now say to find your Web API key under Settings > Applications on retroachievements.org.
+
+## 1.15.5
+
+- Smoother picture loading on card lists. Pictures for the cards you can see now load before ones being fetched ahead, loading runs at a lower priority so scrolling and clicks stay responsive, and the list redraws at a steady pace as pictures arrive instead of in one big jump.
