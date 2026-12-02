@@ -288,3 +288,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.16.0
 
 - New Other games page for games outside Steam. Add a game, optionally pick its program (.exe), and its playtime is counted while the tracker is open and the program is running. You can also add or remove time by hand and edit the total. The hours are included in your Hours total. Programs running as administrator may not be visible to the tracker.
+
+## 1.16.1
+
+- Settings > Discord look: new "Game banner" switch for the 100% completed post. When on (the default) the game banner is shown on the post, also with short posts; when off the post has no picture. The Picture setting still controls the other kinds of post.
