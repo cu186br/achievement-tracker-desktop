@@ -358,3 +358,11 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.22.1
 
 - **Developer access check fixed.** The program now looks up your 17-digit Steam ID by itself when it starts (using your Steam key and profile name), so the check no longer waits for an update to run. A pasted `steamcommunity.com/profiles/...` or `/id/...` link in the Steam ID box works too.
+
+### 1.23.0
+
+- **Challenges card** can no longer be made narrower than its three tabs (Daily, Weekly, Monthly), and its list scrolls when the card is short.
+- **Long text slides**: when a challenge, goal or footer line is too long for its space it ends in "…", and moving the pointer over it slides the rest into view.
+- **Goals card** scrolls on both the Profile and Highlights pages when there are more goals than fit.
+- **Edit goals**: Profile now has an Edit goals button (edit, remove or add each goal), and each goal on Highlights has an Edit button. Edited goals keep their place in the list.
+- **One scroll bar everywhere**: a faint groove with a rounded handle that widens on hover and turns the accent colour while dragging. It is used on every page, dialog, list and drop-down menu.
