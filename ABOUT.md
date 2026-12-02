@@ -24,7 +24,7 @@ The desktop app uses **no third-party libraries**. It is built with plain `javac
 | `javax.sound.sampled` | Plays the sound effects. The sounds are generated in code (a small synthesizer with reverb), so there are no audio files. |
 | `javax.imageio` | Loads and saves images such as the profile picture. |
 | `java.net` | Web requests, through a small HTTP client written for the app. |
-| `java.security` | SHA-256 for the developer access check and to verify a downloaded update. |
+| `java.security` | SHA-256 to verify a downloaded update. |
 | `java.time` | Dates and time zones for streaks, daily challenges and the weekly summary. |
 | `java.nio.file`, `java.io`, `java.util.zip` | The data file, daily backups, restore, and the updater. |
 

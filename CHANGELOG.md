@@ -137,29 +137,20 @@ Levels: the XP amounts in "How you earn XP" sit a little further from the scroll
 ## 1.6.0
 Prestige animation. When you confirm "Prestige now" on the Levels page, the window fades to dark, then the level ring fills to 100, turns to the tier colour and bursts, and that tier's trophy (Bronze to Mythic) rises out of the flash with light rays and embers. "PRESTIGE n" appears, the XP bar drains back to level 1 and the tier chip shows. Click, Enter, Space or Esc ends it at any time; the prestige is saved before it starts. It follows the same animations switch as the start-up animation (`-Dat.animations=off`) and plays the level-up sound.
 
-## 1.6.1
-Developer tools. For people on a short list (kept in the program as hashes of the Steam profile name, `desktop/res/devusers.txt`; add one with `sh desktop/devuser.sh "Steam name"`), Settings > About and updates shows a "Developer access" box. Entering the right password turns on More > Developer tools on that computer (Lock turns it off). The window has buttons for the prestige animation (any tier), confetti and sounds, sample Discord posts of every kind, prestige +1 / reset (with a backup first), a pretend update pop-up and a diagnostics copy. This keeps the menu from casual users; it is not protection against someone who edits the program.
-
 ## 1.6.2
-New sounds, all made on the spot (no sound files): a two-note glassy chime for a new unlock, a rising chime arpeggio and a shimmering chord for a finished game, a bass thump, a bright run and a warm chord for a level up, and a new prestige sound (about nine seconds, a rising tone while the window fades, a heartbeat build, then a burst, chime cascade and sparkles) timed to the prestige animation, a whole tone higher for each tier. All have a little room echo and are mixed to a comfortable level. The prestige sound is made while the confirm question is on screen so it starts exactly with the animation, and it stops if you skip the animation. Developer tools has a "Prestige sound" button. Sound is still switched in Settings.
+New sounds, all made on the spot (no sound files): a two-note glassy chime for a new unlock, a rising chime arpeggio and a shimmering chord for a finished game, a bass thump, a bright run and a warm chord for a level up, and a new prestige sound (about nine seconds, a rising tone while the window fades, a heartbeat build, then a burst, chime cascade and sparkles) timed to the prestige animation, a whole tone higher for each tier. All have a little room echo and are mixed to a comfortable level. The prestige sound is made while the confirm question is on screen so it starts exactly with the animation, and it stops if you skip the animation. Sound is still switched in Settings.
 
 ## 1.6.3
 Sounds: removed the warble at the end. The pad tones no longer drift in pitch or beat against a detuned twin, the echo tail now loses its highs on every pass so it fades smoothly instead of ringing, and every sound ends with a longer, smoother fade.
 
 ## 1.7.0
 - Profile: once you have prestiged, the player card shows your prestige trophy large, on a soft glow in the tier's colour (the small icon beside your name is gone).
-- Developer tools now opens as a card inside the window, like the other pop-ups, and asks for confirmation in the same style. The Discord sample post is removed (Settings > Discord has it).
-- Prestige count: a "Restore previous count" button puts the count back to what it was before the last change, whether the change was made in Developer tools or by a real prestige (pressing it again swaps back).
 
 ## 1.8.0
 
 - **Manage cards** (top right of the Profile page): tick which cards you want shown. You can also right-click a card and choose Hide this card. A hidden card keeps its place and the rest close up the gap.
 - **Goals card** on the Profile page: your current goals with progress bars, plus an Add a goal button.
 - **Rearrange the menu**: click and drag any button in the left menu up or down. The order is remembered, and Ctrl+1..9 follow it.
-
-## 1.8.1
-
-- **Developer tools: Test sounds** section with a button for each sound (ping, game finished, level up, and each of the six prestige tiers) plus Stop sound. They play even when sound is switched off in Settings.
 
 ## 1.8.2
 
@@ -198,10 +189,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - Spacer cards no longer show any text, only the faint dashed outline.
 - Recently played now holds all of your latest games (up to 12) with a side-to-side scroll bar when they do not all fit. Drag the bar, or hold Shift and use the mouse wheel; the plain wheel still scrolls the page.
-
-## 1.9.0
-
-- Developer access is now decided by Steam ID (the 17-digit number) instead of the Steam profile name, and three IDs are allowed. The password was changed, so anyone who unlocked before enters it again in Settings.
 
 ## 1.9.1
 
@@ -251,5 +238,4 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ## 1.15.1
 
-- Developer tools: new Setup card section with a Show button that previews the card new users see at first launch. It is only a preview: the boxes are empty, nothing is saved and no update starts.
 - The first-launch setup card is taller and wider, so all four boxes show at the larger default text size (before, the top and bottom rows were cut off).
