@@ -107,7 +107,11 @@ A grid of cards, each opening inside the window: Steam, RetroAchievements, Updat
 
 ## Friends
 
-The **Friends** page connects to a friends server (the small program in `server/`, see `server/README.md`; run it on a PC or a VPS). Enter its address and your name, press **Create my account**, and you get a friend code. Add a friend with their code, they accept, and you can **View** their overview, badges, goals and showcase, or **Compare** stats side by side. Under "Share with friends" you choose which of the four parts you publish, and whether your profile is sent automatically after each update. Parties and text chat are planned for a later version.
+The **Friends** page connects straight to your friends' programs: no server. Press **Turn on Friends** and the program listens while it is open. You get a **friend code** (it holds your name, internet address and port). Paste a friend's code and press Send request; when they accept, you can **View** their overview, badges, goals and showcase, or **Compare** stats side by side (the higher number lights up). If a friend is offline you still see the last profile you fetched from them.
+
+- **Being reachable**: friends connect to your computer, so it must be reachable. Either forward TCP port 8788 (changeable) on your router to your PC, or both join a private network such as Tailscale or ZeroTier and type your address from it into "Address friends use". The page finds your internet address automatically if you leave that empty.
+- **What you share**: tick Overview, Badges, Goals and Showcase. Nothing else leaves your computer: no Steam key, no passwords. Connections are plain HTTP between you and the friends you accepted, and each friend has their own random key.
+- Parties and text chat are planned for a later version.
 
 ## Goals
 
