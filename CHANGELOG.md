@@ -400,3 +400,11 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Duplicate buttons removed.**
   - To buy: the Remove selected button is gone. Select one or more games (Ctrl or Shift click), right-click, and choose Remove from To buy; it removes every selected game after one confirmation.
   - More menu: Settings is gone (it is in the sidebar, and Ctrl+,), and the import entry for the page you are on is hidden when that page already has an Import button at the top.
+
+### 1.24.2
+
+- **Import Steam wishlist** is now in the More menu (top right), on every page. It was a button on the To buy page; the button is gone so there is one place for it.
+- **Highlights tidied.**
+  - Cards stack in one or two columns with no gaps, instead of equal-height boxes with empty space.
+  - Long names end in "…" (and slide on hover) instead of running into the count beside them. This fixes Next to finish, Rare achievements, Timeline, Pinned games and the card titles.
+  - The Goals card is lighter: each goal is a title, a count and a bar, with one Edit goals button and Add a goal below. You can still drag a goal to reorder it.
