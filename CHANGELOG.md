@@ -255,3 +255,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ## 1.15.5
 
 - Smoother picture loading on card lists. Pictures for the cards you can see now load before ones being fetched ahead, loading runs at a lower priority so scrolling and clicks stay responsive, and the list redraws at a steady pace as pictures arrive instead of in one big jump.
+
+## 1.15.6
+
+- Fixed the updater closing the program without restarting it. The swap and restart is now done by a small Java helper instead of a temporary batch file, and it writes what it does to .achievement-tracker/update.log in your user folder.

@@ -1,1 +1,1 @@
-{"version":"1.15.5","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"af8fcb1f285a0b8a7538cfb208625ea6d5fcb709cdaf2557cdef1e691ff84fed","notes":"Smoother picture loading on card lists"}
+{"version":"1.15.6","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"1cdcd33b20c812f8224c39236be1421cf53bd02dc9b133949cebf3df2a8b5833","notes":"Fixed the updater not restarting the program"}
