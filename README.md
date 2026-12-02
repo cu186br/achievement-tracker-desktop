@@ -29,7 +29,7 @@ See [ABOUT.md](ABOUT.md) for what it is for and the libraries and web services i
 - **Windows installer:** `desktop/windows/Make-Installer.bat` and `Installer.iss` build `AchievementTracker-Setup.exe` (per-user install, Start menu, optional desktop shortcut, uninstaller). `Make-Share-Package.bat` makes a zip with an exe that does not need Java. Both are untested on Windows.
 - **First run:** with no accounts set up, a short card asks for your Steam API key and Steam ID or profile name, and optionally your RetroAchievements username and key, then starts the first update. A start-up animation (a trophy badge drawing itself) plays while the program opens.
 
-You need a free Steam Web API key (steamcommunity.com/dev/apikey) and, for retro games, a RetroAchievements Web API key (from your RetroAchievements settings page). Make sure your Steam game details are public.
+You need a free Steam Web API key (steamcommunity.com/dev/apikey) and, for retro games, a RetroAchievements Web API key (on retroachievements.org: your name > Settings > Applications). Make sure your Steam game details are public.
 
 ## The pages
 
