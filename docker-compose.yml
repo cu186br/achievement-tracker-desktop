@@ -1,0 +1,21 @@
+# Friends server + Cloudflare Tunnel.  Start: docker compose up -d --build
+# Needs a file named .env next to this one with:  TUNNEL_TOKEN=your-token-from-cloudflare
+services:
+  server:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - ./data:/data              # the one data file lives here: back this folder up
+    # no ports are published: the tunnel is the only way in
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    # Shares the server's network, so the public hostname points at http://localhost:8787
+    # and the server sees each visitor's real address (needed for its rate limits).
+    network_mode: "service:server"
+    depends_on:
+      - server

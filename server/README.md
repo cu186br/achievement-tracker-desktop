@@ -20,3 +20,14 @@ Then, in the app, open **Friends**, enter the server address (for example `http:
 - **Safety**: requests are rate limited per address and profiles are capped at 100 KB. The server speaks plain HTTP. On the internet, put it behind a reverse proxy that adds HTTPS (Caddy: `reverse_proxy localhost:8787`) and open only that port.
 - **Backups**: everything is in the one data file; copy it while the server runs.
 - **Check it works**: `sh desktop/test.sh` starts it and runs people through every feature.
+
+## Docker and Cloudflare Tunnel
+
+The repo root has a `Dockerfile` and a `docker-compose.yml` that run the server and a Cloudflare Tunnel together. No port is opened on the host.
+
+1. In Cloudflare (Zero Trust > Networks > Tunnels) create a tunnel, choose **Docker**, and copy the token. Add a public hostname such as `friends.yourdomain.com` with service `HTTP` and URL `localhost:8787`.
+2. On the server, in the repo folder, create a file named `.env` containing `TUNNEL_TOKEN=` followed by the token.
+3. Run `docker compose up -d --build`.
+4. In the app, open Friends and use `https://friends.yourdomain.com` as the server address.
+
+The data file is kept in the `data` folder next to `docker-compose.yml`, so it survives rebuilds. Back that folder up. Update with `git pull` and `docker compose up -d --build`. Logs: `docker compose logs -f`.
