@@ -519,3 +519,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.27.12
 
 - **Smoother scrolling on the Steam, RetroAchievements and To buy lists.** Each card is now drawn once and kept as a picture, so scrolling just places those pictures instead of re-scaling banners, gradients and text for every card on every frame. In a test with 300 games, painting a screenful of cards went from about 22 ms to about 2 ms. Cards redraw when anything about them changes (an update, a sort, a resize, a toggle), and a card whose banner is still loading is drawn live until it arrives.
+
+### 1.28.0
+
+- **RetroAchievements cards use the in-game screenshot.** Games the app had only read lightly had no screenshot and showed the icon. After each update, up to 150 games per run without one now get it with a quick request, so the banners fill in over a few updates.
+- **RetroAchievements points, organised.** RetroAchievements counts points three ways, and they are now shown side by side everywhere: **Hardcore points** (earned in hardcore mode), **Softcore points** (earned without it) and **RetroPoints** (the hardcore achievements weighted by how rare they are). The game details window shows all three, the list has Hardcore pts / Softcore pts / RetroPoints / Possible pts columns, and Statistics shows your three account totals as RetroAchievements counts them (they are read after each update). The old single "Points" column is now Softcore pts.
