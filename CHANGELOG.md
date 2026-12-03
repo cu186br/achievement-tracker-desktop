@@ -652,3 +652,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.43.5
 
 - Pointers now match how things move, in every theme: left/right arrows over sliders, the colour hue bar, the chart marker and horizontal scroll bars; up/down arrows over vertical scroll bars and list rows or menu items you are dragging; the four-way pointer over things that move in any direction (cards, the colour square).
+
+### 1.43.6
+
+- Fixed the left and right edges of Profile cards not showing the resize pointer: the theme pointers were being overwritten on every mouse move, and a theme shadow made the edge zone sit partly outside the visible card. Edge pointers now work on every side and corner in every theme.
