@@ -558,3 +558,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Themes.** A theme is a small file (`.json`, or a `.attheme` package with pictures, a font and sounds) that can change nearly everything: colours, corner shapes, borders (line, double, bevel), drop shadows, button and sidebar styles, progress bars, fonts (including your own font file), letter case, the text cursor, page transitions, which animations run, scan lines and other full-window effects, background pictures and sounds. Settings > Appearance > Themes: choose one, Import (file or share code), Export, Copy share code, Save a template. Themes are data only and never run code.
 - **DOS Window** theme included: blue text-mode screens, double-line windows with hard shadows, `< BUTTONS >`, block progress bars, a line-by-line page wipe, CRT scan lines and PC-speaker beeps.
 - Accessibility settings (colour-blind mode, dyslexia font, no animations) still apply on top of any theme.
+
+### 1.32.0
+
+- **Theme layout.** Themes can now move the parts of the main window: put the sidebar on the left, right, top (as a menu bar) or bottom, the top bar and status bar at either edge, and place the title, search, status filter, Import, Update now, More, page tabs, brand, menu, level box, status text, totals and update card in any area, in any order (or hide them). See docs/THEMES.md > layout. The menu and More can't be hidden.
+- **DOS Menu Bar** theme added as an example of a layout (menu along the top, import next to the title, search in the middle).
+- Fixed the Sort / List view / Card size toolbar overlapping when the window is narrow or text is large: the right-hand group now drops to its own line.
