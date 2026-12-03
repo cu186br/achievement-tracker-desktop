@@ -515,3 +515,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.27.11
 
 - **Friends see your achievement cards.** If the Rarest achievements or Achievement showcase card is on your profile, it is now shared with your friends (under the Showcase share setting) and shows on their Showcase tab for you, with the picture, name, description and rarity. A card you turned off is not shared. Friends see it once both of you are on this version.
+
+### 1.27.12
+
+- **Smoother scrolling on the Steam, RetroAchievements and To buy lists.** Each card is now drawn once and kept as a picture, so scrolling just places those pictures instead of re-scaling banners, gradients and text for every card on every frame. In a test with 300 games, painting a screenful of cards went from about 22 ms to about 2 ms. Cards redraw when anything about them changes (an update, a sort, a resize, a toggle), and a card whose banner is still loading is drawn live until it arrives.
