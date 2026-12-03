@@ -507,3 +507,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.27.9
 
 - **More achievement pictures found.** If a picture is still missing after Steam's list and your stats page, the app now also reads the game's public achievements page, and names are matched ignoring punctuation too (for Core Keeper, Brick By Brick, Leaf It Alone and the like).
+
+### 1.27.10
+
+- **Play Steam games from the app.** Right-click a Steam game and choose "Play in Steam", or press "Play in Steam" in the game's details window. It starts the game through Steam (Steam opens first if it is not running). If Steam is not installed, the app tells you.
