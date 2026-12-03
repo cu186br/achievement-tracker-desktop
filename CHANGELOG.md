@@ -429,3 +429,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Desktop notifications for Friends and chat.** Direct messages, party invites, friend requests and a friend coming online each pop up from the system tray when you are not already looking at that page. Party chat messages are off by default. Each has its own tick box in Settings > Sound and notifications > Friends and chat. A friend coming online is only announced while the program is in the background, at most once every 10 minutes per friend, and not for friends who were already online when you started.
 - **Friend pictures in the friends list.** Each friend's Steam picture (or their initial) sits to the left of their name.
 - **Server update:** the friends list now carries each friend's picture address, so the server needs the new version too (run `git pull` and `docker compose up -d --build`). Old servers keep working; pictures just show as initials.
+
+### 1.26.1
+
+- **Showcase pictures that did not load.** A game's showcase picture used only Steam's standard header address, which some games do not have. Showcase cards on your Profile and on a friend's profile window now try Steam's other picture sizes and, if none exist, the picture address from the store page, the same way the game cards do.
