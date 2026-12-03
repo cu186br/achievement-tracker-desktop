@@ -582,3 +582,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.36.0
 
 - **Theme API: level title icons.** Themes can replace the emblem of each level title with their own pictures (`assets.titleIcons`, keys 0 to 9). See docs/THEMES.md > assets.
+
+### 1.37.0
+
+- **Terminal** theme added: green on black, monospace font, shell-prompt name, [ bracketed ] buttons, block progress bars, block cursor, faint scanlines.
+- Fixed: highlighted buttons in themes with text-only buttons were drawn dark on dark.
