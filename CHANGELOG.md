@@ -433,3 +433,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.26.1
 
 - **Showcase pictures that did not load.** A game's showcase picture used only Steam's standard header address, which some games do not have. Showcase cards on your Profile and on a friend's profile window now try Steam's other picture sizes and, if none exist, the picture address from the store page, the same way the game cards do.
+
+### 1.26.2
+
+- **Friends and chat notifications follow the main switch.** Message, party, friend request and friend online pop-ups now only appear when Show desktop notifications is ticked in Settings > Sound and notifications. The individual tick boxes under Friends and chat choose which of them show.
