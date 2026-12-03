@@ -454,3 +454,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.26.6
 
 - **Friends server**: the server address on the Friends page is now filled in with https://friends.craytech.dev, so you only need to type your name and press Create my account. You can still change it.
+
+### 1.26.7
+
+- **Disconnect keeps your account**: the Friends page button is now **Disconnect** instead of Sign out. Your account stays saved on this computer, and **Reconnect** brings back the same friend code and friends. **Forget this account** is the old behaviour (a new account and friend code next time), with a confirmation.
