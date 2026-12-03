@@ -569,3 +569,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - **Theme pictures and transparency.** Themes can now set how see-through panels and game cards are (`cards.opacity`, `cards.gameOpacity`), put a picture or a tiling texture inside every panel, choose the picture shown on game cards that have none, draw a stretchable frame picture over every game card (nine-slice, so corners stay sharp), replace the program name with a logo, and add a small icon before each menu item. A background picture now really shows through the page. See docs/THEMES.md > cards and assets.
 - **Aurora Glass** theme added as the example: night-sky background, frosted see-through panels, glowing card frames, logo and menu icons.
+
+### 1.34.0
+
+- **Windows 95 and Windows XP themes.** Two complete built-in looks: Windows 95 (grey 3D buttons, sunken boxes, navy title bar, classic scroll bars, taskbar with a Start button that opens the page menu, pixel icons) and Windows XP (blue Luna title bars with rounded tops, glossy buttons with an orange glow, blue taskbar with a green Start button, blue side panel, glossy icons). All artwork is original.
+- Theme API additions behind them: 3D bevel frames, sunken fields, classic scroll bars, gradient title bars, title bar header with window buttons, taskbar status bar, Start button, selection colours, tooltips. See docs/THEMES.md > Classic window looks.
