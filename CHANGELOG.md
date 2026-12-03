@@ -587,3 +587,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - **Terminal** theme added: green on black, monospace font, shell-prompt name, [ bracketed ] buttons, block progress bars, block cursor, faint scanlines.
 - Fixed: highlighted buttons in themes with text-only buttons were drawn dark on dark.
+
+### 1.38.0
+
+- **Theme API: hide the system title bar.** `shape.frameless: true` removes the operating system title bar and frame; the theme draws its own title bar with minimise, maximise and close, which you can drag and double-click to maximise, and the window is resized from its outer edge.
+- Fixed the Windows 95, Windows XP, Windows 7 Glass and Terminal themes ignoring their sidebar width.
+- **New documentation.** A rewritten, friendlier README with screenshots, and in-depth guides in the `docs` folder: getting started, every page, game lists, updating, levels and badges, Discord and notifications, friends and the server, every setting, themes (guide and reference), data and privacy, shortcuts, troubleshooting and building.

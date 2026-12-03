@@ -1,0 +1,51 @@
+# Game lists
+
+This page covers the Steam, RetroAchievements, To buy and Favourites tabs, which share the same tools.
+
+## Finding games
+
+- **Search** accepts part of a name and ignores accents. Type `#tag` to show only games with that tag. **Ctrl+F** jumps to the box.
+- **Sort by** any column, in either direction (the ▲/▼ button). Ties are put in alphabetical order. Sorting by **Collected** orders games by how much of each is done.
+- **Grid / List** toggle. Grid shows banner cards; List shows compact rows with the columns you choose.
+- **Card size** slider (remembered). **Compact mode** in Settings makes cards smaller and tighter.
+- **Hide games with no achievements** and **Show only hidden games** tick boxes.
+- A totals bar along the bottom of the window shows Showing, Hours, Collected, Total, Done and Left for what is on screen.
+- **Quick jump (Ctrl+K):** type part of a name and press Enter to open that game, or type a page name to go there.
+
+Lists only draw what is on screen, so very large libraries stay fast (100,000 games were tested). Banners and icons download once in the background and are cached on disk, so lists do not flicker while you scroll.
+
+## Backlog status
+
+Each game has a status shown as a coloured dot (hover it for an explanation):
+
+| Status | Meaning |
+|---|---|
+| **Active** | Played recently and not finished. |
+| **Idle** | Not played for a while. You choose how long under Settings > Updating ("A played game becomes IDLE after"); 0 means never. |
+| **Backlog** | Owned but not started. |
+| **Completed** | Every achievement unlocked. |
+
+You can set the status by hand (right-click) and set it back to automatic. Finished games get a glowing border: gold, your accent colour, rainbow or none (Settings > Appearance). The status colours can be changed too.
+
+## The game window
+
+Double-click a card (or choose **Open details**) for the game window: banner, status, collected, done, left, hours, last played, last unlock, the achievements you still need (easiest first, with the share of players who have each), your rarest unlocks in the game, and your **Notes** for it.
+
+## Right-click menu
+
+| Item | What it does |
+|---|---|
+| Open details | The game window above. |
+| Open Steam / RetroAchievements page | Steam games open in the Steam app when it is found. |
+| Copy name / Copy app id | To the clipboard. |
+| Add to favourites | The heart; also on the Favourites tab. |
+| Pin to the top | Keeps the game first in the list whatever the sort. |
+| Edit tags | Free-text tags; search them with `#tag`. |
+| Hide from the Steam list | Removes it from view. Bring it back with **Show only hidden games**. |
+| Hide (To buy) | A hidden To buy game never posts a sale message. |
+| Store overview (To buy) | A page like the Steam Store. |
+| Remove | Takes it off the list. |
+
+## RetroAchievements specifics
+
+Retro cards use the first in-game screenshot as the background and show the console. Regular and Hardcore counts are separate; points are shown too. A gold border marks a mastered game. The **Columns** menu in list view chooses which columns to show.
