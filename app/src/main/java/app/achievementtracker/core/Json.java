@@ -12,6 +12,23 @@ public final class Json {
 
     private Json(String s) { this.s = s; }
 
+    private static final Map<String, Object> SHARED = new LinkedHashMap<String, Object>(16, 0.75f, true) {
+        @Override protected boolean removeEldestEntry(Map.Entry<String, Object> e) { return size() > 12; }
+    };
+
+    /**
+     * Like parse, for big saved lists that are read again and again (every card, every tile): the same text is only read once.
+     * The result is shared, so it must only be read, never changed.
+     */
+    public static Object parseShared(String text) {
+        if (text == null || text.length() < 200) return parse(text);
+        synchronized (SHARED) {
+            Object o = SHARED.get(text);
+            if (o == null) { o = parse(text); SHARED.put(text, o); }
+            return o;
+        }
+    }
+
     public static Object parse(String text) {
         Json j = new Json(text == null ? "" : text);
         j.ws();

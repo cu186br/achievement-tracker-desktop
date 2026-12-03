@@ -538,3 +538,12 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.29.1
 
 - **Fix: the app did not open fully after 1.29.0.** Voice chat used a Java part (java.net.http) that the installed app's trimmed-down Java does not include, so the Chat page failed to build. Voice now uses its own small WebSocket client made only from parts the app already has, and was checked on a runtime with exactly the installer's modules.
+
+### 1.29.2
+
+- **Much faster Profile page with a big library.** The rarest-achievement cards re-read the whole saved list once for every game, so with a couple of thousand games the page could freeze for minutes (a test with 2,000 games took over two minutes; it now takes about 20 ms). Saved lists that are read over and over are now read once.
+- **Saving no longer pauses the app.** The data file is written to disk outside the lock the screens use, and swapped in atomically.
+- **Steam profile names are looked up once**, not again for every game when loading achievement pictures.
+- **Timers stop with their page** (Chat and Friends), so a window that was rebuilt (a new look) no longer leaves old timers running.
+- **Voice chat:** a dead connection is noticed within 45 seconds; the server limits idle connections.
+- **Card pictures** kept for smooth scrolling are capped at about 48 MB however large the cards are.

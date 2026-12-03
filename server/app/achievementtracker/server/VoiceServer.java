@@ -39,6 +39,8 @@ final class VoiceServer {
     static final int MAX_PARTY = 8, MAX_FRAME = 2000, MAX_FRAMES_PER_SEC = 120;
     static final String GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
 
+    static final int MAX_CONNECTIONS = 300;
+    static final java.util.concurrent.atomic.AtomicInteger connections = new java.util.concurrent.atomic.AtomicInteger();
     static ServerSocket listener;
     static final ExecutorService POOL = Executors.newCachedThreadPool(r -> { Thread t = new Thread(r, "voice"); t.setDaemon(true); return t; });
     static final Map<String, Room> rooms = new HashMap<>();
@@ -60,7 +62,11 @@ final class VoiceServer {
         listener = new ServerSocket(port);
         Thread t = new Thread(() -> {
             while (listener != null && !listener.isClosed()) {
-                try { final Socket s = listener.accept(); POOL.execute(() -> serve(s)); }
+                try {
+                    final Socket s = listener.accept();
+                    if (connections.incrementAndGet() > MAX_CONNECTIONS) { connections.decrementAndGet(); try { s.close(); } catch (IOException e) { /* gone */ } continue; }      // a flood of idle connections cannot use up the server
+                    POOL.execute(() -> { try { serve(s); } finally { connections.decrementAndGet(); } });
+                }
                 catch (IOException e) { if (listener == null || listener.isClosed()) return; }
             }
         }, "voice-accept");

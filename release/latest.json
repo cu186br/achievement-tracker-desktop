@@ -1,1 +1,1 @@
-{"version":"1.29.1","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"6f8164039fcd1cbcbbe8868b850497ba885811afa604f11c595159ff2712defa","notes":"Fix app not opening (voice chat runtime)"}
+{"version":"1.29.2","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"80ab5ab667b884611d897f4ef258172cd0311656cc8d63bc88650c994d792195","notes":"Performance and cleanup"}
