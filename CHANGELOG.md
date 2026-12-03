@@ -466,3 +466,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Menu order**: if you had rearranged the left menu, Library and Social take the place of the first page they replace. Search (Ctrl+K) and the Ctrl+number shortcuts still work.
 - **Bottom-left messages are clickable**: a message about a friend, chat, party invite or request now opens the right page when you click it (a chat message opens that conversation). They clear on their own after 60 seconds.
 - **Two new Profile cards**: **Rarest achievements** (your three rarest earned achievements, picked for you) and **Achievement showcase** (up to six achievements you choose with the Choose button). Both can be hidden, moved and resized like the other cards. They can show the achievements the app keeps for you: ones you earned that 40% or fewer players have.
+
+### 1.27.1
+
+- **Choose any earned Steam achievement**: in the Choose window for the Achievement showcase, pick a Steam game on the right and every achievement you earned in it loads from Steam, rare or not. Picks keep their own details, so they stay on your Profile.
+- **Rarest achievements card** now has a Choose button too: pick up to three yourself, or press Use automatic to go back to your three rarest.
