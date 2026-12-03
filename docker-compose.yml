@@ -11,7 +11,7 @@ services:
   tunnel:
     image: cloudflare/cloudflared:latest
     restart: unless-stopped
-    command: tunnel --no-autoupdate run
+    command: tunnel --no-autoupdate --protocol http2 run          # TCP instead of QUIC (UDP), which many networks block
     environment:
       - TUNNEL_TOKEN=${TUNNEL_TOKEN}
     # Shares the server's network, so the public hostname points at http://localhost:8787
