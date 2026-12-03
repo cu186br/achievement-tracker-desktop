@@ -471,3 +471,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - **Choose any earned Steam achievement**: in the Choose window for the Achievement showcase, pick a Steam game on the right and every achievement you earned in it loads from Steam, rare or not. Picks keep their own details, so they stay on your Profile.
 - **Rarest achievements card** now has a Choose button too: pick up to three yourself, or press Use automatic to go back to your three rarest.
+
+### 1.27.2
+
+- **Edit goals window** is bigger.
+- **Moving goals** now looks like picking up a card: the goal lifts with a shadow and a glowing edge, follows the pointer, and its place shows as a dashed outline until you let go. This works on the Profile and Highlights goal cards and in the Edit goals window.
+- **Prices in the To buy list view** (Price and Lowest seen) now show the store country's currency, like "CAD 19.99", instead of a bare number.
