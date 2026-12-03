@@ -495,3 +495,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.27.6
 
 - **Rarest achievements are now from all time.** The card only knew about games the app had checked lately, so it showed recent ones. Now, the first time it is shown in each run, it reads every Steam game it has not read yet (one at a time, gently, with progress in the bottom left) and keeps the rare achievements you earned in each. The card fills in as it goes. Games are read only once; if Steam says too many requests, the rest is read next time. A card where you chose the achievements yourself is left alone.
+
+### 1.27.7
+
+- **Achievement pictures are always pulled.** Once per run, in the background (progress in the bottom left), the app now loads the picture of every rare achievement it has kept and every one you picked, game by game, so tiles and the picker no longer show blanks.
