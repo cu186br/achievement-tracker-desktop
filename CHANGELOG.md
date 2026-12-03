@@ -446,3 +446,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.26.4
 
 - **Desktop notifications**: the first pop-up after the tray icon is created now waits a moment, because Windows can drop one sent in the same instant. The test buttons also say what to check in Windows if nothing shows.
+
+### 1.26.5
+
+- **Friends page updates by itself**: changes from the server (friends accepting, going online or offline, new friends, removed friends) show up within a couple of seconds, without switching tabs. It keeps your scroll position and waits while you are typing in a box.
