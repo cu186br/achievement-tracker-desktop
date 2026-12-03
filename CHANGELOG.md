@@ -524,3 +524,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - **RetroAchievements cards use the in-game screenshot.** Games the app had only read lightly had no screenshot and showed the icon. After each update, up to 150 games per run without one now get it with a quick request, so the banners fill in over a few updates.
 - **RetroAchievements points, organised.** RetroAchievements counts points three ways, and they are now shown side by side everywhere: **Hardcore points** (earned in hardcore mode), **Softcore points** (earned without it) and **RetroPoints** (the hardcore achievements weighted by how rare they are). The game details window shows all three, the list has Hardcore pts / Softcore pts / RetroPoints / Possible pts columns, and Statistics shows your three account totals as RetroAchievements counts them (they are read after each update). The old single "Points" column is now Softcore pts.
+
+### 1.28.1
+
+- **RetroAchievements update fix.** A game with no in-game screenshot on RetroAchievements counted as "needs checking" on every pass, so an update could keep re-reading the same games and never finish, and the new banner fill-in could add to that. Games are now checked only when they changed, banners are asked for once per game (a game with none is remembered and not asked about again), and the banner and points-total requests run once at the end of an update.
