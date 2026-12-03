@@ -564,3 +564,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Theme layout.** Themes can now move the parts of the main window: put the sidebar on the left, right, top (as a menu bar) or bottom, the top bar and status bar at either edge, and place the title, search, status filter, Import, Update now, More, page tabs, brand, menu, level box, status text, totals and update card in any area, in any order (or hide them). See docs/THEMES.md > layout. The menu and More can't be hidden.
 - **DOS Menu Bar** theme added as an example of a layout (menu along the top, import next to the title, search in the middle).
 - Fixed the Sort / List view / Card size toolbar overlapping when the window is narrow or text is large: the right-hand group now drops to its own line.
+
+### 1.33.0
+
+- **Theme pictures and transparency.** Themes can now set how see-through panels and game cards are (`cards.opacity`, `cards.gameOpacity`), put a picture or a tiling texture inside every panel, choose the picture shown on game cards that have none, draw a stretchable frame picture over every game card (nine-slice, so corners stay sharp), replace the program name with a logo, and add a small icon before each menu item. A background picture now really shows through the page. See docs/THEMES.md > cards and assets.
+- **Aurora Glass** theme added as the example: night-sky background, frosted see-through panels, glowing card frames, logo and menu icons.
