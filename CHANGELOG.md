@@ -656,3 +656,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.43.6
 
 - Fixed the left and right edges of Profile cards not showing the resize pointer: the theme pointers were being overwritten on every mouse move, and a theme shadow made the edge zone sit partly outside the visible card. Edge pointers now work on every side and corner in every theme.
+
+### 1.43.7
+
+- DOS Menu Bar footer: the level card now shows the XP count after its bar (one line shorter, so the footer bar is as short as in the other themes), and the version card reaches the right edge with the same margin as the level card on the left. Any theme that puts the level card in the bottom bar gets the shorter card.
