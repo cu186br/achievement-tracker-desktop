@@ -1,1 +1,1 @@
-{"version":"1.29.2","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"80ab5ab667b884611d897f4ef258172cd0311656cc8d63bc88650c994d792195","notes":"Performance and cleanup"}
+{"version":"1.30.0","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"3c944a949d529b99b265a7f83d2b5fd5af667cc9679a802aa28304afa05ed148","notes":"Accessibility card (colour-blind mode, dyslexia font, no animations); voice chat removed"}

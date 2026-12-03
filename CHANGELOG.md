@@ -547,3 +547,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Timers stop with their page** (Chat and Friends), so a window that was rebuilt (a new look) no longer leaves old timers running.
 - **Voice chat:** a dead connection is noticed within 45 seconds; the server limits idle connections.
 - **Card pictures** kept for smooth scrolling are capped at about 48 MB however large the cards are.
+
+### 1.30.0
+
+- **Accessibility card** (Settings > Appearance): a **colour-blind mode** (red-green or blue-yellow) that swaps red/green for colours that stay apart on price tags, hearts, ratings and the status dots; a **dyslexia-friendly font** with a little extra letter spacing (uses OpenDyslexic, Lexend or Atkinson Hyperlegible if installed, otherwise Comic Sans or Verdana); and **Turn off all animations** (tab fades, intro, smooth scrolling, confetti, level-up effects).
+- **Voice chat removed.** It was more than this app needs. Text chat, parties and friends are unchanged. The server no longer needs port 8788 or its extra tunnel entry.
