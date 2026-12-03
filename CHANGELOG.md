@@ -481,3 +481,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.27.3
 
 - **Fix: choosing a Steam game in the achievement picker loaded nothing** when your Steam ID in Settings was a profile name rather than the 17-digit number. The name is now looked up first, like everywhere else, so the game's earned achievements load.
+
+### 1.27.4
+
+- **Achievement pictures**: the Achievement showcase and Rarest achievements tiles now show each achievement's own icon. Picks you choose keep their icon. The automatic Rarest achievements card looks its icons up from Steam once (in the background, needs your Steam key) and remembers them.
