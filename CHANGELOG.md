@@ -503,3 +503,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.27.8
 
 - **Pictures for active and completed games.** Achievement pictures are now loaded straight away for games you have already checked (before the slow all-time scan starts), and names are matched ignoring capitals, spacing and curly quotes, so achievements Steam spells slightly differently in its two lists still get their picture.
+
+### 1.27.9
+
+- **More achievement pictures found.** If a picture is still missing after Steam's list and your stats page, the app now also reads the game's public achievements page, and names are matched ignoring punctuation too (for Core Keeper, Brick By Brick, Leaf It Alone and the like).
