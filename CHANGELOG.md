@@ -534,3 +534,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Voice chat.** Talk in a party or call a friend. In Chat, open a friend and press **Call** (they get a ringing notice they can click to answer, or a missed-call notice), or open a party and press **Join voice**. While in voice you see who is speaking, and can **Mute**, **Deafen**, **Leave voice** and open **Voice settings** (microphone and speaker pickers, microphone sensitivity and volume, others' volume). Audio is sent only while you speak and goes through your friends server, so nothing needs opening on anyone's network. There is no echo cancelling, so headphones work best. Notifications for calls can be switched off in Settings.
 - **Server update needed for voice.** The server gets a voice port (8788, next to 8787). Pull and rebuild it (`git pull`, `docker compose up -d --build`), then in the Cloudflare tunnel add one more public hostname entry: the same hostname, Path `voice`, service HTTP, URL `localhost:8788`, placed above the entry without a path. See server/README.md.
 - Friends are checked every 4 seconds (was 8), so a call rings sooner.
+
+### 1.29.1
+
+- **Fix: the app did not open fully after 1.29.0.** Voice chat used a Java part (java.net.http) that the installed app's trimmed-down Java does not include, so the Chat page failed to build. Voice now uses its own small WebSocket client made only from parts the app already has, and was checked on a runtime with exactly the installer's modules.
