@@ -437,3 +437,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.26.2
 
 - **Friends and chat notifications follow the main switch.** Message, party, friend request and friend online pop-ups now only appear when Show desktop notifications is ticked in Settings > Sound and notifications. The individual tick boxes under Friends and chat choose which of them show.
+
+### 1.26.3
+
+- **Developer tools** has a **Test desktop notifications** section with a button for each kind of pop-up (message, party message, party invite, friend request, friend online, update finished). They show even if notifications are switched off in Settings.
+- **Friends list pictures** now use each friend's own picture (their Steam one) and remember it, so it still shows if the server did not send one.
