@@ -552,3 +552,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - **Accessibility card** (Settings > Appearance): a **colour-blind mode** (red-green or blue-yellow) that swaps red/green for colours that stay apart on price tags, hearts, ratings and the status dots; a **dyslexia-friendly font** with a little extra letter spacing (uses OpenDyslexic, Lexend or Atkinson Hyperlegible if installed, otherwise Comic Sans or Verdana); and **Turn off all animations** (tab fades, intro, smooth scrolling, confetti, level-up effects).
 - **Voice chat removed.** It was more than this app needs. Text chat, parties and friends are unchanged. The server no longer needs port 8788 or its extra tunnel entry.
+
+### 1.31.0
+
+- **Themes.** A theme is a small file (`.json`, or a `.attheme` package with pictures, a font and sounds) that can change nearly everything: colours, corner shapes, borders (line, double, bevel), drop shadows, button and sidebar styles, progress bars, fonts (including your own font file), letter case, the text cursor, page transitions, which animations run, scan lines and other full-window effects, background pictures and sounds. Settings > Appearance > Themes: choose one, Import (file or share code), Export, Copy share code, Save a template. Themes are data only and never run code.
+- **DOS Window** theme included: blue text-mode screens, double-line windows with hard shadows, `< BUTTONS >`, block progress bars, a line-by-line page wipe, CRT scan lines and PC-speaker beeps.
+- Accessibility settings (colour-blind mode, dyslexia font, no animations) still apply on top of any theme.
