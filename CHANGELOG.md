@@ -578,3 +578,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.35.0
 
 - **Windows 7 Glass** theme added: glassy light-blue title bar, soft glossy buttons, pale blue side panel, dark glass taskbar with a round Start button. Original artwork.
+
+### 1.36.0
+
+- **Theme API: level title icons.** Themes can replace the emblem of each level title with their own pictures (`assets.titleIcons`, keys 0 to 9). See docs/THEMES.md > assets.
