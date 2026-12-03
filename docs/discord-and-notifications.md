@@ -52,7 +52,7 @@ Shows what you are doing under your name in Discord ("Playing Achievement Tracke
 
 ### Set it up
 
-Nothing to make: the program has its own Discord application built in. Open **Settings > Discord > Discord Rich Presence**, tick **Show what I am doing in Discord** and press **Save changes**. Press **Check** to see the connection status. In Discord, "Display current activity as a status message" (Settings > Activity Privacy) must be on.
+Nothing to make: the program has its own Discord application built in. It is **on by default**: with the Discord desktop app running, your status appears by itself. To turn it off, open **Settings > Discord > Discord Rich Presence**, untick **Show what I am doing in Discord** and press **Save changes**. Press **Check** to see the connection status. In Discord, "Display current activity as a status message" (Settings > Activity Privacy) must be on.
 
 It shows as **Playing Achievement Tracker** with the trophy picture.
 

@@ -605,3 +605,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.40.1
 
 - Discord Rich Presence now has a built-in Discord application and trophy picture, so it works as soon as you tick the box (shown as "Playing Achievement Tracker"). Entering your own Application ID and picture is optional.
+
+### 1.40.2
+
+- Discord Rich Presence is now on by default (turn it off in Settings > Discord > Discord Rich Presence).
