@@ -423,3 +423,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Showcase shows game banners.** A friend's showcase now shows each game's banner (Steam header or RetroAchievements picture) on its card. Only pictures from Steam's and RetroAchievements' own servers are loaded.
 - **Compare is now a toggle.** The Compare tab is gone. On Overview and Badges there is a Compare with me button: Overview shows You | stat | Them, and Badges shows every badge either of you has with a tick for who has it, plus a You, Them and Both count.
 - **Wider profile window** (980 pixels) so cards and banners have room.
+
+### 1.26.0
+
+- **Desktop notifications for Friends and chat.** Direct messages, party invites, friend requests and a friend coming online each pop up from the system tray when you are not already looking at that page. Party chat messages are off by default. Each has its own tick box in Settings > Sound and notifications > Friends and chat. A friend coming online is only announced while the program is in the background, at most once every 10 minutes per friend, and not for friends who were already online when you started.
+- **Friend pictures in the friends list.** Each friend's Steam picture (or their initial) sits to the left of their name.
+- **Server update:** the friends list now carries each friend's picture address, so the server needs the new version too (run `git pull` and `docker compose up -d --build`). Old servers keep working; pictures just show as initials.

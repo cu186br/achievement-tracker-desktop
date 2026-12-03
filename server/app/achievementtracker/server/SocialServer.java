@@ -26,7 +26,7 @@ import java.util.concurrent.Executors;
  * It speaks plain HTTP; put it behind a reverse proxy (Caddy, nginx) for HTTPS when it is on the internet.
  */
 public final class SocialServer {
-    static final class User { String id, name, code, secretHash, profile = "{}"; long seen, seq; final List<Map<String, Object>> events = new ArrayList<>(); }
+    static final class User { String id, name, code, secretHash, profile = "{}", avatarSrc, avatar = ""; long seen, seq; final List<Map<String, Object>> events = new ArrayList<>(); }
     static final class Party { String id, name, host; final List<String> members = new ArrayList<>(), invited = new ArrayList<>(); }
 
     static final Map<String, User> users = new LinkedHashMap<>();
@@ -184,6 +184,18 @@ public final class SocialServer {
         return u != null && MessageDigest.isEqual(u.secretHash.getBytes(StandardCharsets.UTF_8), hash(sec).getBytes(StandardCharsets.UTF_8)) ? u : null;
     }
 
+    /** A friend's entry: the same, plus the picture address from their shared overview (read again only when their profile changes). */
+    static Map<String, Object> pubFriend(User u) {
+        Map<String, Object> m = pub(u);
+        if (u.profile != u.avatarSrc) {
+            u.avatarSrc = u.profile;
+            try { u.avatar = Json.str(Json.map(Json.map(Json.parse(u.profile)).get("overview")).get("avatar"), ""); } catch (RuntimeException e) { u.avatar = ""; }
+            if (!u.avatar.startsWith("https://") || u.avatar.length() > 300) u.avatar = "";
+        }
+        if (!u.avatar.isEmpty()) m.put("avatar", u.avatar);
+        return m;
+    }
+
     static Map<String, Object> pub(User u) {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("id", u.id); m.put("name", u.name); m.put("code", u.code); m.put("seen", u.seen);
@@ -245,7 +257,7 @@ public final class SocialServer {
                     try { since = Long.parseLong(query(x, "since")); } catch (NumberFormatException e) { /* 0 */ }
                     Map<String, Object> r = new LinkedHashMap<>();
                     List<Object> fl = new ArrayList<>(), in = new ArrayList<>(), out = new ArrayList<>(), evs = new ArrayList<>(), inv = new ArrayList<>();
-                    for (String id : friends.getOrDefault(me.id, Collections.<String>emptySet())) if (users.containsKey(id)) fl.add(pub(users.get(id)));
+                    for (String id : friends.getOrDefault(me.id, Collections.<String>emptySet())) if (users.containsKey(id)) fl.add(pubFriend(users.get(id)));
                     for (String q : requests) {
                         String[] p = q.split(">");
                         if (p[1].equals(me.id) && users.containsKey(p[0])) in.add(pub(users.get(p[0])));
