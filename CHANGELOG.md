@@ -642,3 +642,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.43.3
 
 - The Badges card can be made shorter again (it scrolls its badges); it had been locked to the height of all of them. Its note at the bottom now wraps instead of being cut off.
+
+### 1.43.4
+
+- Game card outlines are centred on their pictures again (the frame was drawn a few pixels down and to the right of the card in themes with a frame, like DOS).
+- Scroll bars show a pointer for their own direction (a horizontal bar no longer shows the vertical edge pointer of the card under it).
+- Themes can style the round level bar (`ring` section in docs/THEMES.md). DOS, DOS Menu Bar and Terminal now use a block-segmented ring to match their bars; the Terminal ring follows its colour setting.

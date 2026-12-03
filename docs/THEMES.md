@@ -32,6 +32,9 @@ Unknown keys are ignored and a wrong value is reported under the theme in Settin
 `bg` page · `side` sidebar · `card` panels and cards · `text` · `muted` · `line` dividers and field outlines · `border` frame colour (defaults to `line`) · `chip` plain buttons · `onChip` text on plain buttons · `track` empty bars · `accent` · `onAccent` text on the accent · `good` `bad` `warn` prices, hearts, ratings · `status` `{BACKLOG, ACTIVE, IDLE, COMPLETED}` dot colours.
 `accentLocked: true` makes the theme's accent win over the one picked in Settings; otherwise a picked accent wins. The colour-blind mode, if turned on, wins over `good`/`bad`/`warn`.
 
+### ring
+The round level bar (Profile, Levels and the profile picture): `style` `round` (default) · `flat` · `segmented`; `thickness` 3 to 26; `size` 70 to 220 (the Profile page ring, default 104); `segments` 8 to 120 (for `segmented`); `fill` and `track` are `text`, `accent`, `muted` or `#rrggbb` (the fill follows the colour you pick in a theme's settings card when you name `text` or `accent`). Anything the person sets in Settings > Appearance > Profile look wins over the theme.
+
 ### shape
 | Key | Values |
 |---|---|
