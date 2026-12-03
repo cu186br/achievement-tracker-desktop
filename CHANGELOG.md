@@ -632,3 +632,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - Terminal theme: new retro pixel-art pointers (arrow, hand, text bar) that change colour with the Terminal colour you pick in Settings > Appearance.
 - Themes can recolour their pointers with a theme colour using `assets.cursorTint` (docs/THEMES.md).
+
+### 1.43.2
+
+- The small level card in the corner of the sidebar now has the theme's card outline (it was missing in DOS and the other themes).
+- Themes can have their own resize pointers (`resizeH`, `resizeV`, `resizeDiagDown`, `resizeDiagUp`); every built-in theme has them, so hovering a card or window edge shows a double arrow in the theme's style instead of the move cross.
+- Profile cards now close up gaps by themselves: after a theme change or a size change every card rises to just under the card above it.
