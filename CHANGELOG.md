@@ -627,3 +627,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - Themes can now have their own mouse pointers (`assets.cursors` and `assets.cursorHotspots`, documented in docs/THEMES.md). Every built-in theme (DOS, DOS Menu Bar, Aurora Glass, Windows 95, XP, 7 and Terminal) now has a full set: arrow, hand, text bar, move and wait.
 - New Settings > Appearance > Profile look card: round level bar thickness, size, ends (round, flat, segmented) and colours, with a live preview; also the size of your name and picture on the Profile page, which are bigger by default.
 - Statistics page: the figure tiles at the top and the text in the cards no longer get cut off (this showed in the Terminal theme); the words wrap and the figures shrink to fit.
+
+### 1.43.1
+
+- Terminal theme: new retro pixel-art pointers (arrow, hand, text bar) that change colour with the Terminal colour you pick in Settings > Appearance.
+- Themes can recolour their pointers with a theme colour using `assets.cursorTint` (docs/THEMES.md).

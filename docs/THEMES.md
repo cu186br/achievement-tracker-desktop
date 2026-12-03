@@ -112,6 +112,8 @@ Inside `assets`: `cursors` maps a pointer kind to a PNG (at most 128 x 128 pixel
 "assets": { "cursors": { "default": "assets/cursors/default.png", "hand": "assets/cursors/hand.png" },
             "cursorHotspots": { "default": [2, 2], "hand": [11, 3] } }
 ```
+`cursorTint` (also in `assets`) recolours the pointers with one of the theme's colours: `text`, `accent` or `muted`. The light parts of your picture take that colour and the dark outline becomes a deep shade of it, so draw the pointer white with a black outline. When the colour changes (for example a choice in the theme's own settings card) the pointers follow. The Terminal theme does this with `"cursorTint": "text"`.
+
 All built-in themes ship a full set (pointer pictures in their `assets/cursors` folder).
 
 ### effects
