@@ -664,3 +664,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.43.8
 
 - DOS Menu Bar: the menu bar uses the same text size as the program name, is centred beside it, and has a thin line between the tab buttons. New theme key `shape.navDividers` (docs/THEMES.md). In a narrow window the tab words shrink instead of overlapping.
+
+### 1.43.9
+
+- DOS Menu Bar: a longer line now separates the program name from the menu tabs (themes with `navDividers` and a menu along an edge).
