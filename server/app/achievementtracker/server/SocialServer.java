@@ -26,7 +26,7 @@ import java.util.concurrent.Executors;
  * It speaks plain HTTP; put it behind a reverse proxy (Caddy, nginx) for HTTPS when it is on the internet.
  */
 public final class SocialServer {
-    static final class User { String id, name, code, secretHash, profile = "{}", avatarSrc, avatar = ""; long seen, seq; final List<Map<String, Object>> events = new ArrayList<>(); }
+    static final class User { String id, name, code, secretHash, steamId = "", older = "", profile = "{}", avatarSrc, avatar = ""; long seen, seq; final List<Map<String, Object>> events = new ArrayList<>(); }
     static final class Party { String id, name, host; final List<String> members = new ArrayList<>(), invited = new ArrayList<>(); }
 
     static final Map<String, User> users = new LinkedHashMap<>();
@@ -41,6 +41,13 @@ public final class SocialServer {
     static final int MAX_TEXT = 500, MAX_EVENTS = 400;
     static final long KEEP_SEC = 14L * 86400;
     static HttpServer http;
+    /** Steam sign-ins in progress: a secret nonce the app holds -> the page address Steam sends the browser back to, and who signed in. */
+    static final class Pending { String returnTo, steamId = ""; long made; }
+    static final Map<String, Pending> pending = new HashMap<>();
+    static final long PENDING_MS = 10 * 60 * 1000L;
+    static final int MAX_DEVICES = 6;
+    /** Where Steam's OpenID sign-in lives (a system property lets the tests point it at a fake). */
+    static String steamOpenId() { return System.getProperty("at.steamopenid", "https://steamcommunity.com/openid/login"); }
 
     public static void main(String[] a) throws Exception {
         int port = a.length > 0 ? Integer.parseInt(a[0]) : 8787;
@@ -64,7 +71,7 @@ public final class SocialServer {
             Map<String, Object> u = Json.map(o);
             User x = new User();
             x.id = Json.str(u.get("id"), ""); x.name = Json.str(u.get("name"), ""); x.code = Json.str(u.get("code"), "");
-            x.secretHash = Json.str(u.get("secret"), ""); x.profile = Json.str(u.get("profile"), "{}"); x.seen = Json.lng(u.get("seen"), 0); x.seq = Json.lng(u.get("seq"), 0);
+            x.secretHash = Json.str(u.get("secret"), ""); x.steamId = Json.str(u.get("steam"), ""); x.older = Json.str(u.get("older"), ""); x.profile = Json.str(u.get("profile"), "{}"); x.seen = Json.lng(u.get("seen"), 0); x.seq = Json.lng(u.get("seq"), 0);
             for (Object e : Json.list(u.get("events"))) x.events.add(Json.map(e));
             users.put(x.id, x);
         }
@@ -84,7 +91,7 @@ public final class SocialServer {
         List<Object> us = new ArrayList<>();
         for (User x : users.values()) {
             Map<String, Object> u = new LinkedHashMap<>();
-            u.put("id", x.id); u.put("name", x.name); u.put("code", x.code); u.put("secret", x.secretHash); u.put("profile", x.profile); u.put("seen", x.seen); u.put("seq", x.seq); u.put("events", new ArrayList<Object>(x.events));
+            u.put("id", x.id); u.put("name", x.name); u.put("code", x.code); u.put("secret", x.secretHash); u.put("steam", x.steamId); u.put("older", x.older); u.put("profile", x.profile); u.put("seen", x.seen); u.put("seq", x.seq); u.put("events", new ArrayList<Object>(x.events));
             us.add(u);
         }
         List<Object> fs = new ArrayList<>(), ps = new ArrayList<>();
@@ -181,7 +188,89 @@ public final class SocialServer {
         if (id == null || sec == null) return null;
         User u;
         synchronized (SocialServer.class) { u = users.get(id); }
-        return u != null && MessageDigest.isEqual(u.secretHash.getBytes(StandardCharsets.UTF_8), hash(sec).getBytes(StandardCharsets.UTF_8)) ? u : null;
+        if (u == null) return null;
+        byte[] h = hash(sec).getBytes(StandardCharsets.UTF_8);
+        if (MessageDigest.isEqual(u.secretHash.getBytes(StandardCharsets.UTF_8), h)) return u;
+        for (String o : u.older.split(",")) if (!o.isEmpty() && MessageDigest.isEqual(o.getBytes(StandardCharsets.UTF_8), h)) return u;
+        return null;
+    }
+
+    /** Gives an account a new device secret and keeps the newest few older ones, so other computers stay signed in. */
+    static String addDevice(User u) {
+        String secret = random(24);
+        List<String> keep = new ArrayList<>();
+        if (!u.secretHash.isEmpty()) keep.add(u.secretHash);
+        for (String o : u.older.split(",")) if (!o.isEmpty()) keep.add(o);
+        while (keep.size() > MAX_DEVICES - 1) keep.remove(keep.size() - 1);
+        u.older = String.join(",", keep);
+        u.secretHash = hash(secret);
+        return secret;
+    }
+
+    // ---- sign in with Steam (OpenID) --------------------------------------------------------------
+
+    static String enc(String v) { try { return java.net.URLEncoder.encode(v, "UTF-8"); } catch (java.io.UnsupportedEncodingException e) { throw new IllegalStateException(e); } }
+
+    /** The address people use to reach this server, as the browser sees it (it comes through the tunnel or proxy). */
+    static String baseOf(HttpExchange x) {
+        String host = x.getRequestHeaders().getFirst("Host");
+        if (host == null || host.isEmpty() || !host.matches("[A-Za-z0-9.:\\-\\[\\]]+")) host = "localhost";
+        String proto = x.getRequestHeaders().getFirst("X-Forwarded-Proto");
+        if (proto == null || !(proto.equals("https") || proto.equals("http"))) proto = "http";
+        return proto + "://" + host;
+    }
+
+    static void html(HttpExchange x, int code, String title, String text) throws IOException {
+        String page = "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>" + title + "</title>"
+            + "<body style='font-family:system-ui,sans-serif;background:#10141a;color:#e8eef5;display:grid;place-items:center;height:100vh;margin:0'>"
+            + "<div style='max-width:420px;padding:28px;text-align:center'><h2 style='margin:0 0 12px'>" + title + "</h2><p style='color:#a8b3c2'>" + text + "</p></div>";
+        byte[] b = page.getBytes(StandardCharsets.UTF_8);
+        x.getResponseHeaders().set("Content-Type", "text/html; charset=utf-8");
+        x.sendResponseHeaders(code, b.length);
+        x.getResponseBody().write(b);
+        x.close();
+    }
+
+    static void expirePending() { long now = System.currentTimeMillis(); pending.values().removeIf(p -> now - p.made > PENDING_MS); }
+
+    /** Asks Steam whether the sign-in answer is genuine and returns the 17-digit Steam id, or "". */
+    static String verifySteam(Map<String, String> q, String expectedReturn) {
+        try {
+            if (!"id_res".equals(q.get("openid.mode")) || !expectedReturn.equals(q.get("openid.return_to"))) return "";
+            String claimed = q.getOrDefault("openid.claimed_id", "");
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("^https?://steamcommunity\\.com/openid/id/(\\d{17})$").matcher(claimed);
+            if (!m.matches()) return "";
+            StringBuilder post = new StringBuilder();
+            for (Map.Entry<String, String> e : q.entrySet()) {
+                if (!e.getKey().startsWith("openid.")) continue;
+                String v = e.getKey().equals("openid.mode") ? "check_authentication" : e.getValue();
+                if (post.length() > 0) post.append('&');
+                post.append(enc(e.getKey())).append('=').append(enc(v));
+            }
+            java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(steamOpenId()).openConnection();
+            c.setConnectTimeout(8000); c.setReadTimeout(12000);
+            c.setRequestMethod("POST"); c.setDoOutput(true);
+            c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+            c.getOutputStream().write(post.toString().getBytes(StandardCharsets.UTF_8));
+            if (c.getResponseCode() != 200) return "";
+            ByteArrayOutputStream o = new ByteArrayOutputStream();
+            InputStream in = c.getInputStream();
+            byte[] buf = new byte[2048];
+            int n;
+            while ((n = in.read(buf)) > 0 && o.size() < 8192) o.write(buf, 0, n);
+            return new String(o.toByteArray(), StandardCharsets.UTF_8).contains("is_valid:true") ? m.group(1) : "";
+        } catch (IOException | RuntimeException e) { return ""; }
+    }
+
+    static Map<String, String> allQuery(HttpExchange x) {
+        Map<String, String> q = new LinkedHashMap<>();
+        String raw = x.getRequestURI().getRawQuery();
+        if (raw == null) return q;
+        for (String kv : raw.split("&")) {
+            int i = kv.indexOf('=');
+            try { q.put(java.net.URLDecoder.decode(i < 0 ? kv : kv.substring(0, i), "UTF-8"), i < 0 ? "" : java.net.URLDecoder.decode(kv.substring(i + 1), "UTF-8")); } catch (Exception e) { /* skip */ }
+        }
+        return q;
     }
 
     /** A friend's entry: the same, plus the picture address from their shared overview (read again only when their profile changes). */
@@ -225,6 +314,66 @@ public final class SocialServer {
             String path = x.getRequestURI().getPath(), method = x.getRequestMethod();
             if (limited(x, "all", 600, 60000)) { send(x, 429, err("Too many requests. Wait a minute.")); return; }
             if (path.equals("/")) { send(x, 200, Collections.singletonMap("server", "achievement-tracker-friends")); return; }
+            if (path.equals("/auth/start") && method.equals("GET")) {
+                String nonce = query(x, "nonce");
+                if (!nonce.matches("[0-9a-f]{32}")) { html(x, 400, "Something is wrong", "This link is not valid. Start again from the app."); return; }
+                if (limited(x, "auth", 30, 3600000)) { html(x, 429, "Too many tries", "Wait a little and start again."); return; }
+                String back = baseOf(x) + "/auth/return?nonce=" + nonce;
+                synchronized (SocialServer.class) {
+                    expirePending();
+                    if (pending.size() > 2000) pending.clear();
+                    Pending pd = new Pending(); pd.returnTo = back; pd.made = System.currentTimeMillis();
+                    pending.put(nonce, pd);
+                }
+                String id = "http://specs.openid.net/auth/2.0/identifier_select";
+                String url = steamOpenId() + "?openid.ns=" + enc("http://specs.openid.net/auth/2.0") + "&openid.mode=checkid_setup&openid.return_to=" + enc(back)
+                    + "&openid.realm=" + enc(baseOf(x)) + "&openid.identity=" + enc(id) + "&openid.claimed_id=" + enc(id);
+                x.getResponseHeaders().set("Location", url);
+                x.sendResponseHeaders(302, -1);
+                x.close();
+                return;
+            }
+            if (path.equals("/auth/return") && method.equals("GET")) {
+                Map<String, String> q = allQuery(x);
+                String nonce = q.getOrDefault("nonce", "");
+                Pending pd;
+                synchronized (SocialServer.class) { expirePending(); pd = pending.get(nonce); }
+                if (pd == null) { html(x, 400, "That took too long", "This sign-in has expired. Start again from the app."); return; }
+                String sid = verifySteam(q, pd.returnTo);
+                if (sid.isEmpty()) { html(x, 400, "Steam did not confirm it", "The sign-in could not be checked. Close this tab and try again from the app."); return; }
+                synchronized (SocialServer.class) { pd.steamId = sid; }
+                html(x, 200, "You are signed in with Steam", "You can close this tab and go back to Achievement Tracker.");
+                return;
+            }
+            if (path.equals("/auth/claim") && method.equals("POST")) {
+                if (limited(x, "claim", 120, 3600000)) { send(x, 429, err("Too many tries. Wait a little.")); return; }
+                Map<String, Object> b = body(x);
+                String nonce = Json.str(b.get("nonce"), "");
+                synchronized (SocialServer.class) {
+                    expirePending();
+                    Pending pd = pending.get(nonce);
+                    if (pd == null) { send(x, 404, err("This sign-in has expired. Start again.")); return; }
+                    if (pd.steamId.isEmpty()) { send(x, 202, Collections.<String, Object>singletonMap("pending", true)); return; }
+                    pending.remove(nonce);
+                    User u = null;
+                    for (User c : users.values()) if (pd.steamId.equals(c.steamId)) u = c;
+                    boolean existing = u != null;
+                    if (u == null) {
+                        u = new User();
+                        u.id = random(8); u.steamId = pd.steamId;
+                        u.name = clean(Json.str(b.get("name"), ""), 24); if (u.name.isEmpty()) u.name = "Player";
+                        u.code = newCode(); u.secretHash = "";
+                        users.put(u.id, u);
+                    }
+                    u.seen = System.currentTimeMillis() / 1000;
+                    String secret = addDevice(u);
+                    save();
+                    Map<String, Object> r = new LinkedHashMap<>();
+                    r.put("id", u.id); r.put("secret", secret); r.put("code", u.code); r.put("name", u.name); r.put("existing", existing); r.put("steam", true);
+                    send(x, 200, r);
+                }
+                return;
+            }
             if (path.equals("/register") && method.equals("POST")) {
                 if (limited(x, "reg", 10, 3600000)) { send(x, 429, err("Too many sign-ups from this address.")); return; }
                 Map<String, Object> b = body(x);
@@ -243,7 +392,21 @@ public final class SocialServer {
             if (path.startsWith("/dm") || path.startsWith("/party")) { if (limited(x, "msg", 120, 60000)) { send(x, 429, err("Slow down a little.")); return; } }
             synchronized (SocialServer.class) {
                 long now = System.currentTimeMillis() / 1000;
-                if (path.equals("/profile") && method.equals("POST")) {
+                if (path.equals("/auth/link") && method.equals("POST")) {
+                    expirePending();
+                    Pending pd = pending.get(Json.str(b.get("nonce"), ""));
+                    if (pd == null) { send(x, 404, err("This sign-in has expired. Start again.")); return; }
+                    if (pd.steamId.isEmpty()) { send(x, 202, Collections.<String, Object>singletonMap("pending", true)); return; }
+                    for (User c : users.values()) if (pd.steamId.equals(c.steamId) && c != me) { pending.remove(Json.str(b.get("nonce"), "")); send(x, 409, err("That Steam account already has a friends account. Sign in with Steam to use it instead.")); return; }
+                    pending.remove(Json.str(b.get("nonce"), ""));
+                    me.steamId = pd.steamId;
+                    save();
+                    send(x, 200, Collections.<String, Object>singletonMap("steam", true));
+                } else if (path.equals("/me") && method.equals("GET")) {
+                    Map<String, Object> r = new LinkedHashMap<>();
+                    r.put("id", me.id); r.put("code", me.code); r.put("name", me.name); r.put("steam", !me.steamId.isEmpty());
+                    send(x, 200, r);
+                } else if (path.equals("/profile") && method.equals("POST")) {
                     String text = Json.write(b);
                     if (text.length() > 100000) { send(x, 413, err("The profile is too big.")); return; }
                     me.profile = text; me.seen = now;

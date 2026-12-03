@@ -42,6 +42,12 @@
 
 **A friend cannot see my profile.** Under "Share with friends" tick the parts you want to publish; it is sent after each update.
 
+**"Sign in with Steam" does nothing or says not found.** The friends server must be updated to a version that supports it (`docker compose up -d --build`). Also check the server address works in a browser.
+
+**Steam sign-in says it could not be confirmed.** Close the tab and try again from the program. The server must be able to reach steamcommunity.com.
+
+**I deleted my data and want my friend code back.** Social > Friends > **Sign in with Steam**, with the same Steam account you used before. Accounts made with "Create without Steam" cannot be recovered.
+
 ## Data
 
 **I lost my data.** Settings > Backup and restore > **Restore**. The newest 5 daily backups are kept.

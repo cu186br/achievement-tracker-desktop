@@ -6,9 +6,19 @@ The **Social** page needs a **friends server**: a small Java program that you or
 
 1. Open **Social > Friends**.
 2. Enter the server address (for example `https://friends.example.com` or `http://192.168.1.20:8787`) and your name.
-3. Press **Create my account**. You get an **8-character friend code**.
+3. Press **Sign in with Steam**. Your browser opens Steam's own sign-in page; when you are done, go back to the program. You get an **8-character friend code**.
 
-Everyone on the same server uses the same address, then swaps friend codes. There are no passwords, and no Steam key or other private data leaves your computer.
+Everyone on the same server uses the same address, then swaps friend codes. There are no passwords to remember, and no Steam key or other private data leaves your computer.
+
+### Your account is kept by the server
+
+The server keeps your account (name, friend code, friends, chats waiting for you) tied to your **Steam ID**. If you delete the program's data, reinstall, or move to a new computer, press **Sign in with Steam** again and you get the **same account, friend code and friends** back. Nothing is ever reset. You can be signed in on up to 6 computers at once.
+
+Steam does the checking in your browser (it is Steam's normal "Sign in through Steam" page, the same one many websites use). The program and the server never see your Steam password; the server only learns your public Steam ID.
+
+- **Already have an account from before?** Open Social > Friends and press **Link to Steam**. Your friend code and friends stay exactly as they are.
+- **Create without Steam** still exists, but that account lives only on your computer and cannot be got back if its data is lost.
+- If the browser cannot be opened, the sign-in address is copied so you can paste it into one yourself. Finishing the sign-in has five minutes.
 
 ## Friends
 

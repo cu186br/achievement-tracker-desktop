@@ -593,3 +593,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Theme API: hide the system title bar.** `shape.frameless: true` removes the operating system title bar and frame; the theme draws its own title bar with minimise, maximise and close, which you can drag and double-click to maximise, and the window is resized from its outer edge.
 - Fixed the Windows 95, Windows XP, Windows 7 Glass and Terminal themes ignoring their sidebar width.
 - **New documentation.** A rewritten, friendlier README with screenshots, and in-depth guides in the `docs` folder: getting started, every page, game lists, updating, levels and badges, Discord and notifications, friends and the server, every setting, themes (guide and reference), data and privacy, shortcuts, troubleshooting and building.
+
+### 1.39.0
+
+- **Friends accounts are kept by the server.** New: **Sign in with Steam** (Steam's own OpenID page in your browser). The server ties your account to your Steam ID, so after deleting the program data, reinstalling or moving computers, signing in again gives the same account, friend code, friends and chats. Several computers can be signed in at once (up to 6). Existing accounts can **Link to Steam** without changing their friend code. "Create without Steam" remains for old servers and for people who prefer it. **Update the friends server** (`docker compose up -d --build`) to use this.
