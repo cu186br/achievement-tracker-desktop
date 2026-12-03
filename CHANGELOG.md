@@ -511,3 +511,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.27.10
 
 - **Play Steam games from the app.** Right-click a Steam game and choose "Play in Steam", or press "Play in Steam" in the game's details window. It starts the game through Steam (Steam opens first if it is not running). If Steam is not installed, the app tells you.
+
+### 1.27.11
+
+- **Friends see your achievement cards.** If the Rarest achievements or Achievement showcase card is on your profile, it is now shared with your friends (under the Showcase share setting) and shows on their Showcase tab for you, with the picture, name, description and rarity. A card you turned off is not shared. Friends see it once both of you are on this version.
