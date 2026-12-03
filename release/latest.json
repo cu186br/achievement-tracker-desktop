@@ -1,1 +1,1 @@
-{"version":"1.27.2","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"0dcf868f1fc3ba6b4fac30c6aa5827d161a461e00f1bc17283378cc3203b53b2","notes":"Bigger Edit goals, lift-and-drag goals, currency in the buy list"}
+{"version":"1.27.3","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"101f93d2ec9a687597caefc264e221af9348f2ceccecfa8e2425f697dd8a0303","notes":"Fix achievement picker not loading a Steam game"}

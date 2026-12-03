@@ -477,3 +477,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Edit goals window** is bigger.
 - **Moving goals** now looks like picking up a card: the goal lifts with a shadow and a glowing edge, follows the pointer, and its place shows as a dashed outline until you let go. This works on the Profile and Highlights goal cards and in the Edit goals window.
 - **Prices in the To buy list view** (Price and Lowest seen) now show the store country's currency, like "CAD 19.99", instead of a bare number.
+
+### 1.27.3
+
+- **Fix: choosing a Steam game in the achievement picker loaded nothing** when your Steam ID in Settings was a profile name rather than the 17-digit number. The name is now looked up first, like everywhere else, so the game's earned achievements load.
