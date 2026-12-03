@@ -50,10 +50,11 @@ public final class SocialServer {
         http.createContext("/", SocialServer::handle);
         http.setExecutor(Executors.newFixedThreadPool(8));
         http.start();
+        VoiceServer.start(port + 1);                 // voice chat: its own port next to this one
         System.out.println("Friends server listening on port " + port + ", data in " + file.toAbsolutePath());
     }
 
-    public static void stop() { if (http != null) { http.stop(0); http = null; } }
+    public static void stop() { if (http != null) { http.stop(0); http = null; } VoiceServer.stop(); }
 
     // ---- storage --------------------------------------------------------------------------------
 

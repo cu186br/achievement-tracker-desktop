@@ -3,5 +3,5 @@
 set -e
 cd "$(dirname "$0")/.."
 OUT=$(mktemp -d)
-javac -d "$OUT" app/src/main/java/app/achievementtracker/core/Json.java server/app/achievementtracker/server/SocialServer.java
+javac -d "$OUT" app/src/main/java/app/achievementtracker/core/Json.java server/app/achievementtracker/server/*.java
 exec java -cp "$OUT" app.achievementtracker.server.SocialServer "$@"

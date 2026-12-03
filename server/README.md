@@ -9,7 +9,7 @@ sh server/run.sh 8787 social-data.json
 On plain Windows (no Git Bash/WSL), from the repo folder:
 
 ```
-javac -d out app\src\main\java\app\achievementtracker\core\Json.java server\app\achievementtracker\server\SocialServer.java
+javac -d out app\src\main\java\app\achievementtracker\core\Json.java server\app\achievementtracker\server\*.java
 java -cp out app.achievementtracker.server.SocialServer 8787 social-data.json
 ```
 
@@ -28,6 +28,7 @@ The repo root has a `Dockerfile` and a `docker-compose.yml` that run the server 
 1. In Cloudflare (Zero Trust > Networks > Tunnels) create a tunnel, choose **Docker**, and copy the token. Add a public hostname such as `friends.yourdomain.com` with service `HTTP` and URL `localhost:8787`.
 2. On the server, in the repo folder, create a file named `.env` containing `TUNNEL_TOKEN=` followed by the token.
 3. Run `docker compose up -d --build`.
-4. In the app, open Friends and use `https://friends.yourdomain.com` as the server address.
+4. For **voice chat**, add a second public hostname entry to the same tunnel: the same hostname (`friends.yourdomain.com`), Path `voice`, service `HTTP`, URL `localhost:8788`. Put it **above** the entry without a path (drag to reorder), so `/voice` goes to the voice port and everything else to 8787.
+5. In the app, open Friends and use `https://friends.yourdomain.com` as the server address.
 
 The data file is kept in the `data` folder next to `docker-compose.yml`, so it survives rebuilds. Back that folder up. Update with `git pull` and `docker compose up -d --build`. Logs: `docker compose logs -f`.

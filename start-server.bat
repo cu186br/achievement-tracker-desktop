@@ -3,7 +3,7 @@ rem Starts the Achievement Tracker friends server. Needs a JDK 17 or newer (java
 cd /d "%~dp0"
 if not exist out\app\achievementtracker\server\SocialServer.class (
   echo Building the server...
-  javac -d out app\src\main\java\app\achievementtracker\core\Json.java server\app\achievementtracker\server\SocialServer.java
+  javac -d out app\src\main\java\app\achievementtracker\core\Json.java server\app\achievementtracker\server\*.java
   if errorlevel 1 (
     echo Could not build. Install a JDK 17 or newer from adoptium.net and try again.
     pause
