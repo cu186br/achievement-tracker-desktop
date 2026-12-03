@@ -485,3 +485,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.27.4
 
 - **Achievement pictures**: the Achievement showcase and Rarest achievements tiles now show each achievement's own icon. Picks you choose keep their icon. The automatic Rarest achievements card looks its icons up from Steam once (in the background, needs your Steam key) and remembers them.
+
+### 1.27.5
+
+- **Update link is hidden** in Settings > About and help. Tick **Show the update link** there to see or change it. The link itself is kept either way.
+- **Achievement descriptions** now show on the Achievement showcase and Rarest achievements tiles (and in the hover text), under the name.
+- **More achievement icons**: when Steam's own list leaves a game's pictures out (Bongo Cat, for example), they are now read from your public Steam stats page instead. Picks keep their icon. For the automatic Rarest card, icons are looked up again once per run for games that had none.
