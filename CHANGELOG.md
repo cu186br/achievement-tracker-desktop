@@ -648,3 +648,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - Game card outlines are centred on their pictures again (the frame was drawn a few pixels down and to the right of the card in themes with a frame, like DOS).
 - Scroll bars show a pointer for their own direction (a horizontal bar no longer shows the vertical edge pointer of the card under it).
 - Themes can style the round level bar (`ring` section in docs/THEMES.md). DOS, DOS Menu Bar and Terminal now use a block-segmented ring to match their bars; the Terminal ring follows its colour setting.
+
+### 1.43.5
+
+- Pointers now match how things move, in every theme: left/right arrows over sliders, the colour hue bar, the chart marker and horizontal scroll bars; up/down arrows over vertical scroll bars and list rows or menu items you are dragging; the four-way pointer over things that move in any direction (cards, the colour square).
