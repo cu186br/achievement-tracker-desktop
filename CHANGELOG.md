@@ -416,3 +416,10 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
   - A header card with their initial, name, level and title, and whether they are online.
   - Overview stats line up with the label on the left and the value on the right, with thin dividers. Compare reads You | stat | Them, and the higher number is lit.
   - Badges are cards in two columns, goals are cards with a bar like your own, and long text ends in "…".
+
+### 1.25.0
+
+- **Profile pictures.** Your Steam picture is read when the program starts (not only during an update), shown on your profile, and shared with friends along with your overview. Friends see it in the header of your profile window; if you have not set one up they see your initial.
+- **Showcase shows game banners.** A friend's showcase now shows each game's banner (Steam header or RetroAchievements picture) on its card. Only pictures from Steam's and RetroAchievements' own servers are loaded.
+- **Compare is now a toggle.** The Compare tab is gone. On Overview and Badges there is a Compare with me button: Overview shows You | stat | Them, and Badges shows every badge either of you has with a tick for who has it, plus a You, Them and Both count.
+- **Wider profile window** (980 pixels) so cards and banners have room.
