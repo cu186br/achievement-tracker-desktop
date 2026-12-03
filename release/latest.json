@@ -1,1 +1,1 @@
-{"version":"1.40.2","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"7e4d3c093fcc08fe7f21b1bb4e113f4de782cfa920fc5843e02daacfaf0dc9d6","notes":"Rich Presence on by default"}
+{"version":"1.41.0","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"ce68cd877a748d45118e99144a1871c0180f27b4a2e3e4437d52cff6c692e133","notes":"Themes can add their own settings cards; Terminal colour card."}

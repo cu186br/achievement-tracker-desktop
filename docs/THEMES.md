@@ -81,6 +81,26 @@ Moves the parts of the main window. Every part has a name and every area has a n
 **Areas:** `header-left` · `header-center` · `header-right` · `header-below` · `sidebar-top` · `sidebar-bottom` · `bottom-left` · `bottom-center` · `bottom-right` · `hidden`.
 `nav` and `more` can never be hidden (you would be locked out), and are reported if a theme tries. A part can be placed anywhere, including a text box in the sidebar or the menu in the header; very full bars will simply run out of room. Buttons inside pages (for example Sort or List view) are not moved. They follow the page.
 
+### settings
+A theme can add its own cards to Settings > Appearance, right after the Themes card, so people can adjust it without editing the file. While a theme is active the built-in colour pickers (accent, background, card) are hidden, since the theme owns the colours.
+
+```json
+"settings": [
+  { "title": "Terminal colour", "description": "Pick the text colour.",
+    "options": [
+      { "id": "phosphor", "type": "choice", "label": "Colour", "default": "green",
+        "choices": [
+          { "value": "green", "label": "Green", "swatch": "#33ff66" },
+          { "value": "amber", "label": "Amber", "swatch": "#ffb000",
+            "colors": { "text": "#ffb000", "muted": "#b37b00", "border": "#b37b00" } } ] },
+      { "id": "custom", "type": "color", "label": "Or your own colour", "default": "",
+        "sets": ["text", "onChip"],
+        "derive": { "muted": 0.35, "border": 0.35 } } ] } ]
+```
+- A **choice** option shows one round swatch per choice. The chosen choice's `colors` are laid over the theme's `colors` (same names as the colors section).
+- A **color** option shows a Choose button. The picked colour is written to every colour named in `sets`. `derive` makes other colours from it by mixing with the theme's `bg` (0 = the picked colour, 1 = the background).
+- Each option remembers its value per theme. Options with an unknown type, empty cards and invalid colours are ignored and reported in the theme's problems list.
+
 ### motion
 `pages`: `fade` (built-in) · `wipe` (drawn from the top a few lines at a time) · `none`. `pageMs`: speed, 0 keeps the built-in one. Booleans (false turns that one off): `splash` (start-up), `scroll` (smooth wheel scrolling), `intro` (bars filling), `confetti`, `effects` (level-up and prestige animations, flicker), `hover`.
 Settings > Appearance > Accessibility > "Turn off all animations" overrides all of these.

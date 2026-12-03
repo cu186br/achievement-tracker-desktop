@@ -609,3 +609,10 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.40.2
 
 - Discord Rich Presence is now on by default (turn it off in Settings > Discord > Discord Rich Presence).
+
+### 1.41.0
+
+- Themes can add their own cards to Settings > Appearance (colour choices and colour pickers) through a new `settings` section, documented in docs/THEMES.md.
+- The Terminal theme has a new "Terminal colour" card: green, amber, cyan, magenta, white or your own colour.
+- While a theme is active, the custom accent/background/card colour options in Appearance are hidden because the theme owns the colours.
+- Terminal theme buttons that are not highlighted are no longer drawn dim.
