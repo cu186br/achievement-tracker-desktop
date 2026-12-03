@@ -442,3 +442,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - **Developer tools** has a **Test desktop notifications** section with a button for each kind of pop-up (message, party message, party invite, friend request, friend online, update finished). They show even if notifications are switched off in Settings.
 - **Friends list pictures** now use each friend's own picture (their Steam one) and remember it, so it still shows if the server did not send one.
+
+### 1.26.4
+
+- **Desktop notifications**: the first pop-up after the tray icon is created now waits a moment, because Windows can drop one sent in the same instant. The test buttons also say what to check in Windows if nothing shows.

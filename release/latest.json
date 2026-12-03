@@ -1,1 +1,1 @@
-{"version":"1.26.3","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"287c555bff40c88138d4bf53777ab60080fb33b61322cfe02351f743f06355d2","notes":"Test desktop notifications in Developer tools; friend list pictures"}
+{"version":"1.26.4","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"4110fc155669c2b57e7562f8d4e2205c88b5c4fb95efd75c91d978486c661c86","notes":"Fix first desktop notification being dropped"}
