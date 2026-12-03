@@ -450,3 +450,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.26.5
 
 - **Friends page updates by itself**: changes from the server (friends accepting, going online or offline, new friends, removed friends) show up within a couple of seconds, without switching tabs. It keeps your scroll position and waits while you are typing in a box.
+
+### 1.26.6
+
+- **Friends server**: the server address on the Friends page is now filled in with https://friends.craytech.dev, so you only need to type your name and press Create my account. You can still change it.
