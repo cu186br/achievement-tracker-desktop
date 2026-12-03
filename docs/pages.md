@@ -20,7 +20,7 @@ Your player card shows your name, picture, Steam level, the year you joined, you
 
 **Arranging cards**
 
-- Drag a card to move it. Pull its right or bottom edge to resize it.
+- Drag a card to move it. Pull any edge or corner to resize it; a card never gets smaller than its text needs.
 - Cards snap to the page edges and to each other, never overlap, and bounce when others get in the way. When you let go, a card rises to the nearest snap point above it. The page keeps its scroll position while you work.
 - **Manage cards** (top right) switches cards on and off. A card you turn back on appears below the others. Right-click a card to hide it or reset it.
 - **Spacer cards:** in Manage cards, **Add a spacer** as many times as you like. A spacer is an empty, resizable card with a dashed outline. Right-click one to remove it.

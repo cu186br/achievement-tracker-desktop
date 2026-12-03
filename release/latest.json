@@ -1,1 +1,1 @@
-{"version":"1.41.0","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"ce68cd877a748d45118e99144a1871c0180f27b4a2e3e4437d52cff6c692e133","notes":"Themes can add their own settings cards; Terminal colour card."}
+{"version":"1.42.0","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"d61e4c3399c2b07e15acf610ac95145b1cb4a39929b1c99bff350bbd1b7671d5","notes":"Resize cards from every edge; cards fit their text."}

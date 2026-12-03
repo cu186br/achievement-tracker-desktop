@@ -616,3 +616,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - The Terminal theme has a new "Terminal colour" card: green, amber, cyan, magenta, white or your own colour.
 - While a theme is active, the custom accent/background/card colour options in Appearance are hidden because the theme owns the colours.
 - Terminal theme buttons that are not highlighted are no longer drawn dim.
+
+### 1.42.0
+
+- Profile cards can now be resized from every edge and corner, not just the right and bottom.
+- Cards size themselves so their text always fits, with or without a theme: they can no longer be made smaller than their content needs.
