@@ -574,3 +574,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - **Windows 95 and Windows XP themes.** Two complete built-in looks: Windows 95 (grey 3D buttons, sunken boxes, navy title bar, classic scroll bars, taskbar with a Start button that opens the page menu, pixel icons) and Windows XP (blue Luna title bars with rounded tops, glossy buttons with an orange glow, blue taskbar with a green Start button, blue side panel, glossy icons). All artwork is original.
 - Theme API additions behind them: 3D bevel frames, sunken fields, classic scroll bars, gradient title bars, title bar header with window buttons, taskbar status bar, Start button, selection colours, tooltips. See docs/THEMES.md > Classic window looks.
+
+### 1.35.0
+
+- **Windows 7 Glass** theme added: glassy light-blue title bar, soft glossy buttons, pale blue side panel, dark glass taskbar with a round Start button. Original artwork.
