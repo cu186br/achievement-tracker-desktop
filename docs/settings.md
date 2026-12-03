@@ -32,6 +32,8 @@ Game details on your Steam profile must be **Public**.
 
 ## Appearance
 
+The **Profile look** card changes the round level bar (thickness, size, round, flat or segmented ends, its colour and the colour of the empty part) and how big your name and Steam picture are on the Profile page. A live preview shows the ring; press Apply to use it. Reset brings the defaults back.
+
 When a theme is active the Theme-and-colours card hides the accent, background and card colour pickers (the theme owns the colours) and shows a note. A theme can add its own cards here instead; the Terminal theme has a **Terminal colour** card with green, amber, cyan, magenta and white, or your own colour.
 
 **Theme and colours.** The theme (Dark, Black, Light, Midnight, Forest, Mocha, Paper and more), 16 accent colours or your own, your own background and card colours (the text colour follows the theme) with one colour picker (hue, saturation, brightness) and a Reset button, **text size** (11 to 20, default 20), and the border on finished games (gold, your accent, rainbow, none). Press **Apply**.

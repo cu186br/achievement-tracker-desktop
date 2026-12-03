@@ -621,3 +621,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - Profile cards can now be resized from every edge and corner, not just the right and bottom.
 - Cards size themselves so their text always fits, with or without a theme: they can no longer be made smaller than their content needs.
+
+### 1.43.0
+
+- Themes can now have their own mouse pointers (`assets.cursors` and `assets.cursorHotspots`, documented in docs/THEMES.md). Every built-in theme (DOS, DOS Menu Bar, Aurora Glass, Windows 95, XP, 7 and Terminal) now has a full set: arrow, hand, text bar, move and wait.
+- New Settings > Appearance > Profile look card: round level bar thickness, size, ends (round, flat, segmented) and colours, with a live preview; also the size of your name and picture on the Profile page, which are bigger by default.
+- Statistics page: the figure tiles at the top and the text in the cards no longer get cut off (this showed in the Terminal theme); the words wrap and the figures shrink to fit.

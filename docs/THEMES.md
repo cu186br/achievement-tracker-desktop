@@ -105,6 +105,15 @@ A theme can add its own cards to Settings > Appearance, right after the Themes c
 `pages`: `fade` (built-in) · `wipe` (drawn from the top a few lines at a time) · `none`. `pageMs`: speed, 0 keeps the built-in one. Booleans (false turns that one off): `splash` (start-up), `scroll` (smooth wheel scrolling), `intro` (bars filling), `confetti`, `effects` (level-up and prestige animations, flicker), `hover`.
 Settings > Appearance > Accessibility > "Turn off all animations" overrides all of these.
 
+### cursors (mouse pointers)
+Inside `assets`: `cursors` maps a pointer kind to a PNG (at most 128 x 128 pixels, 32 x 32 is the usual size; transparency works): `default` (the arrow), `hand` (over buttons and links), `text` (over text boxes), `move` (when dragging a card), `wait`. A kind you leave out keeps the system pointer. `cursorHotspots` gives the pixel that does the pointing for each kind as `[x, y]` from the top left (default `[0, 0]`; a hand usually points with its fingertip, a text bar or cross with its middle). Resize arrows always stay the system ones. Windows may draw pointers larger than 32 pixels only when pointer size is raised in its settings, so 32 x 32 is the safe choice.
+
+```json
+"assets": { "cursors": { "default": "assets/cursors/default.png", "hand": "assets/cursors/hand.png" },
+            "cursorHotspots": { "default": [2, 2], "hand": [11, 3] } }
+```
+All built-in themes ship a full set (pointer pictures in their `assets/cursors` folder).
+
 ### effects
 Drawn over the whole window, clicks go straight through: `scanlines` 0 to 1 (darkness of one line in every `scanlineGap`, 2 to 8) · `vignette` 0 to 1 · `flicker` 0 to 0.2 (a faint brightness wobble; stops when animations are off).
 
