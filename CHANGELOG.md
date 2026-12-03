@@ -638,3 +638,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - The small level card in the corner of the sidebar now has the theme's card outline (it was missing in DOS and the other themes).
 - Themes can have their own resize pointers (`resizeH`, `resizeV`, `resizeDiagDown`, `resizeDiagUp`); every built-in theme has them, so hovering a card or window edge shows a double arrow in the theme's style instead of the move cross.
 - Profile cards now close up gaps by themselves: after a theme change or a size change every card rises to just under the card above it.
+
+### 1.43.3
+
+- The Badges card can be made shorter again (it scrolls its badges); it had been locked to the height of all of them. Its note at the bottom now wraps instead of being cut off.
