@@ -660,3 +660,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.43.7
 
 - DOS Menu Bar footer: the level card now shows the XP count after its bar (one line shorter, so the footer bar is as short as in the other themes), and the version card reaches the right edge with the same margin as the level card on the left. Any theme that puts the level card in the bottom bar gets the shorter card.
+
+### 1.43.8
+
+- DOS Menu Bar: the menu bar uses the same text size as the program name, is centred beside it, and has a thin line between the tab buttons. New theme key `shape.navDividers` (docs/THEMES.md). In a narrow window the tab words shrink instead of overlapping.
