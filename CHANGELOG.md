@@ -499,3 +499,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.27.7
 
 - **Achievement pictures are always pulled.** Once per run, in the background (progress in the bottom left), the app now loads the picture of every rare achievement it has kept and every one you picked, game by game, so tiles and the picker no longer show blanks.
+
+### 1.27.8
+
+- **Pictures for active and completed games.** Achievement pictures are now loaded straight away for games you have already checked (before the slow all-time scan starts), and names are matched ignoring capitals, spacing and curly quotes, so achievements Steam spells slightly differently in its two lists still get their picture.
