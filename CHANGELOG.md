@@ -491,3 +491,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Update link is hidden** in Settings > About and help. Tick **Show the update link** there to see or change it. The link itself is kept either way.
 - **Achievement descriptions** now show on the Achievement showcase and Rarest achievements tiles (and in the hover text), under the name.
 - **More achievement icons**: when Steam's own list leaves a game's pictures out (Bongo Cat, for example), they are now read from your public Steam stats page instead. Picks keep their icon. For the automatic Rarest card, icons are looked up again once per run for games that had none.
+
+### 1.27.6
+
+- **Rarest achievements are now from all time.** The card only knew about games the app had checked lately, so it showed recent ones. Now, the first time it is shown in each run, it reads every Steam game it has not read yet (one at a time, gently, with progress in the bottom left) and keeps the rare achievements you earned in each. The card fills in as it goes. Games are read only once; if Steam says too many requests, the rest is read next time. A card where you chose the achievements yourself is left alone.
