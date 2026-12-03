@@ -597,3 +597,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.39.0
 
 - **Friends accounts are kept by the server.** New: **Sign in with Steam** (Steam's own OpenID page in your browser). The server ties your account to your Steam ID, so after deleting the program data, reinstalling or moving computers, signing in again gives the same account, friend code, friends and chats. Several computers can be signed in at once (up to 6). Existing accounts can **Link to Steam** without changing their friend code. "Create without Steam" remains for old servers and for people who prefer it. **Update the friends server** (`docker compose up -d --build`) to use this.
+
+### 1.40.0
+
+- **Discord Rich Presence.** Show your level and title, your achievement and finished-game totals, and the game you are playing (from Other games) under your name in the Discord app, with a timer. Set it up in Settings > Discord > Discord Rich Presence with the Application ID of a free Discord application. Works with the Discord desktop app on Windows, Mac and Linux, with no tokens and no server.

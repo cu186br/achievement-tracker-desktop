@@ -10,7 +10,7 @@
 | [Appearance](#appearance) | Theme and colours, Cards and animations, Themes, Accessibility, Backlog status colours |
 | [Sound and notifications](#sound-and-notifications) | Desktop notifications, Friends and chat, Sound and confetti |
 | [Updating](#updating) | Updating (automatic updates, idle games, the tray) |
-| [Discord](#discord) | Discord, Role mentions, Discord look, Discord posts one by one |
+| [Discord](#discord) | Discord, Discord Rich Presence, Role mentions, Discord look, Discord posts one by one |
 | [Backup and restore](#backup-and-restore) | Backups |
 | [About and help](#about-and-help) | Version and program updates, Keyboard shortcuts |
 
@@ -69,7 +69,7 @@ Other appearance features: Statistics, Profile and Levels animate the first time
 
 ## Discord
 
-See [Discord and notifications](discord-and-notifications.md) for each setting: Webhook link, Price webhook, Sender name, "Post when" switches, Role mentions (bot token and server id), Discord look (short or full posts, fields, picture, banner, sender picture) and the weekly summary day and what counts as rare.
+See [Discord and notifications](discord-and-notifications.md) for each setting, including **Discord Rich Presence** (Application ID, picture and what to show): Webhook link, Price webhook, Sender name, "Post when" switches, Role mentions (bot token and server id), Discord look (short or full posts, fields, picture, banner, sender picture) and the weekly summary day and what counts as rare.
 
 ## Backup and restore
 

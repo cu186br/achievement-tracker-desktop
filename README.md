@@ -14,7 +14,7 @@ Everything stays on your computer in one file. There is no account to make and n
 - **Goals** for anything you want to count, for all games or just one.
 - **To buy list** that watches Steam Store prices and tells you about sales and new lowest prices.
 - **Statistics** with an "Over time" graph, an activity heat map, and the rarest achievements you still need.
-- **Discord posts** when you unlock something, finish a game or a game goes on sale, plus desktop notifications, sounds and confetti.
+- **Discord posts and Rich Presence** when you unlock something, finish a game or a game goes on sale, plus desktop notifications, sounds and confetti.
 - **Friends, chat and parties** through a small server you or a friend can run.
 - **Themes.** Dark, light and more built in, and a theme system that can change everything, not only colours. Seven full themes are included: DOS, a DOS menu bar, Aurora Glass, Windows 95, Windows XP, Windows 7 Glass and Terminal.
 - **Runs in the tray** and keeps your games up to date in the background. Backups every day, automatic updates of the program itself.
@@ -67,7 +67,7 @@ You can make your own. A theme is a small text file (or a zip with pictures, a f
 | [Game lists](docs/game-lists.md) | Search, sort, tags, status, right-click menu, Quick jump |
 | [Updating your data](docs/updating-data.md) | How updates work, importing, the tray |
 | [Levels, XP, badges, challenges and goals](docs/levels-xp-badges.md) | The whole reward system |
-| [Discord and notifications](docs/discord-and-notifications.md) | Webhooks, post types, role pings, sounds |
+| [Discord and notifications](docs/discord-and-notifications.md) | Webhooks, post types, role pings, Rich Presence, sounds |
 | [Friends, chat and parties](docs/friends-and-chat.md) | Using the Social page |
 | [Running the friends server](docs/friends-server.md) | Hosting it: plain, Windows, Docker, Cloudflare Tunnel |
 | [Settings](docs/settings.md) | Every setting, card by card |

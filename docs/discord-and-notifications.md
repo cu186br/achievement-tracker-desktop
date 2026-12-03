@@ -46,6 +46,28 @@ Webhooks cannot look role names up, so:
 
 Settings > Discord > **Price webhook (optional)** sends sale posts (on sale, new lowest price) to their own channel. Leave it empty to use the main webhook.
 
+## Discord Rich Presence
+
+Shows what you are doing under your name in Discord ("Playing Achievement Tracker", your level and title, your totals) while the program is open. It talks to the **Discord desktop app on the same computer** over its local connection, so nothing goes through a server and no token is needed. Discord must be running.
+
+### Set it up
+
+1. Go to discord.com/developers/applications and press **New Application**. The name you give it is what people see after "Playing", for example *Achievement Tracker*.
+2. Copy its **Application ID** (General Information).
+3. Optional picture: in the application open **Rich Presence > Art Assets**, upload a square picture and give it a name (for example `logo`).
+4. In the program: **Settings > Discord > Discord Rich Presence**. Tick **Show what I am doing in Discord**, paste the **Application ID**, and set **Picture** to the asset name (leave it empty for none). Press **Save changes**.
+5. Press **Check** to see the connection status. In Discord, "Display current activity as a status message" (Settings > Activity Privacy) must be on.
+
+### What it shows
+
+| Line | Content |
+|---|---|
+| First line | Your level and title (for example *Level 12 · Collector*, with a star for prestige), or *Playing <game>* while a program from the **Other games** page is running |
+| Second line | Achievements and games finished, or your level while a game is running |
+| Timer | How long the program has been open |
+
+Under **What to show** choose which of level and title, totals, and the game you are playing appear. It updates every few seconds and takes itself away when you switch it off or close the program. If Discord is not running the program keeps trying quietly.
+
 ## Desktop notifications
 
 **Settings > Notifications.** Switch on **Show desktop notifications**, then choose what to be told about: finished games, goals, each unlock, level ups, badges and challenges. Each kind is switched on separately from Discord.
