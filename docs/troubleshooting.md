@@ -36,7 +36,7 @@
 
 **A role is not pinged.** Add the bot token and server id, press **Check bot**, then use the exact role name. See [Discord and notifications](discord-and-notifications.md).
 
-**Rich Presence does not show.** Discord must be running on the same computer (the desktop app, not the web page). Check Settings > Discord > Discord Rich Presence: the box is ticked, the Application ID is the long number from discord.com/developers (not a token), and **Check** says "Connected to Discord". In Discord, Settings > Activity Privacy must allow sharing your activity. A picture appears only if an asset with that exact name was uploaded to your application (it can take a few minutes after uploading). Discord Flatpak and Snap installs are searched too.
+**Rich Presence does not show.** Discord must be running on the same computer (the desktop app, not the web page). Check Settings > Discord > Discord Rich Presence: the box is ticked, if you entered your own Application ID it is the long number from discord.com/developers (not a token; empty uses the built-in one), and **Check** says "Connected to Discord". In Discord, Settings > Activity Privacy must allow sharing your activity. A picture appears only if an asset with that exact name was uploaded to your application (it can take a few minutes after uploading). Discord Flatpak and Snap installs are searched too.
 
 ## Friends
 

@@ -52,11 +52,15 @@ Shows what you are doing under your name in Discord ("Playing Achievement Tracke
 
 ### Set it up
 
-1. Go to discord.com/developers/applications and press **New Application**. The name you give it is what people see after "Playing", for example *Achievement Tracker*.
+Nothing to make: the program has its own Discord application built in. Open **Settings > Discord > Discord Rich Presence**, tick **Show what I am doing in Discord** and press **Save changes**. Press **Check** to see the connection status. In Discord, "Display current activity as a status message" (Settings > Activity Privacy) must be on.
+
+It shows as **Playing Achievement Tracker** with the trophy picture.
+
+**Your own name and pictures (optional).**
+1. Go to discord.com/developers/applications and press **New Application**. The name you give it is what people see after "Playing".
 2. Copy its **Application ID** (General Information).
-3. Optional picture: in the application open **Rich Presence > Art Assets**, upload a square picture and give it a name (for example `logo`).
-4. In the program: **Settings > Discord > Discord Rich Presence**. Tick **Show what I am doing in Discord**, paste the **Application ID**, and set **Picture** to the asset name (leave it empty for none). Press **Save changes**.
-5. Press **Check** to see the connection status. In Discord, "Display current activity as a status message" (Settings > Activity Privacy) must be on.
+3. Optional picture: in the application open **Rich Presence > Art Assets**, upload a square picture and note the key it is given (you can name it before saving).
+4. Paste the ID into **Application ID** and the key into **Picture** (empty means no picture), then Save changes.
 
 ### What it shows
 
