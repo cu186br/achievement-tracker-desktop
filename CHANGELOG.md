@@ -747,3 +747,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.47.1
 - A second hidden surprise, tucked away in Settings. It talks. Sound can be turned off in Settings.
+
+### 1.47.2
+- The hidden box now shows a text cursor when you hover over it and shows what you type.
