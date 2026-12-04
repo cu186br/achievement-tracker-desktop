@@ -744,3 +744,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.47.0
 - **Hidden mini game.** The first easter egg is now a secret game (the earlier test easter eggs are gone). The screen fades into a space invaders game: the invaders are random game covers from your library and your badges are the shields. Leaving it is easy; Esc fades back to the app.
 - **Challenges Refresh button.** The Challenges card on the Profile page has a Refresh button that runs the same update as Update now (Steam and RetroAchievements), so progress and new completions show up right away.
+
+### 1.47.1
+- A second hidden surprise, tucked away in Settings. It talks. Sound can be turned off in Settings.
