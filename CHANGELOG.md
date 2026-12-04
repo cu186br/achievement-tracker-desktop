@@ -794,3 +794,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.52.1
 - **Cyberpunk now has a red background** and its own **glitch start-up animation**: a bright line opens into a colour-split, jittering ACHIEVEMENT TRACKER title with a segmented loading strip, then neon slabs sweep across into the app. There is a "Glitch" button in Developer tools, and themes can use it with `"motion": {"startup": "glitch"}`.
 - **Removed the Twilight Isle theme.** Anyone who had it selected falls back to the default look.
+
+### 1.52.2
+- **Final Fantasy title screen polish.** All the text on the title screen (the name, the menu, the save files, the loading line) is now drawn in a pixel font, and the glint that sweeps across the title now shows only on the letters instead of as a box.
