@@ -665,6 +665,10 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - DOS Menu Bar: the menu bar uses the same text size as the program name, is centred beside it, and has a thin line between the tab buttons. New theme key `shape.navDividers` (docs/THEMES.md). In a narrow window the tab words shrink instead of overlapping.
 
+### 1.43.17
+- The "Close Achievement Tracker" prompt is sized to its content: themes with larger text or wider buttons (Windows 95, XP, 7 ...) get a bigger prompt so the message is never cut off.
+- The separator between tabs and buttons no longer shows on pages that have no tabs.
+
 ### 1.43.16
 - Themes that put Update now and Import library beside the page tabs (Windows 95, XP, 7) now draw a thin separator line between the tabs and those buttons.
 
