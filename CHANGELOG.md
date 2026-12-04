@@ -775,3 +775,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.49.2
 - The boot screen of the Terminal and DOS themes now covers the whole screen (the full monitor, not just the program's window), types more slowly, and stays on screen for three seconds when it is done before fading away. A click or key still skips it.
+
+### 1.50.0
+- **Start-up animations for Summit and Card Table.** Summit: three mountain ranges and the main peak rise out of a starry sky, its snow cap catches the glow, and it all fades away into the app. Card Table: a deck rises from below, throws cards across the screen, and the cards flip and stick together to spell TRACKER before fading into the app. Both cover the whole screen, are drawn with code (no extra pictures), and can be skipped with a click or key. Turn all animations off in Accessibility to stop them. Themes can choose them with `motion.startup` set to `summit` or `cards`.
