@@ -1,5 +1,7 @@
 # Achievement Tracker (desktop)
 
+> **AI disclosure.** This program and its documentation were made with substantial help from an AI model (Claude, made by Anthropic): the AI wrote and edited much of the code, the text and the built-in themes at the author's direction, and the author chose what to build and tested it. It has automated tests in this repository, but AI-written code can still contain mistakes, so read the [changelog](CHANGELOG.md) before updating and keep backups of your data (Settings > Backup).
+
 A desktop program for Windows, Mac and Linux that keeps all of your game achievements in one place. It reads your **Steam** library and your **RetroAchievements** account, shows how far along you are in every game, and adds a level and XP system, badges, daily challenges, goals, price tracking, Discord posts and notifications on top.
 
 Everything is kept in one file on your computer. There is no account to make and no server of ours. It talks only to Steam, RetroAchievements, Discord (if you set a webhook) and GitHub (to update itself).
@@ -46,7 +48,7 @@ Your player card with name, picture, Steam level, join year, XP bar and (after p
 - **Showcase**: pin up to 6 finished games and badges, name your profile, and **Save profile picture** as a PNG.
 
 ### Highlights
-This week (with Weekly and Yearly recap pop-ups), Goals, Next to finish, Rare achievements to chase (the rarest ones you still need), Your rarest achievements, a Timeline of your latest unlocks, Since your last update, Tags and Pinned games.
+This week (with Weekly and Yearly recap pop-ups), Goals, Next to finish, Rare achievements to chase (the rarest ones you still need), Your rarest achievements, a Timeline of your latest unlocks, Since your last update, Tags.
 
 ### Steam
 Every Steam game as a banner card (or a list row). Each card shows the banner, the title, a coloured dot for the backlog status, and collected / total with the percentage. See [Working with game lists](#working-with-game-lists).

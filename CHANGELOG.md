@@ -800,3 +800,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.52.3
 - **Title screen pointer.** The glove on the Final Fantasy title screen is now a larger pixel-art pointing glove with a shadow, lined up with the menu line it points at, gently nodding, and no longer touching the text.
+
+### Documentation
+- New **Theme assets** page listing every picture and sound in the built-in themes with the size limits for each kind, pointer hotspots and frame counts; the docs now cover the Cyberpunk theme and the start-up animation types, and no longer mention Twilight Isle or the removed Pinned games card. The README starts with an AI disclosure.

@@ -39,6 +39,7 @@ sh desktop/release.sh 1.37.0 "<jar url>" "notes"      # writes release/achieveme
 | `Updater`, `AppUpdater` | Updates of the data and of the program itself. |
 | `Hub` | Client of the friends server. |
 | `Sfx`, `Confetti`, `Splash`, `PrestigeAnim` | Sounds and animations. |
+| `BootScreen`, `Overture` | Full-screen start-up animations a theme can ask for (`boot`, `summit`, `cards`, `title`, `glitch`), drawn entirely with code. |
 
 ## Writing code that follows themes
 

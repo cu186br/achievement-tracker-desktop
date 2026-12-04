@@ -18,6 +18,7 @@ Start with [Getting started](getting-started.md). Everything else is for looking
 **Themes**
 - [Themes: a guide](themes-guide.md): using, importing, sharing, making
 - [Theme reference](THEMES.md): every key
+- [Theme assets](theme-assets.md): every picture and sound in the built-in themes, and the size limits for each kind
 
 **Running and building**
 - [Running the friends server](friends-server.md)

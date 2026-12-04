@@ -10,7 +10,7 @@ On top of the tracking it adds things to keep you playing:
 - **Highlights**, **Statistics** (click the Over time graph for a detailed one), **Favourites** and a **To buy** list that watches Steam Store prices.
 - **Discord posts** through a webhook when you unlock something, finish a game, hit a rare achievement or when a game goes on sale, plus a weekly summary.
 - **Desktop notifications**, sounds and confetti after an update, and automatic updating of the games in the background from the system tray.
-- Backups, restore, a full theme system (seven built-in themes and your own), custom colours and a draggable menu and Profile layout.
+- Backups, restore, a full theme system (twelve built-in themes and your own), custom colours and a draggable menu and Profile layout.
 
 It comes in three forms that share the same ideas: a Google Sheet script (`SteamTracker.gs`), an Android app, and the desktop app. The desktop app (Java) and the Android app share one pure-Java core (`app/src/main/java/app/achievementtracker/core`) that holds the logic. The desktop app keeps its data in a single local file and does not connect to the Google Sheet.
 
@@ -21,7 +21,7 @@ The desktop app uses **no third-party libraries**. It is built with plain `javac
 | Part of Java | How it is used |
 |---|---|
 | Swing and AWT (`javax.swing`, `java.awt`) | The whole interface. Cards, bars, rings, the colour picker, the Profile layout, confetti and the prestige animation are custom painted. |
-| `javax.sound.sampled` | Plays the sound effects. The sounds are generated in code (a small synthesizer with reverb), so there are no audio files. |
+| `javax.sound.sampled` | Plays the sound effects. The program's own sounds are generated in code (a small synthesizer with reverb); a theme can also bring its own WAV files. |
 | `javax.imageio` | Loads and saves images such as the profile picture. |
 | `java.net` | Web requests, through a small HTTP client written for the app. |
 | `java.security` | SHA-256 to verify a downloaded update. |
