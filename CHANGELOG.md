@@ -781,3 +781,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.50.1
 - **More Developer tools** (More menu, for people with developer access): buttons to play each start-up animation (boot log, Summit, Card table) any time, open each hidden game and screen without typing its secret, turn the probe on and off and test its two sounds, a theme report (name, start-up, effects, sounds and any problems found in the theme), a rebuild-window button, an animations on/off switch for the current run, and a lag meter in the corner of the window. The Diagnostics copy now also lists the theme, number of screens and memory use.
+
+### 1.51.0
+- **Title-screen start-up for the two Final Fantasy themes (Blue Menu and Sixteen Bit).** The app opens like a game: a starry title screen with ACHIEVEMENT TRACKER, then a New Game / Load Game / Exit menu where the glove picks Load Game, a save-file screen showing your real totals (games, achievements, hours), a loading bar, and then the screen washes through each of the theme's shades of blue before dissolving into the app. A click or key skips it. There is a "Title screen" button in Developer tools, and themes can use it with `"motion": {"startup": "title"}`
