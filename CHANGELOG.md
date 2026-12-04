@@ -665,6 +665,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - DOS Menu Bar: the menu bar uses the same text size as the program name, is centred beside it, and has a thin line between the tab buttons. New theme key `shape.navDividers` (docs/THEMES.md). In a narrow window the tab words shrink instead of overlapping.
 
+### 1.43.16
+- Themes that put Update now and Import library beside the page tabs (Windows 95, XP, 7) now draw a thin separator line between the tabs and those buttons.
+
 ### 1.43.15
 - Windows 95, XP and 7 themes: the Update now and Import library buttons now sit level with the tab buttons (they were a few pixels lower), with the same gap between them, and Update now always comes before Import library (also in the top bar of other themes).
 
