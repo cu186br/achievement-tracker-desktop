@@ -797,3 +797,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.52.2
 - **Final Fantasy title screen polish.** All the text on the title screen (the name, the menu, the save files, the loading line) is now drawn in a pixel font, and the glint that sweeps across the title now shows only on the letters instead of as a box.
+
+### 1.52.3
+- **Title screen pointer.** The glove on the Final Fantasy title screen is now a larger pixel-art pointing glove with a shadow, lined up with the menu line it points at, gently nodding, and no longer touching the text.
