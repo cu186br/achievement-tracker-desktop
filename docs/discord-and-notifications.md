@@ -52,7 +52,7 @@ Shows what you are doing under your name in Discord ("Playing Achievement Tracke
 
 ### Set it up
 
-Nothing to make: the program has its own Discord application built in. It is **on by default**: with the Discord desktop app running, your status appears by itself. To turn it off, open **Settings > Discord > Discord Rich Presence**, untick **Show what I am doing in Discord** and press **Save changes**. Press **Check** to see the connection status. In Discord, "Display current activity as a status message" (Settings > Activity Privacy) must be on.
+Nothing to make: the program has its own Discord application built in. It is **on by default**: with the Discord desktop app running, your status appears by itself. To turn it off, open **Settings > Discord > Discord Rich Presence**, untick **Show what I am doing in Discord** and press the card's **Apply** button. Press **Check** to see the connection status. In Discord, "Display current activity as a status message" (Settings > Activity Privacy) must be on.
 
 It shows as **Playing Achievement Tracker** with the trophy picture.
 
@@ -60,7 +60,7 @@ It shows as **Playing Achievement Tracker** with the trophy picture.
 1. Go to discord.com/developers/applications and press **New Application**. The name you give it is what people see after "Playing".
 2. Copy its **Application ID** (General Information).
 3. Optional picture: in the application open **Rich Presence > Art Assets**, upload a square picture and note the key it is given (you can name it before saving).
-4. Paste the ID into **Application ID** and the key into **Picture** (empty means no picture), then Save changes.
+4. Paste the ID into **Application ID** and the key into **Picture** (empty means no picture), then press **Apply** on that card.
 
 ### What it shows
 

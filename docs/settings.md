@@ -2,7 +2,7 @@
 
 ![Settings](images/settings.jpg)
 
-**Settings** is a grid of seven tiles. Each opens its cards inside the window, with a **< All settings** link to go back. Most cards save when you press **Save changes** (or **Revert**) at the bottom; the Appearance cards have their own **Apply** buttons because applying rebuilds the window.
+**Settings** is a grid of seven tiles. Each opens its cards inside the window, with a **< All settings** link to go back. Every card has its own **Apply** and **Revert** buttons at the bottom. Apply is greyed out until something on that card has changed; Revert puts that card back to what was last applied. If you leave Settings with changes that were not applied, you are asked whether to apply them, discard them or stay. The sliders for the pause between tab animations and the sound volume still take effect as you move them.
 
 | Tile | Cards inside |
 |---|---|

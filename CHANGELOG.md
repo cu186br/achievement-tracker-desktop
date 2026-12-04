@@ -665,6 +665,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - DOS Menu Bar: the menu bar uses the same text size as the program name, is centred beside it, and has a thin line between the tab buttons. New theme key `shape.navDividers` (docs/THEMES.md). In a narrow window the tab words shrink instead of overlapping.
 
+### 1.44.0
+- Settings: the Save changes / Revert bar at the bottom is gone. Every card now has its own Apply and Revert buttons. Apply is greyed out until something on that card changes, and Revert only undoes that card. Leaving Settings with changes that were not applied asks whether to apply, discard or stay. The Test buttons still test what you have typed.
+
 ### 1.43.19
 - Windows 7 Glass theme now matches Windows 95 and XP: its own title bar with larger window buttons, a larger Start button, the Start menu (with icons) as the only menu, and the level card in the bottom bar.
 - The message in the bottom left (for example "Reading rare achievements...") slides along when it is too long for its space so you can read it to the end, then clears itself.

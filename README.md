@@ -80,7 +80,7 @@ Totals, completion spread, achievements per day, most played, closest to 100%, R
 Your level and XP, how each kind of XP is earned, the level road from 1 to 100 with titles and emblems, every badge with its XP, and **Prestige**. At level 100 (495,000 XP) you can prestige: your level resets to 1 and you gain a star (Bronze, Silver, Gold, Platinum, Diamond, Mythic) and a trophy. Everything else you earned stays. Prestiging plays an animation and sound.
 
 ### Settings
-A grid of cards, each opening inside the window: Steam, RetroAchievements, Updating, Discord, Discord posts one by one, Notifications, Look and feel, Backup and restore, and About and updates. Cards are wide and put short options two to a row on a big window. Press **Save changes** (or Revert) at the bottom.
+A grid of cards, each opening inside the window: Steam, RetroAchievements, Updating, Discord, Discord posts one by one, Notifications, Look and feel, Backup and restore, and About and updates. Cards are wide and put short options two to a row on a big window. Every card has its own **Apply** and **Revert** buttons.
 
 ## Working with game lists
 

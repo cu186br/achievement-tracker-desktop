@@ -81,4 +81,4 @@ Friends, Chat and Parties. You need a friends server address first. See [Friends
 
 ## Settings
 
-A grid of cards, each opening inside the window. Press **Save changes** (or Revert) at the bottom. See [Settings](settings.md).
+A grid of cards, each opening inside the window. Every card has its own **Apply** and **Revert** buttons. See [Settings](settings.md).
