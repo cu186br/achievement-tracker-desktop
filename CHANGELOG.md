@@ -831,3 +831,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Profile look preview now shows the name and picture** at the sizes you choose, so you can see the Name size and Picture size sliders working without leaving Settings.
 - **Apply on the round level bar card no longer closes Appearance.**
 - **Appearance keeps its place.** Clicking a colour, ring style, Reset or Apply used to send you back to the top of the page; it now stays at the same spot in the same section.
+
+### 1.56.0
+- **Every theme now has its own round level bar.** Aurora a glowing gauge, Windows 95 a square frame, Windows XP green blocks, Windows 7 a glossy green ring, Summit a dial of ticks, Card Table a poker chip, Blue Menu and Sixteen-Bit pixel blocks, Hero's Menu a double gold ring, Cyberpunk a neon square frame, Terminal green dial ticks, DOS pixel blocks and DOS Menu a square block frame.
+- **Six new ring shapes** (square frame, double ring, dial ticks, gauge, pixel blocks, poker chip) and an optional glow. Pick any of them in Settings > Appearance > Profile look; themes can use them with `"ring": {"style": ..., "glow": true}`.
+- **A switch to turn the round level bar off** (Settings > Appearance > Profile look > Round bar).
