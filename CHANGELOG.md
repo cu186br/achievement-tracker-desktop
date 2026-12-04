@@ -753,3 +753,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.47.3
 - The probe can use your own sound files. Put .wav files in a folder called **voices** next to the program: names with "space" are used for the "space" lines and names with "babble" for the other line. With no files there, it uses its built-in synthesized voice. Nothing is included with the program.
+
+### 1.47.4
+- Settings > About and help has an **Open install folder** button that opens the folder the program runs from.
