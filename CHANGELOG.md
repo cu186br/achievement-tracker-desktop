@@ -746,7 +746,10 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Challenges Refresh button.** The Challenges card on the Profile page has a Refresh button that runs the same update as Update now (Steam and RetroAchievements), so progress and new completions show up right away.
 
 ### 1.47.1
-- A second hidden surprise, tucked away in Settings. It talks. Sound can be turned off in Settings.
+- A second hidden surprise, tucked away in Settings. It talks now and then, at random. Sound can be turned off in Settings.
 
 ### 1.47.2
 - The hidden box now shows a text cursor when you hover over it and shows what you type.
+
+### 1.47.3
+- The probe can use your own sound files. Put .wav files in a folder called **voices** next to the program: names with "space" are used for the "space" lines and names with "babble" for the other line. With no files there, it uses its built-in synthesized voice. Nothing is included with the program.
