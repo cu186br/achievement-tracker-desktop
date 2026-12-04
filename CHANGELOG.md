@@ -665,6 +665,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - DOS Menu Bar: the menu bar uses the same text size as the program name, is centred beside it, and has a thin line between the tab buttons. New theme key `shape.navDividers` (docs/THEMES.md). In a narrow window the tab words shrink instead of overlapping.
 
+### 1.43.13
+- Windows 95 theme: the system title bar is hidden and the theme's own title bar is used, with larger minimise / maximise / close buttons; a larger Start button; the Start menu is now the only menu (no side tabs), with each page's icon, and the level card moved to the bottom bar. New theme option `navInStart`.
+
 ### 1.43.12
 - Game cards: the date / sort value chip on a card picture is always white, so it stays readable in themes with a dark accent colour (Windows 95 style).
 

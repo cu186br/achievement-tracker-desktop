@@ -46,6 +46,7 @@ The round level bar (Profile, Levels and the profile picture): `style` `round` (
 | `buttonFormat` | wraps every button label, e.g. `"< %s >"` |
 | `nav` | sidebar choice: `pill` · `bar` · `invert` · `marker` |
 | `navDividers` | `true` draws a thin line between the buttons of a menu that runs along an edge. Such a menu uses the same text size as the program name beside it (and shrinks its words only when the window is too narrow). |
+| `navInStart` | `true` (with `brandStyle: "button"`) makes the Start button the only menu: the side menu is not shown, the Start menu lists every page with its `navIcons` picture, and the Start button, menu rows and window buttons are drawn larger. Put `level` in a bottom region so the side panel has nothing left (it is then left out). |
 | `bars` | progress bars: `round` · `square` · `blocks` |
 | `titlebar` | windows: `plain` · `bar` (filled with the accent) · `double` |
 | `brand` | the two words at the top of the sidebar |
