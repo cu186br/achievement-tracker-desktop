@@ -17,6 +17,11 @@ Choose **Built-in look** to go back to the normal themes (Dark, Light, ...). You
 | **DOS Window** ![](images/theme-dos.jpg) | Blue and white text mode: double-line frames, `< Buttons >`, block progress bars, hard drop shadows, a pixel-style font, scanlines and a flicker. Uses almost every look key. |
 | **DOS Menu Bar** ![](images/theme-dos-menu.jpg) | The same look, with a menu bar along the top (like EDIT.COM). Shows what the layout keys can do. |
 | **Aurora Glass** ![](images/theme-aurora.jpg) | A night-sky picture behind frosted see-through panels, glowing card frames, a logo and menu icons. Shows pictures and transparency. |
+| **Summit** | A pixel-art mountain at dusk behind sharp, see-through panels, a strawberry-pink accent, pixel menu icons, mountain level emblems and 8-bit sounds. Original artwork. |
+| **Twilight Isle** | A glowing sunset over a quiet island behind deep-blue panels with thin gold frames, a gold menu bar, star emblems and soft bell sounds. |
+| **Card Table** | A swirling red and blue table behind chunky dark-edged panels like playing cards, with suit-shaped menu icons, poker-chip level emblems and a spinner that deals the four suits. |
+| **Blue Menu** | A classic console-RPG menu: blue gradient windows with pale borders over a night skyline, glowing orb menu icons, a white pointing glove and the menu on the right. |
+| **Sixteen-Bit Blue** | A 16-bit RPG menu: stepped blue windows with white double borders, a pixel pointing glove, crystal icons and a snowy mountain night. |
 | **Windows 95** ![](images/theme-win95.jpg) | Grey 3D buttons, sunken boxes, navy title bar, classic scroll bars, taskbar with a Start button that opens the page menu, pixel icons. |
 | **Windows XP** ![](images/theme-winxp.jpg) | Blue Luna title bar with rounded top, glossy buttons with an orange glow, blue taskbar with a green Start button, blue side panel. |
 | **Windows 7 Glass** ![](images/theme-win7.jpg) | Glassy light-blue title bar, soft glossy buttons, pale side panel, dark glass taskbar with a round Start button. |

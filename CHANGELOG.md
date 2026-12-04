@@ -718,3 +718,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.45.1
 - Pinning an achievement in Sheet view now adds a real goal ("Earn “name” in Game", 0 / 1) to your Goals on the Profile and Highlights pages. It ticks off when you earn the achievement. Unpin it with the star, or Remove it in Edit goals.
+
+### 1.46.0
+- **Five new built-in themes**, each with its own background, logo, menu icons, level emblems, pointers (with an animated busy pointer), card frames and sounds: **Summit** (pixel mountains at dusk), **Twilight Isle** (sunset and gold frames), **Card Table** (swirling red and blue with playing-card styling), **Blue Menu** (a classic console-RPG blue window menu, menu on the right) and **Sixteen-Bit Blue** (a 16-bit pixel look with crystals). All artwork is original.
+- Sheet view: when a column is squeezed, its heading switches to a shorter word (Achievements becomes Achiev., Time played becomes Time, Last played becomes Last) instead of being cut off, and the date columns are wider.
+- Theme testing: the desktop test script now compiles the theme code correctly.
