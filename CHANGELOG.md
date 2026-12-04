@@ -784,3 +784,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.51.0
 - **Title-screen start-up for the two Final Fantasy themes (Blue Menu and Sixteen Bit).** The app opens like a game: a starry title screen with ACHIEVEMENT TRACKER, then a New Game / Load Game / Exit menu where the glove picks Load Game, a save-file screen showing your real totals (games, achievements, hours), a loading bar, and then the screen washes through each of the theme's shades of blue before dissolving into the app. A click or key skips it. There is a "Title screen" button in Developer tools, and themes can use it with `"motion": {"startup": "title"}`
+
+### 1.51.1
+- **Smoother themes.** Theme pictures (page backgrounds, picture-filled cards) are now scaled and rounded once and reused instead of being redone every frame, which roughly halves the time a frame takes on picture themes like Blue Menu, Summit, Card Table and Aurora. The Terminal and DOS screen effects (flicker and the rolling band) now repaint only the part that changed instead of the whole window.
