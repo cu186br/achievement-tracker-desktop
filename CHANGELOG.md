@@ -714,4 +714,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.45.0
 - **Sheet view.** The Grid view / List view button on the Steam, RetroAchievements and To buy pages is now a **View** drop down with Grid view, List view and Sheet view. Sheet view is a plain spreadsheet of your library: Name, Status, Achievements (x / y), Time played, Progress (a bar with the percentage after it) and Last played. No pictures or colours. RetroAchievements shows Console and Points instead of Status and Time played.
 - Click a game in Sheet view and the achievements you still need open underneath it, easiest first, each with its name, description and the percentage of players who unlocked it. Only one game is open at a time, and a long list scrolls inside itself. Double-click a game to open its page.
-- Each missing achievement has a star: **pin it to your Goals**. Pinned achievements show on the Goals card until you earn them.
+- Each missing achievement has a star: **pin it to your Goals**. Pinned achievements become goals (see 1.45.1).
+
+### 1.45.1
+- Pinning an achievement in Sheet view now adds a real goal ("Earn “name” in Game", 0 / 1) to your Goals on the Profile and Highlights pages. It ticks off when you earn the achievement. Unpin it with the star, or Remove it in Edit goals.
