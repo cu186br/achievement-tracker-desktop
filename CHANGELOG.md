@@ -772,3 +772,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.49.1
 - **More DOS animations.** Both DOS themes now start with a typed boot screen (memory test, drives, games, then the prompt, with a PC-speaker beep at the end), have a blinking cursor after the name in the sidebar, and a faint refresh band rolling down the screen. A click or key skips the boot screen, and Turn off all animations in Accessibility stops them all. Themes can write their own boot lines (`motion.bootLines`, `motion.bootBeep`).
+
+### 1.49.2
+- The boot screen of the Terminal and DOS themes now covers the whole screen (the full monitor, not just the program's window), types more slowly, and stays on screen for three seconds when it is done before fading away. A click or key still skips it.
