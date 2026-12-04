@@ -665,6 +665,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - DOS Menu Bar: the menu bar uses the same text size as the program name, is centred beside it, and has a thin line between the tab buttons. New theme key `shape.navDividers` (docs/THEMES.md). In a narrow window the tab words shrink instead of overlapping.
 
+### 1.44.2
+- Fixed the Chat tab (and other page tabs) going missing or cut off on Social and Library, which showed in several themes including Terminal; the row of tabs now sizes itself to the tabs it holds.
+
 ### 1.44.1
 - Themes can now have animated mouse pointers: give a pointer a list of pictures or an animated GIF, and optionally `cursorFrameMs` for the speed. The pointer animates even while the mouse is still. Described in docs/THEMES.md. The built-in themes keep their still pointers.
 
