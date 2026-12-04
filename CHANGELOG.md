@@ -822,3 +822,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.54.2
 - **Compact mode now does what it says.** Compact cards are narrower as well as shorter and tighter, so more of them fit on each row; before, only the height changed a little. Turn it on in Settings > Appearance > Cards and animations and press Apply.
+
+### 1.55.0
+- **Two new themes: Catppuccin Mocha (dark) and Catppuccin Latte (light)**, contributed by a user. Compact pill-navigation layout, soft lavender accents and the official Catppuccin pointers, including a 12-frame busy animation.

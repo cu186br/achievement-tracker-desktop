@@ -27,8 +27,10 @@ Choose **Built-in look** to go back to the normal themes (Dark, Light, ...). You
 | **Terminal** ![](images/theme-terminal.jpg) | Green on black, monospace font, a shell prompt for a name, `[ bracketed ]` buttons, block progress bars, a block cursor, faint scanlines. |
 | **Hero's Menu** | An adventure-game pause screen: deep blue panels with gold double frames, cream serif text, a gold selection bar, and pages that turn like the faces of a box as you move through the menu. |
 | **Cyberpunk** | A neon night city: near-black sharp-cornered panels, hot yellow edges, upper-case techno type, scanlines, a hacking-style boot log, and a choice of neon (yellow, cyan, magenta, green). |
+| **Catppuccin Mocha** | The dark Catppuccin palette: soft lavender on deep blue-grey, pill navigation, compact spacing and Catppuccin's own pointers (by a community contributor). |
+| **Catppuccin Latte** | The light Catppuccin palette with the same layout and pointers: pale grey-blue panels with a blue-lavender accent. |
 
-All artwork is original. The Windows and DOS themes only imitate a style; they contain no Microsoft logos, wallpapers or sounds. Fonts such as Tahoma, Segoe UI and the DOS fonts are used only if they are installed on your computer; otherwise a similar font is used.
+All artwork is original, except the Catppuccin themes' pointers, which are the official Catppuccin cursors (GPL v2, see the licence and attribution files in those theme folders). The Windows and DOS themes only imitate a style; they contain no Microsoft logos, wallpapers or sounds. Fonts such as Tahoma, Segoe UI and the DOS fonts are used only if they are installed on your computer; otherwise a similar font is used.
 
 ## Importing and sharing
 

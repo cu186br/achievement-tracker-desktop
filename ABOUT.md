@@ -10,7 +10,7 @@ On top of the tracking it adds things to keep you playing:
 - **Highlights**, **Statistics** (click the Over time graph for a detailed one), **Favourites** and a **To buy** list that watches Steam Store prices.
 - **Discord posts** through a webhook when you unlock something, finish a game, hit a rare achievement or when a game goes on sale, plus a weekly summary.
 - **Desktop notifications**, sounds and confetti after an update, and automatic updating of the games in the background from the system tray.
-- Backups, restore, a full theme system (twelve built-in themes and your own), custom colours and a draggable menu and Profile layout.
+- Backups, restore, a full theme system (fourteen built-in themes and your own), custom colours and a draggable menu and Profile layout.
 
 It comes in three forms that share the same ideas: a Google Sheet script (`SteamTracker.gs`), an Android app, and the desktop app. The desktop app (Java) and the Android app share one pure-Java core (`app/src/main/java/app/achievementtracker/core`) that holds the logic. The desktop app keeps its data in a single local file and does not connect to the Google Sheet.
 

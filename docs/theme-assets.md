@@ -175,6 +175,10 @@ No asset files: colours and effects only.
 
 No asset files: colours and effects only.
 
+### Catppuccin Mocha and Latte (`catppuccin-mocha`, `catppuccin-latte`)
+
+Pointers only, all 32x32: `default`, `hand`, `text`, `move`, `resizeH`, `resizeV`, `resizeDiagDown`, `resizeDiagUp` and a 12-picture `wait` animation (`wait0.png` to `wait11.png`, 60 ms each). From the official Catppuccin cursors (GPL v2); the licence, authors and attribution files sit beside them.
+
 ### DOS Window (`dos`)
 
 <details><summary>{len(files)} files</summary>
