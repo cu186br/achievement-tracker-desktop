@@ -108,7 +108,7 @@ A theme can add its own cards to Settings > Appearance, right after the Themes c
 - Each option remembers its value per theme. Options with an unknown type, empty cards and invalid colours are ignored and reported in the theme's problems list.
 
 ### motion
-`pages`: `fade` (built-in) · `wipe` (drawn from the top a few lines at a time) · `none`. `pageMs`: speed, 0 keeps the built-in one. `startup`: `boot` types a boot log over the window when the program starts (once per run; a click or key skips it). Booleans (false turns that one off): `splash` (start-up), `scroll` (smooth wheel scrolling), `intro` (bars filling), `confetti`, `effects` (level-up and prestige animations, flicker), `hover`.
+`pages`: `fade` (built-in) · `wipe` (drawn from the top a few lines at a time) · `none`. `pageMs`: speed, 0 keeps the built-in one. `startup`: `boot` types a boot log over the window when the program starts (once per run; a click or key skips it). `bootLines`: your own lines for it (up to 14, 70 characters each; `{ver}` is the version) and `bootBeep` `true` plays the theme's `ping` sound when it ends. Booleans (false turns that one off): `splash` (start-up), `scroll` (smooth wheel scrolling), `intro` (bars filling), `confetti`, `effects` (level-up and prestige animations, flicker), `hover`.
 Settings > Appearance > Accessibility > "Turn off all animations" overrides all of these.
 
 ### cursors (mouse pointers)

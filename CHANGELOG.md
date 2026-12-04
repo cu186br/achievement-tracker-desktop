@@ -769,3 +769,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.49.0
 - **Terminal theme animations.** A boot log types itself out when the program starts, the name at the top of the sidebar has a blinking cursor, pages draw themselves line by line, and a faint band rolls down the screen now and then with a slight flicker. Turn all animations off in Accessibility to stop them. Themes can use the same things with `motion.startup`, `shape.brandCursor` and `effects.roll` (see the theme reference).
 - A new hidden screen. Type something short that starts with an N.
+
+### 1.49.1
+- **More DOS animations.** Both DOS themes now start with a typed boot screen (memory test, drives, games, then the prompt, with a PC-speaker beep at the end), have a blinking cursor after the name in the sidebar, and a faint refresh band rolling down the screen. A click or key skips the boot screen, and Turn off all animations in Accessibility stops them all. Themes can write their own boot lines (`motion.bootLines`, `motion.bootBeep`).
