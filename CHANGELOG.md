@@ -756,3 +756,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.47.4
 - Settings > About and help has an **Open install folder** button that opens the folder the program runs from.
+
+### 1.47.5
+- Finding new versions is faster. The program now checks every half hour (was every 6 hours), checks again whenever you come back to its window (at most every 5 minutes), and no longer gets a stale answer from GitHub's cache, which could hide a new version for several minutes.
