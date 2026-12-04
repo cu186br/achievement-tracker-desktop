@@ -12,7 +12,7 @@ The program can also update by itself every N minutes while it is open (Settings
 |---|---|
 | **Import library** | Adds every Steam game you own straight away. |
 | **Import Want to Play** | Adds your RetroAchievements Want to Play list. |
-| **Import wishlist** (To buy) | Adds your Steam wishlist to the To buy list. |
+| **Import wishlist** (To buy) | Adds your Steam wishlist to the To buy list, and offers to remove games that are no longer on it (games you added by name are never removed). |
 
 Imports skip games you already have. The next update fills in achievements, points and pictures.
 

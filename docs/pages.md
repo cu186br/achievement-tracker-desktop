@@ -62,7 +62,7 @@ Your retro games as cards with the game's first in-game screenshot as the backgr
 Games you want.
 
 - Cards show the current Steam Store price (with the currency code), the percent off when on sale, and a **LOWEST SEEN** mark when it is the lowest price the program has recorded.
-- Add a game by name or by app id, or **import your Steam wishlist**. Remove games with a right-click.
+- Add a game by name or by app id, or **import your Steam wishlist** (games that left it are offered for removal).  Remove games with a right-click.
 - **Check prices** reads them now. They are also read automatically every few hours after an update. Prices use your store country (Settings > Updating).
 - Click a card (or right-click > **Store overview**) for a page laid out like the Steam Store: screenshots, description, release date, developer, publisher, platforms, genres, Metacritic score, price and lowest seen. Details are kept for 3 days.
 - **Hide a game** (right-click > Hide) to leave it off the list. A hidden game never posts a sale message. Tick **Show only hidden games** to see and unhide them.

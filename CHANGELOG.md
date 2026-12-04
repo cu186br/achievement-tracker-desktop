@@ -807,3 +807,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.53.0
 - **New theme: Hero's Menu**, an adventure-game pause screen: deep blue panels with gold double frames, cream serif text and a gold selection bar.
 - **New page transition: `rotate`.** Going from one page to another turns the page like the faces of a box: the page you leave swings away to the side while the next swings in from the other, in perspective and shading as it turns, in the direction of the menu order (Profile to Levels turns one way, back the other). A theme asks for it with `"motion": {"pages": "rotate"}`; `pageMs` sets the speed.
+
+### 1.53.1
+- **Import wishlist now removes games that left your wishlist.** After the import, if games on your To buy list are no longer on your Steam wishlist, a box lists them and asks whether to remove them. Games you added by name are never offered, and an empty or private wishlist never offers to remove anything.
