@@ -665,6 +665,10 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - DOS Menu Bar: the menu bar uses the same text size as the program name, is centred beside it, and has a thin line between the tab buttons. New theme key `shape.navDividers` (docs/THEMES.md). In a narrow window the tab words shrink instead of overlapping.
 
+### 1.43.10
+- Aurora Glass: smaller pointers, the star on the card template is centred in its circle, and the Social > Friends page now shows the theme background instead of a solid dark panel.
+- Themes that set their own round level bar (DOS Window, DOS Menu Bar, Terminal) no longer show the ring thickness, size, style and colour options in Settings > Appearance > Profile look; name and picture size remain.
+
 ### 1.43.9
 
 - DOS Menu Bar: a longer line now separates the program name from the menu tabs (themes with `navDividers` and a menu along an edge).
