@@ -737,3 +737,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.46.4
 - A little something hidden in the app. Try an old classic on your keyboard.
+
+### 1.46.5
+- Removed the "Pinned games" card from Highlights (pinning is now only on the To buy list).
