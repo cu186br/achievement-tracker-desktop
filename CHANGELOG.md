@@ -762,3 +762,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.47.6
 - The probe's built-in voice is now beeps and boops instead of the synthesized speech. Your own .wav files in the voices folder still play first.
+
+### 1.48.0
+- A third hidden game: a spaceship over the page you are on, and what it shoots is gone. Destroy everything to finish. It does not change anything in the program.
