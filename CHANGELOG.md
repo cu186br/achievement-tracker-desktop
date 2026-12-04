@@ -731,3 +731,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.46.2
 - RetroAchievements footer totals (Hardcore pts, Softcore pts, RetroPoints) now show your all-time totals from RetroAchievements when the whole list is showing, instead of adding up the rows. With a search or filter active they still add up only the rows you can see.
+
+### 1.46.3
+- Pinning games to the top is now only on the **To buy** list. The Steam, RetroAchievements and Favourites tabs no longer offer Pin to the top (or show the pin star or put pinned games first); use favourites there instead. Tags stay.
