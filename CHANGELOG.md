@@ -790,3 +790,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.52.0
 - **New theme: Cyberpunk.** Near-black sharp-cornered panels with neon edges, upper-case techno type, faint scanlines and a rolling glitch band, a hacking-style boot log at start-up, and a Neon colour setting (yellow, cyan, magenta or green). Pick it in Settings > Appearance.
+
+### 1.52.1
+- **Cyberpunk now has a red background** and its own **glitch start-up animation**: a bright line opens into a colour-split, jittering ACHIEVEMENT TRACKER title with a segmented loading strip, then neon slabs sweep across into the app. There is a "Glitch" button in Developer tools, and themes can use it with `"motion": {"startup": "glitch"}`.
+- **Removed the Twilight Isle theme.** Anyone who had it selected falls back to the default look.
