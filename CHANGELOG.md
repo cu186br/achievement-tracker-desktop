@@ -825,3 +825,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.55.0
 - **Two new themes: Catppuccin Mocha (dark) and Catppuccin Latte (light)**, contributed by a user. Compact pill-navigation layout, soft lavender accents and the official Catppuccin pointers, including a 12-frame busy animation.
+
+### 1.55.1
+- **Pinning an achievement to Goals now shows up straight away.** The pin was saved but the Goals card on Profile and Highlights was not redrawn until something else refreshed it.
+- **Profile look preview now shows the name and picture** at the sizes you choose, so you can see the Name size and Picture size sliders working without leaving Settings.
+- **Apply on the round level bar card no longer closes Appearance.**
+- **Appearance keeps its place.** Clicking a colour, ring style, Reset or Apply used to send you back to the top of the page; it now stays at the same spot in the same section.
