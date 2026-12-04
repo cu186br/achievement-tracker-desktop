@@ -765,3 +765,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.48.0
 - A third hidden game: a spaceship over the page you are on, and what it shoots is gone. Destroy everything to finish. It does not change anything in the program.
+
+### 1.49.0
+- **Terminal theme animations.** A boot log types itself out when the program starts, the name at the top of the sidebar has a blinking cursor, pages draw themselves line by line, and a faint band rolls down the screen now and then with a slight flicker. Turn all animations off in Accessibility to stop them. Themes can use the same things with `motion.startup`, `shape.brandCursor` and `effects.roll` (see the theme reference).
+- A new hidden screen. Type something short that starts with an N.

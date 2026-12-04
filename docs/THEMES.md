@@ -50,6 +50,7 @@ The round level bar (Profile, Levels and the profile picture): `style` `round` (
 | `bars` | progress bars: `round` · `square` · `blocks` |
 | `titlebar` | windows: `plain` · `bar` (filled with the accent) · `double` |
 | `brand` | the two words at the top of the sidebar |
+| `brandCursor` | `true` shows a blinking block after the last brand word, like a shell waiting for you |
 
 ### font
 `family` (a name or a list; the first installed one is used) · `file` (a `.ttf` inside the theme, registered when the theme is applied; it wins over `family`) · `scale` 0.6 to 1.8 · `case` `none`/`upper`/`lower` (labels, buttons, headings; game names keep their case) · `tracking` letter spacing · `crisp` (no text smoothing, for pixel fonts) · `bold` (false keeps bold text regular) · `caret` `line`/`block`/`underscore` · `caretBlink` in ms.
@@ -107,7 +108,7 @@ A theme can add its own cards to Settings > Appearance, right after the Themes c
 - Each option remembers its value per theme. Options with an unknown type, empty cards and invalid colours are ignored and reported in the theme's problems list.
 
 ### motion
-`pages`: `fade` (built-in) · `wipe` (drawn from the top a few lines at a time) · `none`. `pageMs`: speed, 0 keeps the built-in one. Booleans (false turns that one off): `splash` (start-up), `scroll` (smooth wheel scrolling), `intro` (bars filling), `confetti`, `effects` (level-up and prestige animations, flicker), `hover`.
+`pages`: `fade` (built-in) · `wipe` (drawn from the top a few lines at a time) · `none`. `pageMs`: speed, 0 keeps the built-in one. `startup`: `boot` types a boot log over the window when the program starts (once per run; a click or key skips it). Booleans (false turns that one off): `splash` (start-up), `scroll` (smooth wheel scrolling), `intro` (bars filling), `confetti`, `effects` (level-up and prestige animations, flicker), `hover`.
 Settings > Appearance > Accessibility > "Turn off all animations" overrides all of these.
 
 ### cursors (mouse pointers)
@@ -124,7 +125,7 @@ Inside `assets`: `cursors` maps a pointer kind to a PNG (at most 128 x 128 pixel
 All built-in themes ship a full set (pointer pictures in their `assets/cursors` folder).
 
 ### effects
-Drawn over the whole window, clicks go straight through: `scanlines` 0 to 1 (darkness of one line in every `scanlineGap`, 2 to 8) · `vignette` 0 to 1 · `flicker` 0 to 0.2 (a faint brightness wobble; stops when animations are off).
+Drawn over the whole window, clicks go straight through: `scanlines` 0 to 1 (darkness of one line in every `scanlineGap`, 2 to 8) · `vignette` 0 to 1 · `flicker` 0 to 0.2 (a faint brightness wobble; stops when animations are off) · `roll` 0 to 1 (a faint band that rolls down the screen every ten seconds, like an old monitor refreshing; stops when animations are off).
 
 ### assets
 `background` (+ `backgroundMode` `cover`/`tile`/`stretch`, `backgroundAlpha`) is drawn behind the sidebar and the page margins; panels that have their own colour cover it. `sidebar` fills the sidebar. `overlay` (+ `overlayMode` `tile`/`stretch`, `overlayAlpha`) lies over everything, so use it for grain, glass or a frame with a see-through middle. Card and interface pictures (PNG with transparency works best):
