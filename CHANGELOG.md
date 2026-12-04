@@ -665,6 +665,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - DOS Menu Bar: the menu bar uses the same text size as the program name, is centred beside it, and has a thin line between the tab buttons. New theme key `shape.navDividers` (docs/THEMES.md). In a narrow window the tab words shrink instead of overlapping.
 
+### 1.44.1
+- Themes can now have animated mouse pointers: give a pointer a list of pictures or an animated GIF, and optionally `cursorFrameMs` for the speed. The pointer animates even while the mouse is still. Described in docs/THEMES.md. The built-in themes keep their still pointers.
+
 ### 1.44.0
 - Settings: the Save changes / Revert bar at the bottom is gone. Every card now has its own Apply and Revert buttons. Apply is greyed out until something on that card changes, and Revert only undoes that card. Leaving Settings with changes that were not applied asks whether to apply, discard or stay. The Test buttons still test what you have typed.
 

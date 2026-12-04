@@ -119,6 +119,8 @@ Inside `assets`: `cursors` maps a pointer kind to a PNG (at most 128 x 128 pixel
 ```
 `cursorTint` (also in `assets`) recolours the pointers with one of the theme's colours: `text`, `accent` or `muted`. The light parts of your picture take that colour and the dark outline becomes a deep shade of it, so draw the pointer white with a black outline. When the colour changes (for example a choice in the theme's own settings card) the pointers follow. The Terminal theme does this with `"cursorTint": "text"`.
 
+**Animated pointers.** A pointer can be animated two ways: give a list of pictures instead of one (`"wait": ["assets/cursors/wait1.png", "assets/cursors/wait2.png", ...]`, at most 60), or give an animated GIF (`"wait": "assets/cursors/wait.gif"`, which uses the delay stored in the GIF). The program swaps the pictures by itself, even when the mouse is held still. `cursorFrameMs` inside `assets` sets how long each picture stays, in milliseconds: one number for every animated pointer, or per kind (`"cursorFrameMs": {"wait": 80}`); the default is 120 (or the GIF's own delay), the least is 30. All pictures of one pointer share its hotspot and are recoloured by `cursorTint` like a still pointer. Any kind can be animated (a busy `wait` spinner is the usual one).
+
 All built-in themes ship a full set (pointer pictures in their `assets/cursors` folder).
 
 ### effects
