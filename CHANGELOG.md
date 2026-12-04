@@ -816,3 +816,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Mouse pointers setting.** Settings > Appearance > Accessibility has a Pointers box to turn off a theme's own mouse pointers and keep your system ones.
 - **Resizing themes without a window frame.** Themes that hide the system title bar (the Windows ones) can be resized from any edge or corner again, including over their own title bar.
 - **Profile page spacing.** More room between the Layout / Reset layout / Manage cards buttons and the first card.
+
+### 1.54.1
+- **Profile page buttons.** The Layout / Reset layout / Manage cards buttons now always stay on one line with a gap above the first card; in a narrow window the hint text shortens instead of pushing the buttons onto a second row.
