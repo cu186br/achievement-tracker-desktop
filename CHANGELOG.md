@@ -819,3 +819,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.54.1
 - **Profile page buttons.** The Layout / Reset layout / Manage cards buttons now always stay on one line with a gap above the first card; in a narrow window the hint text shortens instead of pushing the buttons onto a second row.
+
+### 1.54.2
+- **Compact mode now does what it says.** Compact cards are narrower as well as shorter and tighter, so more of them fit on each row; before, only the height changed a little. Turn it on in Settings > Appearance > Cards and animations and press Apply.

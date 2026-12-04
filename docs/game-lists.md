@@ -7,7 +7,7 @@ This page covers the Steam, RetroAchievements, To buy and Favourites tabs, which
 - **Search** accepts part of a name and ignores accents. Type `#tag` to show only games with that tag. **Ctrl+F** jumps to the box.
 - **Sort by** any column, in either direction (the ▲/▼ button). Ties are put in alphabetical order. Sorting by **Collected** orders games by how much of each is done.
 - **Grid / List** toggle. Grid shows banner cards; List shows compact rows with the columns you choose.
-- **Card size** slider (remembered). **Compact mode** in Settings makes cards smaller and tighter.
+- **Card size** slider (remembered). **Compact mode** in Settings makes cards narrower, shorter and tighter so more fit on screen (press Apply).
 - **Hide games with no achievements** and **Show only hidden games** tick boxes.
 - A totals bar along the bottom of the window shows Showing, Hours, Collected, Total, Done and Left for what is on screen.
 - **Quick jump (Ctrl+K):** type part of a name and press Enter to open that game, or type a page name to go there.
