@@ -759,3 +759,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.47.5
 - Finding new versions is faster. The program now checks every half hour (was every 6 hours), checks again whenever you come back to its window (at most every 5 minutes), and no longer gets a stale answer from GitHub's cache, which could hide a new version for several minutes.
+
+### 1.47.6
+- The probe's built-in voice is now beeps and boops instead of the synthesized speech. Your own .wav files in the voices folder still play first.
