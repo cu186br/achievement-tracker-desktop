@@ -167,6 +167,10 @@ Pixel sizes for pictures, bytes for sounds.
 
 </details>
 
+### Hero's Menu (`hero`)
+
+No asset files: colours and effects only.
+
 ### Cyberpunk (`cyberpunk`)
 
 No asset files: colours and effects only.

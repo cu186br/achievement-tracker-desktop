@@ -803,3 +803,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### Documentation
 - New **Theme assets** page listing every picture and sound in the built-in themes with the size limits for each kind, pointer hotspots and frame counts; the docs now cover the Cyberpunk theme and the start-up animation types, and no longer mention Twilight Isle or the removed Pinned games card. The README starts with an AI disclosure.
+
+### 1.53.0
+- **New theme: Hero's Menu**, an adventure-game pause screen: deep blue panels with gold double frames, cream serif text and a gold selection bar.
+- **New page transition: `rotate`.** Going from one page to another turns the page like the faces of a box: the page you leave swings away to the side while the next swings in from the other, in perspective and shading as it turns, in the direction of the menu order (Profile to Levels turns one way, back the other). A theme asks for it with `"motion": {"pages": "rotate"}`; `pageMs` sets the speed.

@@ -25,6 +25,7 @@ Choose **Built-in look** to go back to the normal themes (Dark, Light, ...). You
 | **Windows XP** ![](images/theme-winxp.jpg) | Blue Luna title bar with rounded top, glossy buttons with an orange glow, blue taskbar with a green Start button, blue side panel. |
 | **Windows 7 Glass** ![](images/theme-win7.jpg) | Glassy light-blue title bar, soft glossy buttons, pale side panel, dark glass taskbar with a round Start button. |
 | **Terminal** ![](images/theme-terminal.jpg) | Green on black, monospace font, a shell prompt for a name, `[ bracketed ]` buttons, block progress bars, a block cursor, faint scanlines. |
+| **Hero's Menu** | An adventure-game pause screen: deep blue panels with gold double frames, cream serif text, a gold selection bar, and pages that turn like the faces of a box as you move through the menu. |
 | **Cyberpunk** | A neon night city: near-black sharp-cornered panels, hot yellow edges, upper-case techno type, scanlines, a hacking-style boot log, and a choice of neon (yellow, cyan, magenta, green). |
 
 All artwork is original. The Windows and DOS themes only imitate a style; they contain no Microsoft logos, wallpapers or sounds. Fonts such as Tahoma, Segoe UI and the DOS fonts are used only if they are installed on your computer; otherwise a similar font is used.
@@ -69,7 +70,7 @@ Themes are data, never code. A theme cannot run anything, read your files or rea
 | **Font** | Family, a font file in the theme, size, upper/lower case, letter spacing, crisp pixel text, caret style |
 | **Cards** | Transparency, a picture or texture inside panels, a fallback picture, a stretchable frame picture over game cards |
 | **Layout** | Sidebar left, right, top or bottom; header and status bar top or bottom; every part (title, search, filter, buttons, tabs, brand, menu, level box, status text, totals) can go in any area |
-| **Motion** | Page transitions (fade, wipe, none), turning off the start-up, a full-screen start-up animation (a typed boot log with your own lines and an optional beep, a rising mountain, a card deal, a game title screen or a glitch title), scrolling, intro, confetti and level-up effects |
+| **Motion** | Page transitions (fade, wipe, a turning box, none), turning off the start-up, a full-screen start-up animation (a typed boot log with your own lines and an optional beep, a rising mountain, a card deal, a game title screen or a glitch title), scrolling, intro, confetti and level-up effects |
 | **Effects** | Scanlines, vignette, flicker, a rolling refresh band, a blinking cursor after the program name |
 | **Assets** | Background and sidebar pictures, overlay, logo, menu icons, level title icons, a Start button icon, sounds |
 
