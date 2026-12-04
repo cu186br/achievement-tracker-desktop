@@ -665,6 +665,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - DOS Menu Bar: the menu bar uses the same text size as the program name, is centred beside it, and has a thin line between the tab buttons. New theme key `shape.navDividers` (docs/THEMES.md). In a narrow window the tab words shrink instead of overlapping.
 
+### 1.43.12
+- Game cards: the date / sort value chip on a card picture is always white, so it stays readable in themes with a dark accent colour (Windows 95 style).
+
 ### 1.43.11
 - Fixed dark boxes appearing behind the cards on the Profile page after clicking the Daily, Weekly or Monthly challenge tabs (or any change that redraws the page) with a theme picture behind the window.
 
