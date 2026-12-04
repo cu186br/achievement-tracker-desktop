@@ -665,6 +665,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 - DOS Menu Bar: the menu bar uses the same text size as the program name, is centred beside it, and has a thin line between the tab buttons. New theme key `shape.navDividers` (docs/THEMES.md). In a narrow window the tab words shrink instead of overlapping.
 
+### 1.43.14
+- Profile page: cards you have moved or resized now scale with the window. Their position and width are kept as a share of the page width, so making the window bigger or smaller resizes them to fit instead of leaving gaps or cutting them off. (Cards moved before this version scale after you next move one.)
+
 ### 1.43.13
 - Windows 95 theme: the system title bar is hidden and the theme's own title bar is used, with larger minimise / maximise / close buttons; a larger Start button; the Start menu is now the only menu (no side tabs), with each page's icon, and the level card moved to the bottom bar. New theme option `navInStart`.
 
