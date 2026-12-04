@@ -787,3 +787,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.51.1
 - **Smoother themes.** Theme pictures (page backgrounds, picture-filled cards) are now scaled and rounded once and reused instead of being redone every frame, which roughly halves the time a frame takes on picture themes like Blue Menu, Summit, Card Table and Aurora. The Terminal and DOS screen effects (flicker and the rolling band) now repaint only the part that changed instead of the whole window.
+
+### 1.52.0
+- **New theme: Cyberpunk.** Near-black sharp-cornered panels with neon edges, upper-case techno type, faint scanlines and a rolling glitch band, a hacking-style boot log at start-up, and a Neon colour setting (yellow, cyan, magenta or green). Pick it in Settings > Appearance.

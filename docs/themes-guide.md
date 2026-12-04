@@ -26,6 +26,7 @@ Choose **Built-in look** to go back to the normal themes (Dark, Light, ...). You
 | **Windows XP** ![](images/theme-winxp.jpg) | Blue Luna title bar with rounded top, glossy buttons with an orange glow, blue taskbar with a green Start button, blue side panel. |
 | **Windows 7 Glass** ![](images/theme-win7.jpg) | Glassy light-blue title bar, soft glossy buttons, pale side panel, dark glass taskbar with a round Start button. |
 | **Terminal** ![](images/theme-terminal.jpg) | Green on black, monospace font, a shell prompt for a name, `[ bracketed ]` buttons, block progress bars, a block cursor, faint scanlines. |
+| **Cyberpunk** | A neon night city: near-black sharp-cornered panels, hot yellow edges, upper-case techno type, scanlines, a hacking-style boot log, and a choice of neon (yellow, cyan, magenta, green). |
 
 All artwork is original. The Windows and DOS themes only imitate a style; they contain no Microsoft logos, wallpapers or sounds. Fonts such as Tahoma, Segoe UI and the DOS fonts are used only if they are installed on your computer; otherwise a similar font is used.
 
