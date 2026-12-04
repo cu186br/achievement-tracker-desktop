@@ -778,3 +778,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.50.0
 - **Start-up animations for Summit and Card Table.** Summit: three mountain ranges and the main peak rise out of a starry sky, its snow cap catches the glow, and it all fades away into the app. Card Table: a deck rises from below, throws cards across the screen, and the cards flip and stick together to spell TRACKER before fading into the app. Both cover the whole screen, are drawn with code (no extra pictures), and can be skipped with a click or key. Turn all animations off in Accessibility to stop them. Themes can choose them with `motion.startup` set to `summit` or `cards`.
+
+### 1.50.1
+- **More Developer tools** (More menu, for people with developer access): buttons to play each start-up animation (boot log, Summit, Card table) any time, open each hidden game and screen without typing its secret, turn the probe on and off and test its two sounds, a theme report (name, start-up, effects, sounds and any problems found in the theme), a rebuild-window button, an animations on/off switch for the current run, and a lag meter in the corner of the window. The Diagnostics copy now also lists the theme, number of screens and memory use.
