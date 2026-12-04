@@ -69,8 +69,8 @@ Themes are data, never code. A theme cannot run anything, read your files or rea
 | **Font** | Family, a font file in the theme, size, upper/lower case, letter spacing, crisp pixel text, caret style |
 | **Cards** | Transparency, a picture or texture inside panels, a fallback picture, a stretchable frame picture over game cards |
 | **Layout** | Sidebar left, right, top or bottom; header and status bar top or bottom; every part (title, search, filter, buttons, tabs, brand, menu, level box, status text, totals) can go in any area |
-| **Motion** | Page transitions (fade, wipe, none), turning off the start-up, scrolling, intro, confetti and level-up effects |
-| **Effects** | Scanlines, vignette, flicker |
+| **Motion** | Page transitions (fade, wipe, none), turning off the start-up, a typed full-screen boot log at start-up (with your own lines and an optional beep), scrolling, intro, confetti and level-up effects |
+| **Effects** | Scanlines, vignette, flicker, a rolling refresh band, a blinking cursor after the program name |
 | **Assets** | Background and sidebar pictures, overlay, logo, menu icons, level title icons, a Start button icon, sounds |
 
 Every key, with its values, is in the [theme reference](THEMES.md). The best worked examples are the built-in themes: `desktop/res/themes` in the source holds their files.
