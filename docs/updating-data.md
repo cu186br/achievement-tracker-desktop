@@ -2,7 +2,7 @@
 
 ## Update now
 
-The **Update now** button (top right) checks every game that is new, was played since the last check, or is stale, and keeps going until all are done. Progress shows in the status line at the bottom. Shortcut: **F5** or **Ctrl+R**.
+The **Update now** button (top right) appears when the program finds something to update: a new game in your Steam library, or one played since the last check. It looks every few minutes and whenever you come back to the window, and the button hides again when everything is up to date. (**More > Update now**, the tray menu and F5 always work.) It checks every game that is new, was played since the last check, or is stale, and keeps going until all are done. Progress shows in the status line at the bottom. Shortcut: **F5** or **Ctrl+R**.
 
 The program can also update by itself every N minutes while it is open (Settings > Updating > "Update by itself every"; 0 means only when you press the button), or in the background from the system tray.
 

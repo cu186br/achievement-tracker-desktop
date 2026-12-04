@@ -810,3 +810,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.53.1
 - **Import wishlist now removes games that left your wishlist.** After the import, if games on your To buy list are no longer on your Steam wishlist, a box lists them and asks whether to remove them. Games you added by name are never offered, and an empty or private wishlist never offers to remove anything.
+
+### 1.54.0
+- **Update now only shows when there is something to update.** The program quickly asks Steam every ten minutes (and when you come back to the window) whether a game is new in your library or was played since the last check, and shows the button only then. More > Update now, the tray menu and F5 still always work.
+- **Mouse pointers setting.** Settings > Appearance > Accessibility has a Pointers box to turn off a theme's own mouse pointers and keep your system ones.
+- **Resizing themes without a window frame.** Themes that hide the system title bar (the Windows ones) can be resized from any edge or corner again, including over their own title bar.
+- **Profile page spacing.** More room between the Layout / Reset layout / Manage cards buttons and the first card.

@@ -1,1 +1,1 @@
-{"version":"1.53.1","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"2d8ff74a0a35df6c9d346ae0ceb3e3f64ac5a7464848d1753b01dd115db33878","notes":"Wishlist import removes dropped games"}
+{"version":"1.54.0","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"91636e519c82110e92a283588d9575eb3326e490e78e35ae268972f2dc82eaf8","notes":"Update button only when needed, pointer toggle, resize fix"}

@@ -40,7 +40,7 @@ Press the button to save and start the first update. You can change any of this 
 
 ## 4. Fill the library
 
-- Press **Update now** (top right). The program checks every game that is new, was played since the last check, or is stale, and carries on until all are done. A status line at the bottom shows progress.
+- Press **Update now** (top right; it shows up when there is something to update, or use F5 or More > Update now). The program checks every game that is new, was played since the last check, or is stale, and carries on until all are done. A status line at the bottom shows progress.
 - Or press **Import library** on the Steam tab first. That adds every Steam game you own straight away; the next update fills in achievements and pictures. **Import Want to Play** does the same for your RetroAchievements list.
 
 The first update only notes where you are. It does not announce old finished games on Discord or with confetti.

@@ -96,7 +96,7 @@ A grid of cards, each opening inside the window: Steam, RetroAchievements, Updat
 
 ## Updating your data
 
-- **Update now** (top right) checks every game that is new, was played since the last check, or is stale, and keeps going until all are done. It can also update by itself every N minutes while the program is open, or in the background from the system tray.
+- **Update now** (top right) shows up when there is something new in your Steam library, and checks every game that is new, was played since the last check, or is stale, and keeps going until all are done. It can also update by itself every N minutes while the program is open, or in the background from the system tray.
 - **Import library** adds every Steam game you own straight away; **Import Want to Play** adds your RetroAchievements list. Both skip games you already have, and the next update fills in achievements, points and pictures.
 - After an update you may get sounds, confetti, notifications and Discord posts for what changed (see below). The first update only notes where you are, so a big library does not announce old goals.
 - Closing the window asks whether to keep running in the system tray (so updates carry on) or close completely.

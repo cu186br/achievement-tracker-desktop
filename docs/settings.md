@@ -49,6 +49,7 @@ When a theme is active the Theme-and-colours card hides the accent, background a
 | Colour-blind mode | Off, Red-green (protanopia, deuteranopia) or Blue-yellow (tritanopia). Swaps red and green for colours that stay apart on price tags, hearts, ratings and the status dots. It wins over a theme's good/bad colours. |
 | Reading font | A dyslexia-friendly font with a little extra letter spacing. Needs OpenDyslexic, Lexend or Atkinson Hyperlegible installed on your computer; it is picked up automatically. |
 | Motion | Turns off all animations: tab fades, the opening intro, smooth scrolling, confetti and level-up effects. |
+| Pointers | Turn off to keep your system mouse pointers instead of the theme's own. Takes effect at once. |
 
 **Backlog status colours.** The small dot on each Steam card. Click a colour to change it; **Reset to the defaults** puts them back.
 
