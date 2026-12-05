@@ -90,3 +90,7 @@ A copy of your data is saved by itself once a day. **Only the newest 5 are kept*
 ## Start-up animation
 
 Settings > Appearance > Cards and animations > **Start-up animation** lets any theme (or the built-in look) play a start-up animation: the theme's own, none, Boot log, Summit, Card table, Title screen or Glitch. **Preview** plays the one you picked. The "Turn off all animations" switch still wins.
+
+## Easter eggs
+
+Settings > About and updates has an **Easter eggs** switch. Ticking it and pressing Save turns off the hidden games and secret boxes.

@@ -857,3 +857,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.57.2
 - **Pick your start-up animation.** Settings > Appearance > Cards and animations > Start-up animation: keep the theme's own, turn it off, or choose Boot log, Summit, Card table, Title screen or Glitch for any theme, including ones that have none. A Preview button plays it.
+
+### 1.57.3
+- **Developer tools use drop-downs** for start-up animations, test sounds and pop-up cards, so every option is reachable however narrow the window.
+- **Turn off the easter eggs.** Settings > About and updates > Easter eggs hides the typed codes and the secret box. (Developer tools can still open them.)
