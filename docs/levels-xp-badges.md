@@ -18,9 +18,9 @@ On the Profile page, **Challenges** has Daily, Weekly and Monthly tabs.
 
 | Kind | How many | New |
 |---|---|---|
-| Daily | 4 (unlock achievements, finish a game, play 1 to 5 hours) | every day |
-| Weekly | 3 | every Monday |
-| Monthly | 3 | on the 1st |
+| Daily | 4 (unlock achievements, pick a game, play hours, rare unlocks) | every day |
+| Weekly | 4 (includes finishing a game) | every Monday |
+| Monthly | 4 | on the 1st |
 
 - XP is paid once, after an update.
 - Challenges never ask for achievements that say "in X hours", "play X hours", daily rewards, days in a row, or finishing the game, and never for ones at 0.0%.
