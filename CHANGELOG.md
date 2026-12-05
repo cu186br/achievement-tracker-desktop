@@ -864,3 +864,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.57.4
 - **Achievement sets open up.** In a game's details, click a set to expand the list of its achievements: the ones you still need (with their star, description and rarity) and the ones you already have (ticked, with a description and rarity when the app has kept them). Click again to close it.
+
+### 1.57.5
+- **Completion date on finished games.** A finished game's card shows the day it was finished (its newest unlock) in the bottom right, in the list view too ("Completed Dec 5, 2026"). Works for Steam and RetroAchievements. Games where the app doesn't know the unlock date show nothing until their next update.
