@@ -86,3 +86,7 @@ A copy of your data is saved by itself once a day. **Only the newest 5 are kept*
 - **Version**, and **Check now** / **Install and restart** for the program itself. The program also checks a few seconds after start and every 6 hours (when "Look for a new version by itself and ask me before installing" is on). The new jar is downloaded, checked against its SHA-256 and that it is this program, then swapped in after the program exits and restarted. Your data is untouched.
 - **Update link**: the feed address (`release/latest.json` in the `cu186br/achievement-tracker-desktop` repository). It rarely needs changing, so it is hidden until you tick "Show the update link".
 - **Keyboard shortcuts**: see [Keyboard shortcuts](shortcuts.md).
+
+## Start-up animation
+
+Settings > Appearance > Cards and animations > **Start-up animation** lets any theme (or the built-in look) play a start-up animation: the theme's own, none, Boot log, Summit, Card table, Title screen or Glitch. **Preview** plays the one you picked. The "Turn off all animations" switch still wins.

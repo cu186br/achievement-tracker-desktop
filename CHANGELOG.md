@@ -854,3 +854,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Developer tools:** new Challenges section (reset daily, weekly, monthly or all so they roll again) and a Pop-up cards section (removed games, removal skipped, update failures, RetroAchievements down, confirm, ask). The start-up animation buttons now name the themes that use them.
 - **Removed games list is taller** (and wider), so a long list is readable.
 - **Profile cards snap from further away** (28 pixels instead of 14).
+
+### 1.57.2
+- **Pick your start-up animation.** Settings > Appearance > Cards and animations > Start-up animation: keep the theme's own, turn it off, or choose Boot log, Summit, Card table, Title screen or Glitch for any theme, including ones that have none. A Preview button plays it.
