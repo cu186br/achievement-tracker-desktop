@@ -41,3 +41,7 @@ The status line explains what happened. A Discord warning can be sent (at most o
 ## Updating the program itself
 
 That is separate: see [Settings > About and updates](settings.md#about-and-updates).
+
+## Library changes and the full pull
+
+An update compares your Steam library with the app. Games you no longer own are removed with their achievements, and a pop-up lists them. If Steam returns an empty library, or most of it vanishes at once, nothing is removed. The first update after a new version that needs more data reads every game again (including achievement sets).

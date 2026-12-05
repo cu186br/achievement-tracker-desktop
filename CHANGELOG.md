@@ -839,3 +839,12 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.56.1
 - **Pin to Goals from a game's details.** Each achievement still to unlock in the game details window now has a star: click it to pin the achievement to your Goals, click again to unpin. It matches the star in the game's achievement list.
+
+### 1.57.0
+- **Challenges reshuffled.** "Finish 1 random game" and "Finish any game" moved from daily to weekly. Daily and weekly challenges now have four slots, with new kinds: a **random game from your library with 1 random unearned achievement to unlock**, unlock several rare achievements (under 10%), unlock achievements in several different games.
+- **Achievements that can't be rolled as a challenge.** Anything saying "in X hours/days", "play X hours", "collect X daily rewards", "log in", "X days in a row", "beat/finish/complete the game" or "all achievements", and anything at 0.0%, is never picked.
+- **Rare achievements to chase cycles** through a pool of your locked achievements all under 3% (five at a time, changing every 12 seconds). Achievements at 0.0% are left out of the rarest lists.
+- **Library clean-up.** An update now compares the app with your Steam library and removes games you no longer own, with their achievements, then lists them in a pop-up. It is skipped when Steam returns an empty or suspiciously short library.
+- **Full pull on the first update after this version.** Every game's achievements, percentages and details are read again.
+- **Achievement sets.** Games that have sets (base game, DLC, retired) show an "Achievement sets" section in their details with progress per set. Read from Steam's community page, which is unofficial; turn it off in Settings > Steam > Achievement sets. Retired achievements no longer appear as missing.
+- **Profile page.** The standard layout now gives both cards in a row the same height with flush edges. Pulling a card sideways into its neighbour now squeezes the neighbour instead of pushing it down (they only drop below when they would become too narrow).

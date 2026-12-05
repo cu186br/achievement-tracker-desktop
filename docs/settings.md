@@ -23,6 +23,7 @@
 | Web API key | Your free key from steamcommunity.com/dev/apikey. |
 | Steam ID or profile name | The 17-digit ID, or the custom name after `/id/` in your profile address. |
 | Demos, playtests, betas | Leave out games named demo, playtest or beta (they have no achievements and often give errors). On by default. |
+| Achievement sets | Read each game's achievement sets (base game, DLC, retired) from Steam's community page and show them in the game details. Unofficial page, so it may stop working if Steam changes it. On by default. |
 
 Game details on your Steam profile must be **Public**.
 

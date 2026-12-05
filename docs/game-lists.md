@@ -29,7 +29,7 @@ You can set the status by hand (right-click) and set it back to automatic. Finis
 
 ## The game window
 
-Double-click a card (or choose **Open details**) for the game window: banner, status, collected, done, left, hours, last played, last unlock, the achievements you still need (easiest first, with the share of players who have each), your rarest unlocks in the game, and your **Notes** for it.
+Double-click a card (or choose **Open details**) for the game window: banner, status, collected, done, left, hours, last played, last unlock, the achievements you still need (easiest first, with the share of players who have each), your rarest unlocks in the game, an **Achievement sets** section for games that have sets, and your **Notes** for it.
 
 ## Right-click menu
 
