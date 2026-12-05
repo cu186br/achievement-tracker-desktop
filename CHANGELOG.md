@@ -861,3 +861,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.57.3
 - **Developer tools use drop-downs** for start-up animations, test sounds and pop-up cards, so every option is reachable however narrow the window.
 - **Turn off the easter eggs.** Settings > About and updates > Easter eggs hides the typed codes and the secret box. (Developer tools can still open them.)
+
+### 1.57.4
+- **Achievement sets open up.** In a game's details, click a set to expand the list of its achievements: the ones you still need (with their star, description and rarity) and the ones you already have (ticked, with a description and rarity when the app has kept them). Click again to close it.
