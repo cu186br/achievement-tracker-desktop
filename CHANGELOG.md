@@ -836,3 +836,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Every theme now has its own round level bar.** Aurora a glowing gauge, Windows 95 a square frame, Windows XP green blocks, Windows 7 a glossy green ring, Summit a dial of ticks, Card Table a poker chip, Blue Menu and Sixteen-Bit pixel blocks, Hero's Menu a double gold ring, Cyberpunk a neon square frame, Terminal green dial ticks, DOS pixel blocks and DOS Menu a square block frame.
 - **Six new ring shapes** (square frame, double ring, dial ticks, gauge, pixel blocks, poker chip) and an optional glow. Pick any of them in Settings > Appearance > Profile look; themes can use them with `"ring": {"style": ..., "glow": true}`.
 - **A switch to turn the round level bar off** (Settings > Appearance > Profile look > Round bar).
+
+### 1.56.1
+- **Pin to Goals from a game's details.** Each achievement still to unlock in the game details window now has a star: click it to pin the achievement to your Goals, click again to unpin. It matches the star in the game's achievement list.
