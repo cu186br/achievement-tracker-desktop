@@ -848,3 +848,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Full pull on the first update after this version.** Every game's achievements, percentages and details are read again.
 - **Achievement sets.** Games that have sets (base game, DLC, retired) show an "Achievement sets" section in their details with progress per set. Read from Steam's community page, which is unofficial; turn it off in Settings > Steam > Achievement sets. Retired achievements no longer appear as missing.
 - **Profile page.** The standard layout now gives both cards in a row the same height with flush edges. Pulling a card sideways into its neighbour now squeezes the neighbour instead of pushing it down (they only drop below when they would become too narrow).
+
+### 1.57.1
+- **RetroAchievements error 521.** That code means their website was down (it is on their side). The app now tries again twice before giving up, and says plainly that the site is down.
+- **Developer tools:** new Challenges section (reset daily, weekly, monthly or all so they roll again) and a Pop-up cards section (removed games, removal skipped, update failures, RetroAchievements down, confirm, ask). The start-up animation buttons now name the themes that use them.
+- **Removed games list is taller** (and wider), so a long list is readable.
+- **Profile cards snap from further away** (28 pixels instead of 14).
