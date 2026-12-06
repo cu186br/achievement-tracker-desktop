@@ -1,0 +1,25 @@
+# Documentation
+
+Start with [Getting started](getting-started.md). Everything else is for looking things up.
+
+**Using the program**
+- [Getting started](getting-started.md): install, keys, first run
+- [The pages](pages.md): Profile, Highlights, Levels, Statistics, Library, Other games, Social, Settings
+- [Game lists](game-lists.md): search, sort, tags, status, right-click menu
+- [Updating your data](updating-data.md)
+- [Levels, XP, badges, challenges and goals](levels-xp-badges.md)
+- [Discord and notifications](discord-and-notifications.md)
+- [Friends, chat and parties](friends-and-chat.md)
+- [Settings](settings.md)
+- [Keyboard shortcuts](shortcuts.md)
+- [Your data, backups and privacy](data-and-privacy.md)
+- [Troubleshooting and FAQ](troubleshooting.md)
+
+**Themes**
+- [Themes: a guide](themes-guide.md): using, importing, sharing, making
+- [Theme reference](THEMES.md): every key
+- [Theme assets](theme-assets.md): every picture and sound in the built-in themes, and the size limits for each kind
+
+**Running and building**
+- [Running the friends server](friends-server.md)
+- [Building from source](building.md)
