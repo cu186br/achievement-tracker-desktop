@@ -877,3 +877,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.57.8
 - **Game overview rearranged.** Your notes now sit under the numbers on the left, and "Achievements you still need" is the tall column on the right.
 - **The list's title follows the scroll.** Scrolling down the achievements list until "Your rarest unlocks in this game" reaches the top replaces the card's title (and its count) with that heading; scrolling back restores "Achievements you still need".
+
+### 1.57.9
+- **Game overview buttons.** "Play in Steam" and "Open store page" (or "Open on RetroAchievements") moved under the achievements list on the right. The notes button is now just **Save** (the window stays open; Close still saves too).
+- **Sets hide the long list.** For a game with achievement sets, the flat list of missing achievements is gone: open a set to see its achievements. "Your rarest unlocks in this game" still shows at the bottom.
