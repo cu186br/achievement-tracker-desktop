@@ -1000,3 +1000,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.64.3
 - **No built-in friends server address.** The program no longer carries a default server: the Friends page asks for the address you were given by whoever runs your server (it is always shown there until you are connected). Accounts that are already connected are not affected. The address is hidden once connected, unless Settings > About asks for it.
+
+### 1.65.0
+- **Guided tour.** A new tour dims the window and points at one part of the program at a time (the menu, each page, search and filters, Update now, Import library, the status bar), with a glowing outline around the part and a card that explains it. Use Next, Back and Skip, or the arrow keys, Enter and Esc. It is offered once after the first set-up and can be started from Settings > Guided tour (and from Developer tools). Pop-ups such as What's new wait while the tour is on.

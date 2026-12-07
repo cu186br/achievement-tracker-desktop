@@ -87,6 +87,14 @@ A copy of your data is saved by itself once a day. **Only the newest 5 are kept*
 - **Update link**: the feed address (`release/latest.json` in the `cu186br/achievement-tracker-desktop` repository). It rarely needs changing, so it is hidden until you tick "Show the update link".
 - **Keyboard shortcuts**: see [Keyboard shortcuts](shortcuts.md).
 
+## Guided tour
+
+**Settings > About and updates > Start the tour** (it is also offered once after the first set-up) dims the window and walks through the program one part at a time. The part being explained is cut out of the dimming and outlined with a soft glowing border, and a small card beside it says what it is.
+
+- **Next** and **Back** (or the Right and Left arrow keys, or Enter) move between steps. **Skip tour** or **Esc** leaves it at any point.
+- The tour opens each page for you and does not change anything in your data. While it is on, the window underneath cannot be clicked.
+- The glow pulses unless animations are turned off.
+
 ## Start-up animation
 
 Settings > Appearance > Cards and animations > **Start-up animation** lets any theme (or the built-in look) play a start-up animation: the theme's own, none, Boot log, Summit, Card table, Title screen or Glitch. **Preview** plays the one you picked. The "Turn off all animations" switch still wins.

@@ -67,3 +67,5 @@ When you close the window, the program asks whether to keep running in the **sys
 | A themed window looks odd | Try Settings > Appearance > Themes and choose the built-in look to compare. |
 
 More in [Troubleshooting and FAQ](troubleshooting.md).
+
+After the first set-up the program offers a short [guided tour](settings.md#guided-tour) of every page and control. You can start it again from Settings at any time.
