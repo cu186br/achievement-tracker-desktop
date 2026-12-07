@@ -969,3 +969,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.63.11
 - **File picker: mouse Back and Forward buttons** move through the folders you have visited in that window (Back returns to the folder you came from, Forward returns to the one you went back from). **Alt+Left / Alt+Right** do the same from the keyboard.
+
+### 1.63.12
+- **"What's new" card after an update.** The first time you open the program after it has updated, a card lists what changed since the version you had before. It works with no internet (the change list travels inside the program). It can be switched off in Settings (About / updates), and Developer tools has a **Show** button to preview it. A brand-new install does not show it.
