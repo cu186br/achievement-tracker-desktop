@@ -991,3 +991,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.64.0
 - **Linux support, including an Arch package.** `linux/PKGBUILD` (`makepkg -si`) installs the program with a launcher, menu entry and icon, and `sh linux/build-bundle.sh` makes a folder that carries its own Java. See docs/linux.md.
 - **On Linux:** now playing is read from Steam's `registry.vdf`; notifications use `notify-send`; the launcher fixes blank windows on tiling window managers; and the update message points to the package manager when the program is installed system-wide.
+
+### 1.64.1
+- **Start-up animations no longer flicker on Linux and in virtual machines.** Fading a whole window and drawing a window with see-through corners flash on every step where there is no compositor, so the fade is skipped there (the animation just ends) and the splash is drawn as a plain square. Windows and desktops with a compositor are unchanged. The Linux launcher no longer forces the XRender drawing path.
