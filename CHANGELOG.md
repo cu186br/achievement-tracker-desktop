@@ -1012,3 +1012,10 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **The tour card keeps out of the way** of drop-down lists on "Try it" steps, and the Settings steps always start from the page of cards, not the card you had open.
 - **Clicking the status line opens a card of recent messages** with their times.
 - Import library and search wording corrected, and the leftover mentions of tags removed from the docs.
+
+### 1.65.3
+- **Tour cards appear at once.** The text of each step no longer trails the page by half a second.
+- **Pop-up cards work during the tour.** Opening Manage cards (or any other card) from a "Try it" step now leaves it fully usable; the tour steps aside to a small bar low on the left. Pressing Next closes the open card first, so it no longer follows you to the next page or blocks the buttons.
+- **The Update now step works** even when the button is normally hidden (it only shows when something is waiting); it is restored when the tour ends.
+- Typing in the search box or a list no longer moves the tour with the arrow keys or Enter.
+- Page shortcuts are Ctrl+1 to Ctrl+8 (there are eight pages); the tour, Settings and the docs now say so.

@@ -1,6 +1,6 @@
 # The pages
 
-The menu on the left lists the pages. **Drag a menu button up or down to reorder them** (the order is remembered, and Ctrl+1 to Ctrl+9 follow it). Your level is always shown at the bottom of the menu. A theme may move the menu (to the top, the right, the bottom) but the pages are always the same.
+The menu on the left lists the pages. **Drag a menu button up or down to reorder them** (the order is remembered, and Ctrl+1 to Ctrl+8 follow it). Your level is always shown at the bottom of the menu. A theme may move the menu (to the top, the right, the bottom) but the pages are always the same.
 
 - [Profile](#profile) · [Highlights](#highlights) · [Levels](#levels) · [Statistics](#statistics) · [Library](#library) · [Other games](#other-games) · [Social](#social) · [Settings](#settings)
 
