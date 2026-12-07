@@ -933,3 +933,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Profile shows what you are playing** on the main card under your name and picture ("Playing now: ..."), for Steam games and for RetroAchievements games started from the program.
 - **Recalculate hours explains itself.** It shows all games' hours (what badges and challenges use) next to what the Library page adds, and how many hours the page leaves out because of hidden games, "hide games with no achievements" and "hide completed games". The Library page's Hours total only adds the games it is showing.
 
+### 1.63.2
+- **"The download did not match its checksum" fixed.** Right after a release, GitHub can hand out an older copy of the jar for a few minutes while the update feed already lists the new checksum. The jar download now skips that cache, and if the checksum still does not match, the program waits, reads the feed again and retries up to three times before giving up (with a message that the new version may still be publishing).
+

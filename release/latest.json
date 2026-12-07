@@ -1,1 +1,1 @@
-{"version":"1.63.1","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"f2422e02d4e9580ee4edad3f09450716ee1432911c2e7685c58dbe68fcae83b1","notes":"Playing now on the Profile card, clearer hours check"}
+{"version":"1.63.2","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"b18abc9c913990266af9b3689ec1faa2d20a89064762401fe626d824780500dd","notes":"Fix checksum failures right after a release"}
