@@ -1,0 +1,29 @@
+# Maintainer: cu186br
+pkgname=achievement-tracker-bin
+pkgver=1.64.0
+pkgrel=1
+pkgdesc='Track Steam and RetroAchievements progress, levels, badges and friends (desktop app)'
+arch=('any')
+url='https://github.com/cu186br/achievement-tracker-desktop'
+license=('custom')
+depends=('java-runtime>=21' 'xdg-utils')
+optdepends=('libnotify: desktop notifications' 'steam: start games and see what is running')
+provides=('achievement-tracker')
+conflicts=('achievement-tracker')
+options=('!strip')
+source=("achievement-tracker-$pkgver.jar::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/867fb163fbe66132786fe9de6f489874078a9738/release/achievement-tracker.jar"
+        "achievement-tracker::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/867fb163fbe66132786fe9de6f489874078a9738/linux/achievement-tracker"
+        "achievement-tracker.desktop::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/867fb163fbe66132786fe9de6f489874078a9738/linux/achievement-tracker.desktop"
+        "achievement-tracker.png::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/867fb163fbe66132786fe9de6f489874078a9738/linux/achievement-tracker.png")
+noextract=("achievement-tracker-$pkgver.jar")
+sha256sums=('da2975283193c8d51bf7659b99d3866cd19c7c6f5044c1c1760cd47cd89a12a6'
+            'be875e4c76118f502d8b8998fe8a8cb9276592caad0d1094e7ae803e365846ed'
+            '7f8310fc2fd93fe479bc622ccee41cca69d4a2462dce816ee168ecd97e084074'
+            '27004e7565ccdbf5bd642f394ac361e0ef47c8dc78d2e0befb4cd4cdfea3900c')
+
+package() {
+  install -Dm644 "achievement-tracker-$pkgver.jar" "$pkgdir/usr/share/java/achievement-tracker/achievement-tracker.jar"
+  install -Dm755 achievement-tracker "$pkgdir/usr/bin/achievement-tracker"
+  install -Dm644 achievement-tracker.desktop "$pkgdir/usr/share/applications/achievement-tracker.desktop"
+  install -Dm644 achievement-tracker.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/achievement-tracker.png"
+}

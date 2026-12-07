@@ -1,16 +1,14 @@
 #!/bin/sh
 # Writes linux/PKGBUILD for the release that is on GitHub right now.
 #   sh linux/make-pkgbuild.sh <version> <commit-of-that-release>
-# The files are fetched from that exact commit, so the checksums stay valid. Run `makepkg -si` in the folder afterwards.
+# The files are fetched from that exact commit, so the checksums stay valid. Run it inside a checkout of that commit. Run `makepkg -si` in the folder afterwards.
 set -e
 [ $# -eq 2 ] || { echo "usage: make-pkgbuild.sh VERSION COMMIT"; exit 1; }
 cd "$(dirname "$0")"
 VER=$1; COMMIT=$2
 BASE=https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/$COMMIT
-for f in release/achievement-tracker.jar linux/achievement-tracker linux/achievement-tracker.desktop linux/achievement-tracker.png; do
-  curl -fsSL "$BASE/$f" -o "/tmp/at-$$-$(basename $f)"
-done
-S() { sha256sum "/tmp/at-$$-$1" | cut -d' ' -f1; }
+# The checksums come from this checkout, which must be the same commit that is on GitHub.
+S() { case "$1" in achievement-tracker.jar) f=../release/achievement-tracker.jar;; *) f=./$1;; esac; sha256sum "$f" | cut -d' ' -f1; }
 cat > PKGBUILD <<EOF
 # Maintainer: cu186br
 pkgname=achievement-tracker-bin
@@ -42,5 +40,4 @@ package() {
   install -Dm644 achievement-tracker.png "\$pkgdir/usr/share/icons/hicolor/256x256/apps/achievement-tracker.png"
 }
 EOF
-rm -f /tmp/at-$$-*
 echo "Wrote linux/PKGBUILD for $VER ($COMMIT). Now: cd linux && makepkg -si"
