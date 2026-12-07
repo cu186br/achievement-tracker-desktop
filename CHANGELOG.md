@@ -916,3 +916,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Now playing for Steam games.** The running game is found from Steam's own record on Windows (every ten seconds) or, failing that, from the Steam Web API (once a minute). Its card says "Playing now" and its details show the time this program has watched you play it.
 - **Friends can see what you are playing** on your profile (Overview tab), with how long. The new "What I'm playing" box under "Share with friends" turns it off. A friend's line only shows while they have been seen on the server in the last ten minutes.
 
+### 1.61.1
+- **Friends list shows what they are playing** under their name ("> Playing ..."). This needs the friends server updated (the program shows nothing extra against an older server): rebuild it with `docker compose up -d --build`.
+

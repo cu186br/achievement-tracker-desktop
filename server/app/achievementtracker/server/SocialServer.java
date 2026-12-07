@@ -26,7 +26,7 @@ import java.util.concurrent.Executors;
  * It speaks plain HTTP; put it behind a reverse proxy (Caddy, nginx) for HTTPS when it is on the internet.
  */
 public final class SocialServer {
-    static final class User { String id, name, code, secretHash, steamId = "", older = "", profile = "{}", avatarSrc, avatar = ""; long seen, seq; final List<Map<String, Object>> events = new ArrayList<>(); }
+    static final class User { String id, name, code, secretHash, steamId = "", older = "", profile = "{}", avatarSrc, avatar = "", playing = ""; long seen, seq; final List<Map<String, Object>> events = new ArrayList<>(); }
     static final class Party { String id, name, host; final List<String> members = new ArrayList<>(), invited = new ArrayList<>(); }
 
     static final Map<String, User> users = new LinkedHashMap<>();
@@ -280,7 +280,10 @@ public final class SocialServer {
             u.avatarSrc = u.profile;
             try { u.avatar = Json.str(Json.map(Json.map(Json.parse(u.profile)).get("overview")).get("avatar"), ""); } catch (RuntimeException e) { u.avatar = ""; }
             if (!u.avatar.startsWith("https://") || u.avatar.length() > 300) u.avatar = "";
+            try { u.playing = Json.str(Json.map(Json.map(Json.parse(u.profile)).get("playing")).get("name"), ""); } catch (RuntimeException e) { u.playing = ""; }
+            if (u.playing.length() > 80) u.playing = u.playing.substring(0, 80);
         }
+        if (!u.playing.isEmpty() && System.currentTimeMillis() / 1000 - u.seen < 600) m.put("playing", u.playing);
         if (!u.avatar.isEmpty()) m.put("avatar", u.avatar);
         return m;
     }
