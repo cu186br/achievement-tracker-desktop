@@ -975,3 +975,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.63.13
 - **Developer tools: every pop-up in one list.** The "Pop-up cards" section now has a drop-down of every question, message, list card and window the program can show (about 50), grouped as Lists, Messages, Questions, Start-up and Window. They use pretend data and do nothing when answered; the "Window" entries (file picker, colour picker, a game's details and store page, statistics detail, a badge's details) open the real screen.
+
+### 1.63.14
+- **Developer tools:** the pop-up and test-sound drop-downs are wider, so the names can be read.
