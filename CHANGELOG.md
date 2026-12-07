@@ -952,3 +952,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.63.6
 - **A nicer file picker** everywhere the app asks for a file or folder (emulators, ROMs, game programs, theme import/export): a **Places** panel on the right with your **pinned folders** (★) and quick places (Home, Desktop, Downloads, Documents, Games, drives). Click one to jump there. **Pin this folder** / **Unpin** manage your list.
 - It opens in the **details view** (sizes and dates) and remembers the last folder you used.
+
+### 1.63.7
+- **File picker:** the white empty space below and beside the file list is now the theme's colour (also when the window is resized), and the ★ next to pinned folders no longer shows as a "?" in themes whose font lacks it.
