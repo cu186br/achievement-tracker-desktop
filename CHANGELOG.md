@@ -929,3 +929,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **About 30 new badges:** Rare Hunter (under 5%), Ultra Rare (under 1%), Night Owl (midnight to 4am), Early Bird (4am to 7am), Marathon, Comeback (a game finished after a year away), Backlog Buster, Set Collector, Console Hopper, friends, and Challenger (daily challenges finished). They are available as numbers for badges of your own too. The counters start from this version.
 - **Hero's Menu pointers**: a full set (arrow, hand, text, move, resize arrows and a turning-star wait animation) in the theme's gold.
 
+### 1.63.1
+- **Profile shows what you are playing** on the main card under your name and picture ("Playing now: ..."), for Steam games and for RetroAchievements games started from the program.
+- **Recalculate hours explains itself.** It shows all games' hours (what badges and challenges use) next to what the Library page adds, and how many hours the page leaves out because of hidden games, "hide games with no achievements" and "hide completed games". The Library page's Hours total only adds the games it is showing.
+
