@@ -82,6 +82,28 @@ public final class Tracker {
     }
 
     /** Adds every game you own that is not in the app yet (name, hours, last played). Achievements are filled in by the next update. */
+    /** Adds one game by its AppID (for games from Family Sharing). A game you own is added as normal; one you do not own is marked Shared. Returns the game's name. */
+    public String addByAppId(int appid, long nowMs) throws SteamException {
+        if (appid <= 0) throw new SteamException("That is not a valid AppID.", 0);
+        Game g = store.game(appid);
+        if (g != null) return g.name.isEmpty() ? "App " + appid : g.name;
+        String name = "";
+        double hours = 0;
+        long played = 0;
+        boolean owns = false;
+        for (Owned o : steam.ownedGames(steam.resolveId())) if (o.appid == appid) { owns = true; name = o.name; hours = Math.round(o.minutes / 6.0) / 10.0; played = o.lastPlayed; break; }
+        if (name.isEmpty()) {
+            try { StoreInfo i = StoreInfo.fetch(steam.http(), store, appid, nowMs); if (i != null) name = i.name; } catch (ApiException e) { /* the name is filled in on a later update */ }
+        }
+        g = new Game(appid);
+        g.name = name.isEmpty() ? "App " + appid : name;
+        g.hours = hours;
+        g.lastPlayed = played;
+        store.saveGame(g);
+        if (!owns) Shared.add(store, appid);
+        return g.name;
+    }
+
     public LibraryResult importLibrary() throws SteamException {
         LibraryResult r = new LibraryResult();
         Map<Integer, Game> have = new HashMap<>();
@@ -126,7 +148,7 @@ public final class Tracker {
         java.util.Set<Integer> ids = new java.util.HashSet<>();
         for (Owned o : owned) ids.add(o.appid);
         List<Game> gone = new ArrayList<>();
-        for (Game g : have.values()) if (!ids.contains(g.appid)) gone.add(g);
+        for (Game g : have.values()) if (!ids.contains(g.appid) && !Shared.is(store, g.appid)) gone.add(g);
         if (gone.isEmpty()) return;
         if (have.size() >= 10 && gone.size() > have.size() / 2) { res.removalSkipped = true; return; }
         Collections.sort(gone, new Comparator<Game>() { @Override public int compare(Game a, Game b) { return a.name.compareToIgnoreCase(b.name); } });
@@ -168,6 +190,15 @@ public final class Tracker {
             g.lastPlayed = o.lastPlayed;
             store.saveGame(g);
             boolean due = g.checkedAt == 0 || g.hours != g.checkedHours || nowSec - g.checkedAt > RECHECK_SEC;
+            if (due && !skip.contains(g.appid)) todo.add(g);
+        }
+        for (int sid : Shared.all(store)) {                                   // family-shared games are not in the owned list, so they are looked after here
+            boolean ownedToo = false;
+            for (Owned o : owned) if (o.appid == sid) { ownedToo = true; break; }
+            if (ownedToo) { Shared.remove(store, sid); continue; }          // you bought it since: it is an ordinary game now
+            Game g = have.get(sid);
+            if (g == null) continue;
+            boolean due = g.checkedAt == 0 || nowSec - g.checkedAt > RECHECK_SEC;
             if (due && !skip.contains(g.appid)) todo.add(g);
         }
         res.games = owned.size();

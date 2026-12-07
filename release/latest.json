@@ -1,1 +1,1 @@
-{"version":"1.61.1","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"30f75c02b2f5dd8c8f2fd807da00297c2fdeb417eb0151cdcdbe3f17ed9230a0","notes":"Friends list shows what friends are playing"}
+{"version":"1.62.0","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"6f5df15e2c8f413a25038827dd1e2b6209680cc8da5aca18c6e8ea3ec9e22fa2","notes":"Add game by AppID and Shared tag, Cyberpunk pointers, recalculate hours"}

@@ -173,7 +173,7 @@ No asset files: colours and effects only.
 
 ### Cyberpunk (`cyberpunk`)
 
-No asset files: colours and effects only.
+Pointers only, all 32x32: `default`, `hand`, `text`, `move`, `resizeH`, `resizeV`, `resizeDiagDown`, `resizeDiagUp` and an 8-picture `wait` animation (`wait0.png` to `wait7.png`, 90 ms each). They are drawn in white with a black edge and recoloured with the theme's neon (`cursorTint: accent`), so they follow the Neon colour setting. Made for this program.
 
 ### Catppuccin Mocha and Latte (`catppuccin-mocha`, `catppuccin-latte`)
 

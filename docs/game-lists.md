@@ -65,3 +65,6 @@ The program notices which Steam game is running, with no need to find its exe. O
 
 Friends see what you are playing on your profile (Overview tab) while you are online. Turn it off with the **What I'm playing** box under "Share with friends" on the Friends page.
 
+## Shared (family) games
+Press **Add game by AppID** on the Steam page and type the game's AppID or paste its store link. A game you do not own is marked **Shared** on its card and is kept through updates (it is not removed as "no longer in your library"). Press Update afterwards to read its achievements; Steam only returns them for a shared game you have actually played. Right-click a shared game to remove it.
+

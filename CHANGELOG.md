@@ -919,3 +919,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.61.1
 - **Friends list shows what they are playing** under their name ("> Playing ..."). This needs the friends server updated (the program shows nothing extra against an older server): rebuild it with `docker compose up -d --build`.
 
+### 1.62.0
+- **Add game by AppID** on the Steam page, for games from Family Sharing. A game you do not own is marked **Shared** on its card and survives updates; you can remove it from its right-click menu.
+- **Cyberpunk pointers**: a full set (arrow, hand, text, move, the four resize arrows and an animated wait ring) that takes the theme's neon colour.
+- **Developer tools: Recalculate hours** adds every game's hours up again, shows Steam, other games and the total, and fixes bad values.
+
