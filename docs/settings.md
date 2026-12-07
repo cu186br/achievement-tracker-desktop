@@ -94,3 +94,7 @@ Settings > Appearance > Cards and animations > **Start-up animation** lets any t
 ## Easter eggs
 
 Settings > About and updates has an **Easter eggs** switch. Ticking it and pressing Save turns off the hidden games and secret boxes.
+
+## The file picker
+
+Every Browse / Choose button opens the same picker. The **Places** panel on the right lists your pinned folders (★) and quick places; click one to go there. **Pin this folder** adds the folder you are in, **Unpin** removes it. It opens in the details view and starts in the last folder you used.

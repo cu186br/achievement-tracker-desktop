@@ -948,3 +948,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Saves are forced to disk** before the old file is replaced, so a power cut can no longer leave an empty file.
 - **Start-up errors are shown** (they used to hide behind the logo) and saved to `startup-error.txt` next to the data file.
 - Starting needs no internet: everything online (updates, friends, pictures) runs in the background and fails quietly.
+
+### 1.63.6
+- **A nicer file picker** everywhere the app asks for a file or folder (emulators, ROMs, game programs, theme import/export): a **Places** panel on the right with your **pinned folders** (★) and quick places (Home, Desktop, Downloads, Documents, Games, drives). Click one to jump there. **Pin this folder** / **Unpin** manage your list.
+- It opens in the **details view** (sizes and dates) and remembers the last folder you used.

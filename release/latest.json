@@ -1,1 +1,1 @@
-{"version":"1.63.5","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"fe9a8d851dba3ab5a907669ac00897b69e260b6336b8bc8b886a00509b3e08e4","notes":"Recovers from a damaged data file after a power cut; start-up errors are shown"}
+{"version":"1.63.6","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"d7f49c9be8244f66569d56333dde1186aa11effd77b286358705e1804b940448","notes":"A nicer file picker with pinned folders"}
