@@ -16,6 +16,7 @@
 - A copy is saved once a day and just before the program updates itself.
 - **Only the newest 5 are kept**; older ones are deleted by themselves.
 - **Settings > Backup and restore** has **Back up now**, **Open backup folder** and **Restore**. Restoring backs up your current data first.
+- **After a power cut or crash:** if the data file is damaged, the program restores from the leftover save copy or the newest backup by itself, keeps the bad file as `data.corrupt-*.json`, and tells you. To do it by hand, copy the newest file from `backups` over `data.json`.
 - To move to a new computer, copy `data.json` (and, to avoid re-downloading pictures, the `images` folder) into the same place there.
 
 ## Privacy

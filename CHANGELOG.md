@@ -942,3 +942,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.63.4
 - **Question windows with a text box** (like Add game by AppID) are tall enough for their wording again: the text box was squeezed into a thin line when the message ran to several lines.
 
+
+### 1.63.5
+- **Survives a power cut.** If the data file is empty or half written, the tracker now restores from the leftover save copy or your newest backup, keeps the damaged file aside as `data.corrupt-*.json`, and tells you what it did. If nothing can be read it starts empty instead of failing.
+- **Saves are forced to disk** before the old file is replaced, so a power cut can no longer leave an empty file.
+- **Start-up errors are shown** (they used to hide behind the logo) and saved to `startup-error.txt` next to the data file.
+- Starting needs no internet: everything online (updates, friends, pictures) runs in the background and fails quietly.

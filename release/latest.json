@@ -1,1 +1,1 @@
-{"version":"1.63.4","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"d9f232e4a1a7bc7652ac83e4e70ac6558b9ae957eca1f41d709346c76a0b1e5e","notes":"Fix the squeezed text box in question windows"}
+{"version":"1.63.5","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"fe9a8d851dba3ab5a907669ac00897b69e260b6336b8bc8b886a00509b3e08e4","notes":"Recovers from a damaged data file after a power cut; start-up errors are shown"}
