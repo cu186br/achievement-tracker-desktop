@@ -98,3 +98,5 @@ Settings > About and updates has an **Easter eggs** switch. Ticking it and press
 ## The file picker
 
 Every Browse / Choose button opens the same picker. The **Places** panel on the right lists your pinned folders (★) and quick places; click one to go there. **Pin this folder** adds the folder you are in, **Unpin** removes it. It opens in the details view and starts in the last folder you used.
+
+The mouse's Back and Forward buttons (or Alt+Left / Alt+Right) step through the folders you have visited in the picker.

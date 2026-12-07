@@ -966,3 +966,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Restoring a backup restarts the program** by itself, so the restored data loads cleanly (Settings > Backup and restore).
 - **No data file but backups exist:** the program now offers to restore the newest backup instead of going straight to the setup card.
 - **File picker:** the Pin button is shorter ("Pin" / "Pinned") so its text fits.
+
+### 1.63.11
+- **File picker: mouse Back and Forward buttons** move through the folders you have visited in that window (Back returns to the folder you came from, Forward returns to the one you went back from). **Alt+Left / Alt+Right** do the same from the keyboard.
