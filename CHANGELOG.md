@@ -939,3 +939,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.63.3
 - **Add game by AppID** is now the first item on the Steam page's second row.
 
+### 1.63.4
+- **Question windows with a text box** (like Add game by AppID) are tall enough for their wording again: the text box was squeezed into a thin line when the message ran to several lines.
+
