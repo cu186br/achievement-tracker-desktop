@@ -901,3 +901,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.59.1
 - **Page Destroyer after a theme change.** Switching theme rebuilds the window, which could leave the cursor in the search box (so the secret keys were ignored) or leave a stale "already running" flag. The window now takes focus back after a rebuild, and a game that is no longer on screen no longer blocks a new one.
 
+### 1.59.2
+- **Page Destroyer runs smoother on the DOS and terminal themes.** The theme's scan lines are already in the picture of the window the game starts from, so the effects layer is switched off while the game runs (it was blending over every frame and doubling the lines), and comes back when you leave.
+
