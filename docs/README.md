@@ -13,6 +13,7 @@ Start with [Getting started](getting-started.md). Everything else is for looking
 - [Settings](settings.md)
 - [Keyboard shortcuts](shortcuts.md)
 - [Your data, backups and privacy](data-and-privacy.md)
+- [Linux (Arch and others)](linux.md)
 - [Troubleshooting and FAQ](troubleshooting.md)
 
 **Themes**

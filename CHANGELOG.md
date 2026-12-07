@@ -987,3 +987,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.63.17
 - **Developer tools:** every drop-down (start-up animations, prestige tiers, pop-ups, sounds) is now as wide as its longest entry, so no name is cut off.
+
+### 1.64.0
+- **Linux support, including an Arch package.** `linux/PKGBUILD` (`makepkg -si`) installs the program with a launcher, menu entry and icon, and `sh linux/build-bundle.sh` makes a folder that carries its own Java. See docs/linux.md.
+- **On Linux:** now playing is read from Steam's `registry.vdf`; notifications use `notify-send`; the launcher fixes blank windows on tiling window managers; and the update message points to the package manager when the program is installed system-wide.

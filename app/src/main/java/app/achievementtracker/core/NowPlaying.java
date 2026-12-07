@@ -41,5 +41,13 @@ public final class NowPlaying {
         try { return (int) Long.parseLong(m.group(1), 16); } catch (NumberFormatException e) { return 0; }
     }
 
+    /** Linux: Steam keeps the same value in ~/.steam/registry.vdf as  "RunningAppID"  "440". Returns the number, or -1 when the file has no such line. */
+    public static int parseVdf(String text) {
+        if (text == null) return -1;
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"RunningAppID\"\\s+\"(\\d+)\"").matcher(text);
+        if (!m.find()) return -1;
+        try { return (int) Long.parseLong(m.group(1)); } catch (NumberFormatException e) { return -1; }
+    }
+
     public static boolean registryHasValue(String text) { return text != null && text.contains("RunningAppID"); }
 }

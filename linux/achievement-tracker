@@ -1,0 +1,7 @@
+#!/bin/sh
+# Starts Achievement Tracker with the system Java (21 or newer). Any argument is used as the data file instead of ~/.achievement-tracker/data.json.
+JAR=/usr/share/java/achievement-tracker/achievement-tracker.jar
+[ -f "$JAR" ] || JAR="$(dirname "$(readlink -f "$0")")/achievement-tracker.jar"
+# The first line stops tiling window managers (Hyprland, i3, sway/XWayland...) from showing a blank window; the others give smooth text.
+export _JAVA_AWT_WM_NONREPARENTING=1
+exec java -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true -Dsun.java2d.xrender=true -jar "$JAR" "$@"

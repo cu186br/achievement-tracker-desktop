@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Achievement Tracker
+GenericName=Game achievement tracker
+Comment=Track Steam and RetroAchievements progress
+Exec=achievement-tracker
+Icon=achievement-tracker
+Terminal=false
+Categories=Game;Utility;
+Keywords=achievements;steam;retroachievements;trophies;
+StartupWMClass=app-achievementtracker-desktop-DesktopApp
