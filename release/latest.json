@@ -1,1 +1,1 @@
-{"version":"1.63.9","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"9ba8b7b61340c3aaf051986863e491df85565fd938fb1f339e6c6e611577cff8","notes":"Fix reading achievement sets"}
+{"version":"1.63.10","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"01ab5bab4b7bc98ed467b3c8f3de7a4c77a8e5a8df2664f7c30c09d03e43c15f","notes":"Restore restarts the app; offer a backup when no data file"}

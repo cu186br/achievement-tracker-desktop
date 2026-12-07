@@ -961,3 +961,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.63.9
 - **Achievement sets now read from Steam's page when the page text holds quote marks.** The page data comes wrapped in a quoted string, and my reader mis-handled any achievement name or description containing a quote, so many games came back as "no sets data found". They are read again automatically on the next updates (60 games per update), and the old failure notes are cleared.
+
+### 1.63.10
+- **Restoring a backup restarts the program** by itself, so the restored data loads cleanly (Settings > Backup and restore).
+- **No data file but backups exist:** the program now offers to restore the newest backup instead of going straight to the setup card.
+- **File picker:** the Pin button is shorter ("Pin" / "Pinned") so its text fits.
