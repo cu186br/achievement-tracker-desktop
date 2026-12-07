@@ -972,3 +972,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.63.12
 - **"What's new" card after an update.** The first time you open the program after it has updated, a card lists what changed since the version you had before. It works with no internet (the change list travels inside the program). It can be switched off in Settings (About / updates), and Developer tools has a **Show** button to preview it. A brand-new install does not show it.
+
+### 1.63.13
+- **Developer tools: every pop-up in one list.** The "Pop-up cards" section now has a drop-down of every question, message, list card and window the program can show (about 50), grouped as Lists, Messages, Questions, Start-up and Window. They use pretend data and do nothing when answered; the "Window" entries (file picker, colour picker, a game's details and store page, statistics detail, a badge's details) open the real screen.
