@@ -39,6 +39,11 @@ public final class Social {
             if (av.startsWith("https://")) o.put("avatar", av);
             m.put("overview", o);
         }
+        if (shares(s, "playing") && NowPlaying.app(s) > 0) {
+            Map<String, Object> pl = new LinkedHashMap<>();
+            pl.put("app", (long) NowPlaying.app(s)); pl.put("name", NowPlaying.name(s)); pl.put("since", NowPlaying.since(s));
+            m.put("playing", pl);
+        }
         if (shares(s, "badges")) {
             List<Object> l = new ArrayList<>();
             for (Badges.Badge b : Badges.all(s, nowMs, tzMs)) {

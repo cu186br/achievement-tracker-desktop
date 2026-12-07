@@ -59,3 +59,9 @@ Tick **Hide completed games** under the toolbar on the Steam and RetroAchievemen
 3. While the emulator is open the card shows **Playing now**, and the time is added to the game's details ("Played in the emulator from this program"). Only games started from the program are counted.
 
 Log in to RetroAchievements inside the emulator so your achievements count; the program only starts it.
+
+## Playing now (Steam)
+The program notices which Steam game is running, with no need to find its exe. On Windows it reads Steam's own record of the running game every ten seconds; anywhere else (or if that is not available) it asks Steam's Web API once a minute, which needs your Steam key and ID and a public "game details" setting on your Steam profile. The running game's card says **Playing now**, and the game's details show the time this program has watched you play it. This is separate from Steam's own hours.
+
+Friends see what you are playing on your profile (Overview tab) while you are online. Turn it off with the **What I'm playing** box under "Share with friends" on the Friends page.
+

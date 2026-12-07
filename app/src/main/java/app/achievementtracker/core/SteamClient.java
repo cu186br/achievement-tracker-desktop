@@ -69,6 +69,17 @@ public final class SteamClient {
         public long since;         // unix seconds, 0 = hidden
     }
 
+    /** The game you are playing right now according to Steam, as {appid, name}; null when none (or your game details are private). */
+    public Object[] currentGame() throws SteamException {
+        String id = resolveId();
+        Object o = get(API + "ISteamUser/GetPlayerSummaries/v2/?key=" + enc(key) + "&steamids=" + enc(id), "what you are playing");
+        List<Object> players = Json.list(Json.path(o, "response", "players"));
+        if (players.isEmpty()) return null;
+        Map<String, Object> m = Json.map(players.get(0));
+        long app = Json.lng(m.get("gameid"), 0);
+        return app > 0 ? new Object[]{(int) app, Json.str(m.get("gameextrainfo"), "")} : null;
+    }
+
     public Profile profile(String id) throws SteamException {
         Object o = get(API + "ISteamUser/GetPlayerSummaries/v2/?key=" + enc(key) + "&steamids=" + enc(id), "your profile");
         List<Object> players = Json.list(Json.path(o, "response", "players"));

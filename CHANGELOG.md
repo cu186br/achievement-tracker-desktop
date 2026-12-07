@@ -912,3 +912,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Play in emulator** is now the only emulator item on a RetroAchievements game (right-click menu and the game's details). It asks for the game's ROM the first time, or for the console's emulator if none is set, and remembers both.
 - **Tracked in the app:** a running game shows "Playing now" on its card, and the time it stays open is added up and shown in the game's details.
 
+### 1.61.0
+- **Now playing for Steam games.** The running game is found from Steam's own record on Windows (every ten seconds) or, failing that, from the Steam Web API (once a minute). Its card says "Playing now" and its details show the time this program has watched you play it.
+- **Friends can see what you are playing** on your profile (Overview tab), with how long. The new "What I'm playing" box under "Share with friends" turns it off. A friend's line only shows while they have been seen on the server in the last ten minutes.
+
