@@ -904,3 +904,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.59.2
 - **Page Destroyer runs smoother on the DOS and terminal themes.** The theme's scan lines are already in the picture of the window the game starts from, so the effects layer is switched off while the game runs (it was blending over every frame and doubling the lines), and comes back when you leave.
 
+### 1.59.3
+- **Space Invaders and the Matrix rain** also switch the theme's effects layer off while they run, so they are smoother on the scan-line themes (the page behind them loses its scan lines until you leave).
+
