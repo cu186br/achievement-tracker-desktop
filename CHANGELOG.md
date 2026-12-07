@@ -994,3 +994,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.64.1
 - **Start-up animations no longer flicker on Linux and in virtual machines.** Fading a whole window and drawing a window with see-through corners flash on every step where there is no compositor, so the fade is skipped there (the animation just ends) and the splash is drawn as a plain square. Windows and desktops with a compositor are unchanged. The Linux launcher no longer forces the XRender drawing path.
+
+### 1.64.2
+- **Empty-card messages are laid out properly.** The text in the Rarest achievements card (before any achievements are read), the empty Favourites page and the store-page message was squeezed into a column one word wide. It now uses the full width of its card.
