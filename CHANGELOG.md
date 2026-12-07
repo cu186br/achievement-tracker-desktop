@@ -958,3 +958,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.63.8
 - **Smoother page turn in the Hero's Menu theme.** The turning pages are drawn with much less work per frame (plain copying instead of smoothing, one shading shape per page instead of one per slice, faster picture format), a gentler ease at the start and end, a slightly longer turn, and the clock starts after the first frame so the beginning no longer stutters. On a slower computer it draws wider slices by itself to keep up.
+
+### 1.63.9
+- **Achievement sets now read from Steam's page when the page text holds quote marks.** The page data comes wrapped in a quoted string, and my reader mis-handled any achievement name or description containing a quote, so many games came back as "no sets data found". They are read again automatically on the next updates (60 games per update), and the old failure notes are cleared.

@@ -47,7 +47,7 @@ public final class Sets {
     /** The sets found in an achievements page, an empty list for a game that has none, or null when the page held nothing readable. */
     public static List<AchSet> parse(String page) {
         if (page == null || page.isEmpty()) return null;
-        String[] variants = {page, page.replace("&quot;", "\"").replace("&amp;", "&"), page.replace("\\\"", "\"")};
+        String[] variants = {page, page.replace("&quot;", "\"").replace("&amp;", "&"), unescape(page), page.replace("\\\"", "\"")};
         for (String v : variants) {
             int from = 0;
             while (true) {
@@ -66,6 +66,23 @@ public final class Sets {
             }
         }
         return null;
+    }
+
+    /**
+     * The page data sits inside a quoted string, so every quote is written \" and every backslash \\. Undoing that one character at a time
+     * (a plain replace of \" breaks on text that itself holds a quote, which Steam writes as \\\") gives the data as ordinary JSON again.
+     */
+    static String unescape(String s) {
+        StringBuilder b = new StringBuilder(s.length());
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '\\' && i + 1 < s.length()) {
+                char n = s.charAt(i + 1);
+                if (n == '\\' || n == '"' || n == '/') { b.append(n); i++; continue; }
+            }
+            b.append(c);
+        }
+        return b.toString();
     }
 
     /** Index of the bracket that closes the one at `open`, skipping text inside quotes. */
@@ -146,6 +163,9 @@ public final class Sets {
         } catch (RuntimeException e) { out.clear(); }
         return out;
     }
+
+    /** Drops what was kept for a game, so it is read again at the next chance. */
+    public static void forget(Store store, int appid) { if (!store.pref(key(appid), "").isEmpty()) store.setPref(key(appid), ""); }
 
     /** True when a game has more than its plain set of achievements. */
     public static boolean has(Store store, int appid) { return !forGame(store, appid).isEmpty(); }

@@ -237,6 +237,10 @@ public final class Tracker {
      */
     private void sweepSets(long nowSec, java.util.Collection<Game> games) {
         if ("0".equals(store.pref("sets_on", "1"))) return;
+        if (!"2".equals(store.pref("sets_parse", ""))) {            // the page reader was fixed: games it could not read before get a fresh look
+            for (Game g : games) if (!Sets.has(store, g.appid)) Sets.forget(store, g.appid);
+            store.setPref("sets_parse", "2"); store.setPref("sets_debug", "");
+        }
         int fails = 0, done = 0;
         for (Game g : games) {
             if (done >= SETS_PER_UPDATE || fails >= 3) break;
