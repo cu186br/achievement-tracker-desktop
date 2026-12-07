@@ -1,6 +1,6 @@
 # Maintainer: cu186br
 pkgname=achievement-tracker-bin
-pkgver=1.64.1
+pkgver=1.64.2
 pkgrel=1
 pkgdesc='Track Steam and RetroAchievements progress, levels, badges and friends (desktop app)'
 arch=('any')
@@ -11,12 +11,12 @@ optdepends=('libnotify: desktop notifications' 'steam: start games and see what 
 provides=('achievement-tracker')
 conflicts=('achievement-tracker')
 options=('!strip')
-source=("achievement-tracker-$pkgver.jar::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/59a403d186281802dbdb9f5c3ea03eb361f143d7/release/achievement-tracker.jar"
-        "achievement-tracker::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/59a403d186281802dbdb9f5c3ea03eb361f143d7/linux/achievement-tracker"
-        "achievement-tracker.desktop::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/59a403d186281802dbdb9f5c3ea03eb361f143d7/linux/achievement-tracker.desktop"
-        "achievement-tracker.png::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/59a403d186281802dbdb9f5c3ea03eb361f143d7/linux/achievement-tracker.png")
+source=("achievement-tracker-$pkgver.jar::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/0dd9f439c189c4cb2ef49d98256e4e180a7a6c80/release/achievement-tracker.jar"
+        "achievement-tracker::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/0dd9f439c189c4cb2ef49d98256e4e180a7a6c80/linux/achievement-tracker"
+        "achievement-tracker.desktop::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/0dd9f439c189c4cb2ef49d98256e4e180a7a6c80/linux/achievement-tracker.desktop"
+        "achievement-tracker.png::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/0dd9f439c189c4cb2ef49d98256e4e180a7a6c80/linux/achievement-tracker.png")
 noextract=("achievement-tracker-$pkgver.jar")
-sha256sums=('616b5f97a676055a4b08ff2ae3fbb2b1c93bc5b5b942e767014575a7aa0b25ef'
+sha256sums=('54c06e360f328dcae45b1a043cc60657189987799b2076ef409660548c886e59'
             'a1ad0017e6c14c0054b6d0eaac298a0be9565eb9f1236fa766ebe23d6b32db7b'
             '7f8310fc2fd93fe479bc622ccee41cca69d4a2462dce816ee168ecd97e084074'
             '27004e7565ccdbf5bd642f394ac361e0ef47c8dc78d2e0befb4cd4cdfea3900c')
