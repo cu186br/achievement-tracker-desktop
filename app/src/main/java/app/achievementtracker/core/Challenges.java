@@ -256,8 +256,13 @@ public final class Challenges {
                 return make(period, key, "finish", n == 1 ? "Finish a game (100%) this month" : "Finish " + n + " games (100%) this month", n, 300 + 100 * n, 0);
             }
             default: {
-                int kind = pick(key, 11 + s, 3);
+                int kind = pick(key, 11 + s, week ? 7 : 3);
                 if (week) {
+                    if (kind == 3) { int n = 3 + pick(key, 13 + s, 2); return make(period, key, "played", "Play " + n + " different games this week", n, n * 30, 0); }
+                    if (kind == 4) { int n = 2 + pick(key, 13 + s, 2); return make(period, key, "started", "Start " + n + " games you have not played yet", n, n * 60, 0); }
+                    if (kind == 5) { int n = 4 + pick(key, 13 + s, 2); return make(period, key, "days", "Be active on " + n + " different days this week", n, n * 30, 0); }
+                    if (kind == 6) { int n = 500 + 250 * pick(key, 13 + s, 3); return make(period, key, "xp", "Earn " + n + " XP this week", n, n / 5, 0); }
+                    if (kind > 2) kind = 0;
                     if (kind == 0) { int n = 2 + pick(key, 12 + s, 3); return make(period, key, "rare", "Unlock " + n + " rare achievements (under 10%) this week", n, n * 70, 0); }
                     if (kind == 1) { int n = 4 + pick(key, 12 + s, 4); return make(period, key, "games", "Unlock achievements in " + n + " different games this week", n, n * 30, 0); }
                     if (ra) { int n = 3 + pick(key, 12 + s, 6); return make(period, key, "ra", "Unlock " + n + " RetroAchievements achievements this week", n, n * 20, 0); }
@@ -297,6 +302,10 @@ public final class Challenges {
                 return g != null ? 1 : 0;
             }
             case "game": { Game g = store.game(c.gameId); return g != null && g.done() ? 1 : 0; }
+            case "played": return (int) Math.min(c.target, Json.list(prog.get("playedIds")).size());
+            case "started": return (int) Math.min(c.target, num(prog, "started"));
+            case "days": return (int) Math.min(c.target, Json.list(prog.get("act")).size());
+            case "xp": return (int) Math.max(0, Math.min(c.target, Xp.profile(store).total - num(prog, "xp0")));
             default: return 0;
         }
     }
@@ -308,16 +317,40 @@ public final class Challenges {
             String key = String.valueOf(keyOf(p, day));
             if (store.pref(keyKey(p), "").equals(key)) continue;
             store.setPref(keyKey(p), key);
-            store.setPref(progKey(p), "{}");
+            Map<String, Object> fresh = new LinkedHashMap<>();
+            fresh.put("xp0", Xp.profile(store).total);                                  // what "earn this much XP" is measured from
+            store.setPref(progKey(p), Json.write(fresh));
             writeSet(store, p, choose(store, p, keyOf(p, day)));
         }
     }
 
     private static void add(Store store, long day, String field, long amount) {
         rollover(store, day);
+        boolean active = amount > 0 && (field.equals("steam") || field.equals("ra") || field.equals("play") || field.equals("finished"));
         for (String p : PERIODS) {
             Map<String, Object> prog = map(store, progKey(p));
             prog.put(field, num(prog, field) + amount);
+            if (active) {                                                        // the days this period you did something
+                List<Object> act = new ArrayList<>(Json.list(prog.get("act")));
+                boolean has = false;
+                for (Object o : act) if (Json.lng(o, -1) == day) has = true;
+                if (!has) act.add(day);
+                prog.put("act", act);
+            }
+            store.setPref(progKey(p), Json.write(prog));
+        }
+    }
+
+    /** Notes which games had their hours go up (the different games you played) and how many were started for the first time. Call after an update. */
+    public static void recordPlayed(Store store, long nowMs, long tzMs, java.util.Collection<Integer> games, int started) {
+        long day = dayOf(nowMs, tzMs);
+        rollover(store, day);
+        for (String p : PERIODS) {
+            Map<String, Object> prog = map(store, progKey(p));
+            List<Object> ids = new ArrayList<>(Json.list(prog.get("playedIds")));
+            for (int g : games) { boolean has = false; for (Object o : ids) if (Json.lng(o, -1) == g) has = true; if (!has) ids.add((long) g); }
+            prog.put("playedIds", ids);
+            prog.put("started", num(prog, "started") + started);
             store.setPref(progKey(p), Json.write(prog));
         }
     }
@@ -407,6 +440,7 @@ public final class Challenges {
                     Xp.addBonus(store, c.xp);
                     st.newlyDone.add(c);
                     if (p.equals(DAY)) {
+                        Lifetime.add(store, "chdone", 1);
                         long last = Long.parseLong(store.pref("ch_last", "-1"));
                         int streak = (int) Long.parseLong(store.pref("ch_streak", "0"));
                         if (last != day) { streak = last == day - 1 ? streak + 1 : 1; store.setPref("ch_streak", String.valueOf(streak)); store.setPref("ch_last", String.valueOf(day)); }

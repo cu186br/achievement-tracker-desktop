@@ -26,13 +26,14 @@ On the Profile page, **Challenges** has Daily, Weekly and Monthly tabs.
 - Challenges never ask for achievements that say "in X hours", "play X hours", daily rewards, days in a row, or finishing the game, and never for ones at 0.0%.
 - **Pick a game** challenge: the app picks a random game from your library and one random unearned achievement in it; unlock it to finish the challenge. Finishing games are weekly and monthly challenges.
 - Only **daily** challenges count towards your **streak**.
+- Weekly challenges can also ask you to play several different games, start games you have not played yet, be active on several different days, or earn a set amount of XP.
 - Finishing every challenge in a category pays a bonus: **+100** daily, **+300** weekly, **+800** monthly.
 - Each category lets you **Skip** one challenge per period (a day, a week, a month). The replacement is never one you could finish straight away.
 - Play time comes from Steam hours going up and from the Other games page.
 
 ## Badges
 
-**70 built-in badges**: ladders for achievements, games finished, retro mastery, hours, library size, points, levels, prestige and streaks. Click a badge for a large pop-up with your progress and the XP it pays. Every badge you earn can post to Discord.
+**About 100 built-in badges**: ladders for achievements, games finished, retro mastery, hours, library size, points, levels, prestige and streaks, plus rare hunter (under 5%), ultra-rare (under 1%), Night Owl (midnight to 4am), Early Bird (4am to 7am), Marathon (many in one day), Comeback (a game finished after a year away), Backlog Buster (finish games that were unplayed when added), Set Collector, Console Hopper (mastered games on several consoles), friends and daily challenges finished. The time-of-day, rarity and comeback badges count from when you start using this version. Click a badge for a large pop-up with your progress and the XP it pays. Every badge you earn can post to Discord.
 
 **New badge** opens the badge maker: starter ideas, symbol and goal shortcuts, a live preview and a plain sentence of what earns it. Your own badges appear with the built-in ones.
 

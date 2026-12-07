@@ -169,7 +169,7 @@ Pixel sizes for pictures, bytes for sounds.
 
 ### Hero's Menu (`hero`)
 
-No asset files: colours and effects only.
+Pointers only, all 32x32: `default`, `hand`, `text`, `move`, `resizeH`, `resizeV`, `resizeDiagDown`, `resizeDiagUp` and an 8-picture `wait` animation (`wait0.png` to `wait7.png`, 90 ms each, a turning four-pointed star). They are drawn in white with a black edge and recoloured with the theme's gold (`cursorTint: accent`). Made for this program.
 
 ### Cyberpunk (`cyberpunk`)
 

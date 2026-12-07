@@ -924,3 +924,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Cyberpunk pointers**: a full set (arrow, hand, text, move, the four resize arrows and an animated wait ring) that takes the theme's neon colour.
 - **Developer tools: Recalculate hours** adds every game's hours up again, shows Steam, other games and the total, and fixes bad values.
 
+### 1.63.0
+- **New weekly challenges:** play several different games, start games you have not played yet, be active on several different days, and earn 500 to 1,000 XP in the week.
+- **About 30 new badges:** Rare Hunter (under 5%), Ultra Rare (under 1%), Night Owl (midnight to 4am), Early Bird (4am to 7am), Marathon, Comeback (a game finished after a year away), Backlog Buster, Set Collector, Console Hopper, friends, and Challenger (daily challenges finished). They are available as numbers for badges of your own too. The counters start from this version.
+- **Hero's Menu pointers**: a full set (arrow, hand, text, move, resize arrows and a turning-star wait animation) in the theme's gold.
+

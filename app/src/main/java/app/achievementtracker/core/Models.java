@@ -100,6 +100,8 @@ public final class Models {
         public long lastPlayed;                 // unix seconds, 0 = unknown
         /** Share of players (percent) who have each newly unlocked achievement, by name; only the ones known. */
         public final java.util.Map<String, Double> pcts = new java.util.LinkedHashMap<>();
+        /** When each newly unlocked achievement was earned (unix seconds), by name; only the ones Steam gave a time for. */
+        public final java.util.Map<String, Long> times = new java.util.LinkedHashMap<>();
         public Unlock(String source, int id, String title, int delta, int collected, int total, java.util.List<String> names) {
             this.source = source; this.id = id; this.title = title; this.delta = delta; this.collected = collected; this.total = total; this.names = names;
         }

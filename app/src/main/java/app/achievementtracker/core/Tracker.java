@@ -27,6 +27,8 @@ public final class Tracker {
         public boolean rateLimited;
         public final List<String> removed = new ArrayList<>();        // games that are no longer in your Steam library, now taken out of the app
         public boolean removalSkipped;                                // Steam listed far fewer games than the app has, so nothing was taken out
+        public final java.util.Set<Integer> playedIds = new java.util.LinkedHashSet<>();   // games whose Steam hours went up since the last update
+        public int started;             // of those, games that had no hours before (Not started -> In progress)
         public double playedHours;      // Steam hours that went up since the last update (games already scanned before)
         public final List<Event> events = new ArrayList<>();
         public final List<Models.Unlock> newUnlocks = new ArrayList<>();      // which achievements were just unlocked, per game
@@ -184,7 +186,8 @@ public final class Tracker {
             if (skipT && isTrial(o.name)) { leaveOut(g); continue; }      // demos and playtests are not added or scanned
             if (g == null) g = new Game(o.appid);
             double newHours = Math.round(o.minutes / 6.0) / 10.0;
-            if (g.checkedAt != 0 && newHours > g.hours) res.playedHours += Math.min(24, newHours - g.hours);
+            if (g.checkedAt != 0 && newHours > g.hours) { res.playedHours += Math.min(24, newHours - g.hours); res.playedIds.add(g.appid); if (g.hours <= 0) res.started++; }
+            if (g.checkedAt == 0 && newHours <= 0 && have.get(o.appid) == null) { java.util.Set<Integer> un = Lifetime.ids(store, "unplayed"); if (un.add(o.appid)) Lifetime.saveIds(store, "unplayed", un); }
             g.name = o.name;
             g.hours = newHours;
             g.lastPlayed = o.lastPlayed;
@@ -249,6 +252,7 @@ public final class Tracker {
         boolean wasChecked = g.checkedAt > 0;
         final long prevChecked = g.checkedAt;
         boolean wasDone = g.done();
+        final long prevUnlock = g.lastUnlock;
         List<Missing> before = store.missing(g.appid);
         Map<String, Double> pctNow = new HashMap<>();
         AchData d;
@@ -326,8 +330,14 @@ public final class Tracker {
             u.lastPlayed = g.lastPlayed;
             u.image = SteamClient.bannerUrl(g.appid);
             u.pcts.putAll(gone);
+            if (d != null) for (Ach a : d.list) if (a.achieved && a.unlockTime > 0 && u.names.contains(a.name)) u.times.put(a.name, a.unlockTime);
             res.newUnlocks.add(u);
         }
-        if (wasChecked && !wasDone && g.done()) res.events.add(new Event(Event.COMPLETE, g, 0));
+        if (wasChecked && !wasDone && g.done()) {
+            res.events.add(new Event(Event.COMPLETE, g, 0));
+            if (prevUnlock > 0 && nowSec - prevUnlock > 365L * 86400) Lifetime.add(store, "comeback", 1);            // finished a game that sat untouched for a year
+            java.util.Set<Integer> un = Lifetime.ids(store, "unplayed");
+            if (un.remove(g.appid)) { Lifetime.saveIds(store, "unplayed", un); Lifetime.add(store, "buster", 1); }   // a game that had never been played when it was added
+        }
     }
 }

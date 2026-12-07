@@ -14,7 +14,10 @@ public final class Metrics {
         {"ach", "Achievements (all)"}, {"steam_ach", "Steam achievements"}, {"ra_ach", "RetroAchievements achievements"},
         {"done", "Games finished (all)"}, {"steam_done", "Steam games finished"}, {"ra_mastered", "Retro games mastered"},
         {"hours", "Hours played"}, {"games", "Steam games owned"}, {"ra_points", "RetroAchievements points"},
-        {"level", "Level (counting prestiges)"}, {"prestige", "Prestige"}, {"streak", "Daily challenge streak (days)"}};
+        {"level", "Level (counting prestiges)"}, {"prestige", "Prestige"}, {"streak", "Daily challenge streak (days)"},
+        {"rare5", "Rare achievements (under 5%)"}, {"ultra", "Ultra-rare achievements (under 1%)"}, {"night", "Night unlocks (midnight to 4am)"}, {"early", "Early unlocks (4am to 7am)"},
+        {"marathon", "Most achievements in one day"}, {"comeback", "Games finished after a year away"}, {"buster", "Unplayed games finished"}, {"sets_done", "Achievement sets completed"},
+        {"consoles", "Consoles with a mastered game"}, {"friends", "Friends"}, {"chdone", "Daily challenges finished"}};
 
     public static String label(String id) {
         for (String[] l : LABELS) if (l[0].equals(id)) return l[1];
@@ -52,6 +55,16 @@ public final class Metrics {
         m.put("level", (long) xp.absLevel);
         m.put("prestige", (long) xp.prestige);
         m.put("streak", (long) Challenges.streak(store, nowMs, tzMs));
+        for (String k : new String[]{"rare5", "ultra", "night", "early", "marathon", "comeback", "buster", "chdone"}) m.put(k, Lifetime.get(store, k));
+        long sets = 0;
+        for (Game g : store.games()) for (Sets.Progress p : Sets.progress(store, g.appid)) if (p.done()) sets++;
+        m.put("sets_done", sets);
+        java.util.Set<String> consoles = new java.util.HashSet<>();
+        for (RetroGame g : store.retroGames()) if (g.mastered() && !g.console.isEmpty()) consoles.add(g.console);
+        m.put("consoles", (long) consoles.size());
+        long fr = 0;
+        try { fr = Long.parseLong(store.pref("soc_friends", "0")); } catch (NumberFormatException e) { /* none */ }
+        m.put("friends", fr);
         return m;
     }
 }

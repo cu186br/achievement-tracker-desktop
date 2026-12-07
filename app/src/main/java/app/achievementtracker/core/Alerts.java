@@ -260,6 +260,15 @@ public final class Alerts {
                 out.add(r);
             }
         }
+        long dayNo = Math.floorDiv(nowMs + tzMs, 86400000L);
+        for (Models.Unlock u : unlocks) {
+            for (double pv : u.pcts.values()) { if (pv >= 0 && pv < 5) Lifetime.add(store, "rare5", 1); if (pv >= 0 && pv < 1) Lifetime.add(store, "ultra", 1); }
+            for (long t : u.times.values()) {
+                long hour = Math.floorMod(t * 1000L + tzMs, 86400000L) / 3600000L;
+                if (hour < 4) Lifetime.add(store, "night", 1); else if (hour < 7) Lifetime.add(store, "early", 1);
+            }
+        }
+        if (steamN + raN > 0) Lifetime.day(store, dayNo, steamN + raN);
         int finished = raCompleted.size();
         for (Event e : events) if (Event.COMPLETE.equals(e.kind)) finished++;
         Challenges.record(store, nowMs, tzMs, steamN, raN, finished, rareN, gamesN);

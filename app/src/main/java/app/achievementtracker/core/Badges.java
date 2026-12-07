@@ -58,6 +58,17 @@ public final class Badges {
         l.add(b("pres5", "Five Star", "\u26055", "#78dcd7", "prestige", 5, "Prestige 5 times"));
         l.add(b("pres10", "Mythic Climber", "\u260510", "#d282ff", "prestige", 10, "Prestige 10 times"));
         ladder(l, "streak", "streak", new long[]{3, 7, 14, 30, 60, 100, 365}, new String[]{"On a Roll", "Week Warrior", "Fortnight", "Unstoppable", "Two Months Strong", "Hundred Days", "A Full Year"}, "d", "Finish a daily challenge {n} days in a row");
+        ladder(l, "rare5", "rare5", new long[]{10, 50, 100}, new String[]{"Rare Hunter", "Rare Collector", "Rarity Legend"}, "", "Unlock {n} achievements that under 5% of players have");
+        ladder(l, "ultra", "ultra", new long[]{1, 5, 10}, new String[]{"Ultra Rare", "Needle in a Haystack", "One in a Million"}, "", "Unlock {n} achievements that under 1% of players have");
+        ladder(l, "night", "night", new long[]{1, 10, 50}, new String[]{"Night Owl", "Nocturnal", "Insomniac"}, "", "Unlock {n} achievements between midnight and 4am");
+        ladder(l, "early", "early", new long[]{1, 10, 50}, new String[]{"Early Bird", "Dawn Patrol", "Sunrise Hunter"}, "", "Unlock {n} achievements between 4am and 7am");
+        ladder(l, "marathon", "marathon", new long[]{20, 50}, new String[]{"Marathon", "Ultra Marathon"}, "", "Unlock {n} achievements in one day");
+        ladder(l, "comeback", "comeback", new long[]{1, 5, 10}, new String[]{"Comeback", "Second Wind", "Never Forgotten"}, "", "Finish {n} games you had not touched for a year");
+        ladder(l, "buster", "buster", new long[]{10, 25}, new String[]{"Backlog Buster", "Backlog Slayer"}, "", "Finish {n} games that were unplayed when you added them");
+        ladder(l, "sets", "sets_done", new long[]{5, 25}, new String[]{"Set Collector", "Set Master"}, "", "Complete {n} achievement sets");
+        ladder(l, "consoles", "consoles", new long[]{5, 10}, new String[]{"Console Hopper", "Every System"}, "", "Master games on {n} different consoles");
+        ladder(l, "friends", "friends", new long[]{1, 5, 10}, new String[]{"Player Two", "Squad", "Whole Lobby"}, "", "Have {n} friends in the app");
+        ladder(l, "chdone", "chdone", new long[]{50, 250}, new String[]{"Challenger", "Challenge Veteran"}, "", "Finish {n} daily challenges");
         return l;
     }
 
