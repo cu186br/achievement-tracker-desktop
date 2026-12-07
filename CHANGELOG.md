@@ -1003,3 +1003,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.65.0
 - **Guided tour.** A new tour dims the window and points at one part of the program at a time (the menu, each page, search and filters, Update now, Import library, the status bar), with a glowing outline around the part and a card that explains it. Use Next, Back and Skip, or the arrow keys, Enter and Esc. It is offered once after the first set-up and can be started from Settings > Guided tour (and from Developer tools). Pop-ups such as What's new wait while the tour is on.
+
+### 1.65.1
+- **The tour is bigger and more interactive.** The explanation cards are wider with larger text. Several steps now say "Try it" and let you click the highlighted part: the menu, the search box and the status filter. Fixed the Library step, which pointed at the wrong page and showed Statistics behind it. A new Status filter step was added, and the highlight follows the page while it finishes loading.
