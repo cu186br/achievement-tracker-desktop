@@ -4,7 +4,7 @@ This page covers the Steam, RetroAchievements, To buy and Favourites tabs, which
 
 ## Finding games
 
-- **Search** accepts part of a name and ignores accents. Type `#tag` to show only games with that tag. **Ctrl+F** jumps to the box.
+- **Search** accepts part of a name and ignores accents. **Ctrl+F** jumps to the box.
 - **Sort by** any column, in either direction (the ▲/▼ button). Ties are put in alphabetical order. Sorting by **Collected** orders games by how much of each is done.
 - **Grid / List** toggle. Grid shows banner cards; List shows compact rows with the columns you choose.
 - **Card size** slider (remembered). **Compact mode** in Settings makes cards narrower, shorter and tighter so more fit on screen (press Apply).
@@ -40,7 +40,6 @@ Double-click a card (or choose **Open details**) for the game window: banner, st
 | Copy name / Copy app id | To the clipboard. |
 | Add to favourites | The heart; also on the Favourites tab. |
 | Pin to the top | Keeps the game first in the list whatever the sort. |
-| Edit tags | Free-text tags; search them with `#tag`. |
 | Hide from the Steam list | Removes it from view. Bring it back with **Show only hidden games**. |
 | Hide (To buy) | A hidden To buy game never posts a sale message. |
 | Store overview (To buy) | A page like the Steam Store. |

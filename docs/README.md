@@ -5,7 +5,7 @@ Start with [Getting started](getting-started.md). Everything else is for looking
 **Using the program**
 - [Getting started](getting-started.md): install, keys, first run
 - [The pages](pages.md): Profile, Highlights, Levels, Statistics, Library, Other games, Social, Settings
-- [Game lists](game-lists.md): search, sort, tags, status, right-click menu
+- [Game lists](game-lists.md): search, sort, status, right-click menu
 - [Updating your data](updating-data.md)
 - [Levels, XP, badges, challenges and goals](levels-xp-badges.md)
 - [Discord and notifications](discord-and-notifications.md)

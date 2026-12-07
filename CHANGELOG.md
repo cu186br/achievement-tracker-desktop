@@ -1006,3 +1006,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.65.1
 - **The tour is bigger and more interactive.** The explanation cards are wider with larger text. Several steps now say "Try it" and let you click the highlighted part: the menu, the search box and the status filter. Fixed the Library step, which pointed at the wrong page and showed Statistics behind it. A new Status filter step was added, and the highlight follows the page while it finishes loading.
+
+### 1.65.2
+- **A longer, more hands-on tour (32 steps).** New steps cover arranging and managing cards and the layouts, setting a goal, switching between the Library tabs, the wishlist import, Favourites, the More menu, Friends, a quick look at every group of Settings, and the status line. The Friends server step has a button that opens the setup guide on GitHub, and the last step opens the documentation.
+- **The tour card keeps out of the way** of drop-down lists on "Try it" steps, and the Settings steps always start from the page of cards, not the card you had open.
+- **Clicking the status line opens a card of recent messages** with their times.
+- Import library and search wording corrected, and the leftover mentions of tags removed from the docs.

@@ -94,6 +94,7 @@ A copy of your data is saved by itself once a day. **Only the newest 5 are kept*
 - **Next** and **Back** (or the Right and Left arrow keys, or Enter) move between steps. **Skip tour** or **Esc** leaves it at any point.
 - The tour opens each page for you and does not change anything in your data. While it is on, the window underneath cannot be clicked.
 - The glow pulses unless animations are turned off.
+- Steps that say **Try it** let you click the highlighted part. The tour covers card arranging, the library tabs, the wishlist, favourites, goals, friends (with a button to the friends server guide) and a look at every group of settings.
 
 ## Start-up animation
 

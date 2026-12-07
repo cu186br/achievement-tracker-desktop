@@ -4,6 +4,10 @@ The menu on the left lists the pages. **Drag a menu button up or down to reorder
 
 - [Profile](#profile) · [Highlights](#highlights) · [Levels](#levels) · [Statistics](#statistics) · [Library](#library) · [Other games](#other-games) · [Social](#social) · [Settings](#settings)
 
+## The status line
+
+Messages about updates, imports and problems appear at the bottom left. **Click the message line** to open a card listing the recent messages with their times (the list is cleared when the program closes). When a message carries an action, clicking it does that instead.
+
 ## Profile
 
 ![Profile page](images/profile.jpg)

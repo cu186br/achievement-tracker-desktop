@@ -86,7 +86,7 @@ A grid of cards, each opening inside the window: Steam, RetroAchievements, Updat
 
 ## Working with game lists
 
-- **Search** (accent-free; type `#tag` to show only games with that tag), **Sort by** any column in either direction (ties are put in alphabetical order), and a **Grid / List** toggle. Sorting by Collected orders games by how much of each is done.
+- **Search** (accent-free), **Sort by** any column in either direction (ties are put in alphabetical order), and a **Grid / List** toggle. Sorting by Collected orders games by how much of each is done.
 - **Card size** slider (remembered), **Hide games with no achievements**, **hide individual Steam games** (right-click > Hide from the Steam list; tick Show only hidden games to bring them back), and a totals bar along the bottom of the window.
 - **Backlog status** per game: Active, Idle (not played for a while; you choose how long), Backlog or Completed, shown as a coloured dot (hover it for an explanation). You can set the status by hand and set it back to automatic. Finished games get a glowing border (gold, your accent, rainbow or none).
 - **Game info window** (double-click a card): banner, status, collected, done, left, hours, last played, last unlock, the achievements you still need (easiest first, with the share of players who have each), your rarest unlocks in the game, and your **Notes**.
