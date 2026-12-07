@@ -978,3 +978,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.63.14
 - **Developer tools:** the pop-up and test-sound drop-downs are wider, so the names can be read.
+
+### 1.63.15
+- **Developer tools:** the separate What's new, Setup card and Update pop-up sections are gone: all of them are now in the one Pop-up cards list.
