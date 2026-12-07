@@ -1025,3 +1025,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **The tour puts things back.** It no longer changes your remembered Library, Social and Favourites tabs or leaves you on a different page; when it ends you are back where you started. It always shows the Steam tab (not whichever tab you last used), and the Favourites step opens the list that has favourites in it.
 - **The search box and status filter are cleared** when the tour moves on, so the To buy list is not left empty by a leftover search.
 - The Layout list can now be opened during its step, and the card keeps to the far left on the More menu step so the menu is free.
+
+### 1.65.5
+- **The status message now sits in a card of its own** at the bottom left, so it is a proper box that the tour can highlight (it keeps a minimum width even when empty). Clicking it still lists the recent messages.
+- **Tour cards are never cut off.** The card is sized again until its text and height agree, so a narrow window can no longer squeeze or clip the text. The More menu step is now a plain highlight (no "Try it"), which keeps its card out of the menu's way.

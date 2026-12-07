@@ -6,7 +6,7 @@ The menu on the left lists the pages. **Drag a menu button up or down to reorder
 
 ## The status line
 
-Messages about updates, imports and problems appear at the bottom left. **Click the message line** to open a card listing the recent messages with their times (the list is cleared when the program closes). When a message carries an action, clicking it does that instead.
+Messages about updates, imports and problems appear in a small card at the bottom left. **Click the card** to open a card listing the recent messages with their times (the list is cleared when the program closes). When a message carries an action, clicking it does that instead.
 
 ## Profile
 
