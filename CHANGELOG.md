@@ -936,3 +936,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.63.2
 - **"The download did not match its checksum" fixed.** Right after a release, GitHub can hand out an older copy of the jar for a few minutes while the update feed already lists the new checksum. The jar download now skips that cache, and if the checksum still does not match, the program waits, reads the feed again and retries up to three times before giving up (with a message that the new version may still be publishing).
 
+### 1.63.3
+- **Add game by AppID** is now the first item on the Steam page's second row.
+
