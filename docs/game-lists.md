@@ -49,3 +49,9 @@ Double-click a card (or choose **Open details**) for the game window: banner, st
 ## RetroAchievements specifics
 
 Retro cards use the first in-game screenshot as the background and show the console. Regular and Hardcore counts are separate; points are shown too. A gold border marks a mastered game. The **Columns** menu in list view chooses which columns to show.
+
+## Hide completed games
+Tick **Hide completed games** under the toolbar on the Steam and RetroAchievements pages to leave out everything at 100%. The Card size slider only shows in Grid view.
+
+## Playing RetroAchievements games from the app
+Right-click a RetroAchievements game, pick **Set up emulator and ROM...**, then choose the emulator program and the game's ROM file. **Play in emulator** then starts it. The emulator must have RetroAchievements built in (RetroArch, RALibretro and others), and you log in to RetroAchievements inside it; the app only launches it.

@@ -48,7 +48,7 @@ Your player card with name, picture, Steam level, join year, XP bar and (after p
 - **Showcase**: pin up to 6 finished games and badges, name your profile, and **Save profile picture** as a PNG.
 
 ### Highlights
-This week (with Weekly and Yearly recap pop-ups), Goals, Next to finish, Rare achievements to chase (the rarest ones you still need), Your rarest achievements, a Timeline of your latest unlocks, Since your last update, Tags.
+This week (with Weekly and Yearly recap pop-ups), Goals, Next to finish, Rare achievements to chase (the rarest ones you still need), Your rarest achievements, a Timeline of your latest unlocks, Since your last update.
 
 ### Steam
 Every Steam game as a banner card (or a list row). Each card shows the banner, the title, a coloured dot for the backlog status, and collected / total with the percentage. See [Working with game lists](#working-with-game-lists).
@@ -90,7 +90,7 @@ A grid of cards, each opening inside the window: Steam, RetroAchievements, Updat
 - **Card size** slider (remembered), **Hide games with no achievements**, **hide individual Steam games** (right-click > Hide from the Steam list; tick Show only hidden games to bring them back), and a totals bar along the bottom of the window.
 - **Backlog status** per game: Active, Idle (not played for a while; you choose how long), Backlog or Completed, shown as a coloured dot (hover it for an explanation). You can set the status by hand and set it back to automatic. Finished games get a glowing border (gold, your accent, rainbow or none).
 - **Game info window** (double-click a card): banner, status, collected, done, left, hours, last played, last unlock, the achievements you still need (easiest first, with the share of players who have each), your rarest unlocks in the game, and your **Notes**.
-- **Right-click a card**: open details, open its Steam or RetroAchievements page (Steam opens in the Steam app when found), copy name or app id, add to favourites, **pin to the top**, edit **tags**, hide (To buy), remove.
+- **Right-click a card**: open details, open its Steam or RetroAchievements page (Steam opens in the Steam app when found), copy name or app id, add to favourites, **pin to the top**, hide (To buy), remove.
 - **Quick jump** with Ctrl+K: type part of a name and press Enter to open that game or go to a page.
 - Banners and icons download once in the background and are cached on disk, so lists do not flicker while you scroll. Lists only draw what is on screen, so very large libraries stay fast.
 

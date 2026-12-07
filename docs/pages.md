@@ -28,7 +28,7 @@ Your player card shows your name, picture, Steam level, the year you joined, you
 
 ## Highlights
 
-This week (with **Weekly** and **Yearly recap** pop-ups), Goals, **Next to finish**, **Rare achievements to chase** (the rarest ones you still need), **Your rarest achievements**, a **Timeline** of your latest unlocks, **Since your last update**, Tags. Clicking a tag opens the Library filtered to it.
+This week (with **Weekly** and **Yearly recap** pop-ups), Goals, **Next to finish**, **Rare achievements to chase** (the rarest ones you still need), **Your rarest achievements**, a **Timeline** of your latest unlocks, **Since your last update**. Clicking a tag opens the Library filtered to it.
 
 ## Levels
 

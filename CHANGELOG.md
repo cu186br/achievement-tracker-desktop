@@ -886,3 +886,14 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Update windows no longer stack.** Only one "update available" window can be open at a time, so the half-hourly checks can't pile more on top.
 - **Update now always downloads the newest version.** The update feed is read again right before downloading, and only one download can run at a time, so an older window can no longer start a second download or use an old checksum (which could end with the app just closing).
 - **Missed versions list.** The update window lists what changed in every version you skipped, newest first, with a Copy list button, and Update now takes you straight to the newest one.
+
+### 1.59.0
+- **Achievement sets read more reliably.** One odd page no longer makes the app give up on every other game, games that failed are retried on the next update (up to 60 per update), age-gated pages are handled, and the page reader accepts more layouts. Developer tools has a **Copy sets report** button that captures what Steam sent, in case a game still will not pull.
+- **Every earned achievement is remembered per game**, so a set shows the description and rarity of what you have earned. The completion date on a finished game is now the real moment it hit 100% when the app saw it.
+- **Hours from "Other games" leave the total** at the bottom right as soon as you remove the game.
+- **Hide completed games** toggle on the Steam and RetroAchievements pages. **Card size** now only shows in Grid view and sits before the View menu.
+- **Levels:** the long badge list is a scrolling window instead of stretching the page.
+- **Statistics:** the daily bar chart has a scale, guide lines, a date every week, the best day marked and hover details.
+- **Tags removed** (right-click Tags, the #tag search and the Highlights card).
+- **Friends server address hidden** by default; Settings > About has **Show the friends server address** for anyone running their own server.
+- **RetroAchievements emulator support:** save an emulator and ROM per game, then Play in emulator from the right-click menu.
