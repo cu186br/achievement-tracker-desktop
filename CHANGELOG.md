@@ -881,3 +881,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.57.9
 - **Game overview buttons.** "Play in Steam" and "Open store page" (or "Open on RetroAchievements") moved under the achievements list on the right. The notes button is now just **Save** (the window stays open; Close still saves too).
 - **Sets hide the long list.** For a game with achievement sets, the flat list of missing achievements is gone: open a set to see its achievements. "Your rarest unlocks in this game" still shows at the bottom.
+
+### 1.58.0
+- **Update windows no longer stack.** Only one "update available" window can be open at a time, so the half-hourly checks can't pile more on top.
+- **Update now always downloads the newest version.** The update feed is read again right before downloading, and only one download can run at a time, so an older window can no longer start a second download or use an old checksum (which could end with the app just closing).
+- **Missed versions list.** The update window lists what changed in every version you skipped, newest first, with a Copy list button, and Update now takes you straight to the newest one.
