@@ -984,3 +984,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.63.16
 - **Real Windows notifications.** Desktop notifications used the tray balloon, which Windows files under "Java", so the program never appeared in Settings > System > Notifications. They are now sent as proper Windows notifications under the name **Achievement Tracker** (it registers itself for your user only, no administrator needed) and so show up in that list. If Windows refuses one, the old tray pop-up is used instead, and the Developer tools test says which happened. A tick box in Settings > Desktop notifications switches back to the tray style.
+
+### 1.63.17
+- **Developer tools:** every drop-down (start-up animations, prestige tiers, pop-ups, sounds) is now as wide as its longest entry, so no name is cut off.
