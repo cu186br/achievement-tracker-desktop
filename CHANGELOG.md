@@ -907,3 +907,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.59.3
 - **Space Invaders and the Matrix rain** also switch the theme's effects layer off while they run, so they are smoother on the scan-line themes (the page behind them loses its scan lines until you leave).
 
+### 1.60.0
+- **Emulators per console.** Settings > Accounts has a list of every RetroAchievements console where you pick a default emulator.
+- **Play in emulator** is now the only emulator item on a RetroAchievements game (right-click menu and the game's details). It asks for the game's ROM the first time, or for the console's emulator if none is set, and remembers both.
+- **Tracked in the app:** a running game shows "Playing now" on its card, and the time it stays open is added up and shown in the game's details.
+
