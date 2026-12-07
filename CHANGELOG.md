@@ -897,3 +897,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Tags removed** (right-click Tags, the #tag search and the Highlights card).
 - **Friends server address hidden** by default; Settings > About has **Show the friends server address** for anyone running their own server.
 - **RetroAchievements emulator support:** save an emulator and ROM per game, then Play in emulator from the right-click menu.
+
+### 1.59.1
+- **Page Destroyer after a theme change.** Switching theme rebuilds the window, which could leave the cursor in the search box (so the secret keys were ignored) or leave a stale "already running" flag. The window now takes focus back after a rebuild, and a game that is no longer on screen no longer blocks a new one.
+
