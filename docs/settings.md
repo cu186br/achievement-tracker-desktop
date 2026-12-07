@@ -89,7 +89,7 @@ A copy of your data is saved by itself once a day. **Only the newest 5 are kept*
 
 ## Guided tour
 
-**Settings > About and updates > Start the tour** (it is also offered once after the first set-up) dims the window and walks through the program one part at a time. The part being explained is cut out of the dimming and outlined with a soft glowing border, and a small card beside it says what it is.
+**Settings > About and updates > Start the tour** (it also starts by itself the first time the program is opened, as soon as the set-up card has been filled in or skipped) dims the window and walks through the program one part at a time. The part being explained is cut out of the dimming and outlined with a soft glowing border, and a small card beside it says what it is.
 
 - **Next** and **Back** (or the Right and Left arrow keys, or Enter) move between steps. **Skip tour** or **Esc** leaves it at any point.
 - The tour opens each page for you and does not change anything in your data. While it is on, the window underneath cannot be clicked.

@@ -1019,3 +1019,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **The Update now step works** even when the button is normally hidden (it only shows when something is waiting); it is restored when the tour ends.
 - Typing in the search box or a list no longer moves the tour with the arrow keys or Enter.
 - Page shortcuts are Ctrl+1 to Ctrl+8 (there are eight pages); the tour, Settings and the docs now say so.
+
+### 1.65.4
+- **The tour starts by itself on the first open**, as soon as the set-up card is gone, whether it was filled in or skipped.
+- **The tour puts things back.** It no longer changes your remembered Library, Social and Favourites tabs or leaves you on a different page; when it ends you are back where you started. It always shows the Steam tab (not whichever tab you last used), and the Favourites step opens the list that has favourites in it.
+- **The search box and status filter are cleared** when the tour moves on, so the To buy list is not left empty by a leftover search.
+- The Layout list can now be opened during its step, and the card keeps to the far left on the More menu step so the menu is free.

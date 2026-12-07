@@ -68,4 +68,4 @@ When you close the window, the program asks whether to keep running in the **sys
 
 More in [Troubleshooting and FAQ](troubleshooting.md).
 
-After the first set-up the program offers a short [guided tour](settings.md#guided-tour) of every page and control. You can start it again from Settings at any time.
+Once the set-up card is filled in or skipped, the program starts a short [guided tour](settings.md#guided-tour) of every page and control by itself. You can start it again from Settings at any time.
