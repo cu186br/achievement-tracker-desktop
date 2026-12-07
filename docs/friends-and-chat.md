@@ -5,7 +5,7 @@ The **Social** page needs a **friends server**: a small Java program that you or
 ## Join
 
 1. Open **Social > Friends**.
-2. The address of the default server is built in and hidden. To use your own, turn on **Show the friends server address** in Settings > About, then enter it here (for example `https://friends.example.com` or `http://192.168.1.20:8787`) and your name.
+2. Type the **server address** you were given by whoever runs your friends server (for example `https://friends.example.com` or `http://192.168.1.20:8787`), and your name. The program has no built-in server, so the address always has to come from them. Once you are connected the address is hidden on this page; **Show the friends server address** in Settings > About shows it again.
 3. Press **Sign in with Steam**. Your browser opens Steam's own sign-in page; when you are done, go back to the program. You get an **8-character friend code**.
 
 Everyone on the same server uses the same address, then swaps friend codes. There are no passwords to remember, and no Steam key or other private data leaves your computer.

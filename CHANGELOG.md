@@ -453,7 +453,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.26.6
 
-- **Friends server**: the server address on the Friends page is now filled in with the default address, so you only need to type your name and press Create my account. You can still change it.
+- **Friends server**: the server address on the Friends page was filled in for you. (Removed again in 1.64.3: the program has no built-in server address any more.)
 
 ### 1.26.7
 
@@ -997,3 +997,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.64.2
 - **Empty-card messages are laid out properly.** The text in the Rarest achievements card (before any achievements are read), the empty Favourites page and the store-page message was squeezed into a column one word wide. It now uses the full width of its card.
+
+### 1.64.3
+- **No built-in friends server address.** The program no longer carries a default server: the Friends page asks for the address you were given by whoever runs your server (it is always shown there until you are connected). Accounts that are already connected are not affected. The address is hidden once connected, unless Settings > About asks for it.
