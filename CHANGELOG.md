@@ -1032,3 +1032,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.65.6
 - **Two new hidden screens.** Both are found in the same way as the other secrets and can be switched off with the Easter eggs setting. In one the window goes dark and a green lantern follows your pointer, lighting a pool around it. The other is its opposite. Any key or click leaves. Developer tools can open both.
+
+### 1.65.7
+- **Memory use.** Java was keeping memory it no longer needed, so Task Manager could show a few gigabytes for a program that needed a small fraction of that. The app now asks Java to give unused memory back, runs one full clean-up after a minute of idleness (or when hidden to the tray), and limits its image cache to a share of the available memory. The launchers and installer also cap the heap at 2 GB (a rebuilt installer is needed for that part; updates only bring the rest).
+- **Developer tools > Memory** can copy a memory report (heap, caches, threads, biggest object types) and free memory on demand, to help track down anything that still grows.
