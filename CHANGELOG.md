@@ -1029,3 +1029,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.65.5
 - **The status message now sits in a card of its own** at the bottom left, so it is a proper box that the tour can highlight (it keeps a minimum width even when empty). Clicking it still lists the recent messages.
 - **Tour cards are never cut off.** The card is sized again until its text and height agree, so a narrow window can no longer squeeze or clip the text. The More menu step is now a plain highlight (no "Try it"), which keeps its card out of the menu's way.
+
+### 1.65.6
+- **Two new hidden screens.** Both are found in the same way as the other secrets and can be switched off with the Easter eggs setting. In one the window goes dark and a green lantern follows your pointer, lighting a pool around it. The other is its opposite. Any key or click leaves. Developer tools can open both.
