@@ -32,7 +32,7 @@ Closing the window asks whether to keep running in the tray (so updates carry on
 | Steam Store | Prices and store pages for the To buy list (checked every few hours) |
 | RetroAchievements Web API | Retro games, hardcore progress, points, images |
 
-Steam game details must be public. Demos, playtests and betas are skipped by default (Settings > Steam).
+Steam game details must be public. Demos, playtests and betas are skipped by default (Settings > Accounts).
 
 ## If an update runs into trouble
 
@@ -40,7 +40,7 @@ The status line explains what happened. A Discord warning can be sent (at most o
 
 ## Updating the program itself
 
-That is separate: see [Settings > About and updates](settings.md#about-and-updates).
+That is separate: see [Settings > About and help](settings.md#about-and-updates).
 
 ## Library changes and the full pull
 

@@ -8,7 +8,7 @@
 
 **A game shows 0 achievements.** Many games have none. Tick **Hide games with no achievements**. Demos, playtests and betas are skipped by default (Settings > Accounts > Steam).
 
-**RetroAchievements games are missing.** Check your user name and Web API key (retroachievements.org > Settings > Keys). Use **Import Want to Play** to add games from your list, and update.
+**RetroAchievements games are missing.** Check your user name and Web API key (retroachievements.org > Settings > Accounts). Use **Import Want to Play** to add games from your list, and update.
 
 **Update now seems slow.** The first update checks every game. Later ones only check games that are new, were played since, or are stale. Big libraries take a few minutes.
 

@@ -50,4 +50,4 @@ A goal that is reached can post to Discord and give a notification.
 
 ## Titles in themes
 
-A theme can replace the emblem of each title with its own pictures: see `assets.titleIcons` in the [theme reference](THEMES.md#assets).
+A theme can replace the emblem of each title with its own pictures: see `assets.titleIcons` in the [theme reference](theme-reference.md#assets).

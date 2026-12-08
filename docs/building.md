@@ -43,7 +43,7 @@ sh desktop/release.sh 1.37.0 "<jar url>" "notes"      # writes release/achieveme
 
 ## Writing code that follows themes
 
-`Look.skin` is the active theme (null for the built-in look). Anything drawn by hand should use `Look.RR` instead of `RoundRectangle2D.Float`, `Look.chrome` and `Look.buttonBody` for panels and buttons, `Look.tc` for text that should follow `case`, `Look.sem` for good/bad colours and `Look.motionOn("name")` before starting an animation, so a theme can change it. See the [theme reference](THEMES.md).
+`Look.skin` is the active theme (null for the built-in look). Anything drawn by hand should use `Look.RR` instead of `RoundRectangle2D.Float`, `Look.chrome` and `Look.buttonBody` for panels and buttons, `Look.tc` for text that should follow `case`, `Look.sem` for good/bad colours and `Look.motionOn("name")` before starting an animation, so a theme can change it. See the [theme reference](theme-reference.md).
 
 ## Releasing
 
@@ -58,4 +58,4 @@ See [Running the friends server](friends-server.md). Build and run with `server/
 
 ## Other forms of the project
 
-A Google Sheet script (`SteamTracker.gs`) and an Android app share the ideas and the core. They are described in `ANDROID.md` in the source repository. The desktop app does not use the Google Sheet.
+A Google Sheet script (`SteamTracker.gs`) and an Android app share the ideas and the core. The desktop program does not use the Google Sheet.

@@ -76,7 +76,7 @@ Themes are data, never code. A theme cannot run anything, read your files or rea
 | **Effects** | Scanlines, vignette, flicker, a rolling refresh band, a blinking cursor after the program name |
 | **Assets** | Background and sidebar pictures, overlay, logo, menu icons, level title icons, a Start button icon, sounds |
 
-Every key, with its values, is in the [theme reference](THEMES.md). Every picture and sound the built-in themes use, with the size each kind of file can be, is listed in [Theme assets](theme-assets.md). The best worked examples are the built-in themes: `desktop/res/themes` in the source holds their files.
+Every key, with its values, is in the [theme reference](theme-reference.md). Every picture and sound the built-in themes use, with the size each kind of file can be, is listed in [Theme assets](theme-assets.md). The best worked examples are the built-in themes: `desktop/res/themes` in the source holds their files.
 
 ### Tips
 

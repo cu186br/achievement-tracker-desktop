@@ -22,7 +22,7 @@ Update later by pulling the repository and running `makepkg -si` again. The prog
 
 - **Data** is kept in `~/.achievement-tracker`, the same as on Windows (`data.json`, `backups`, `themes`, `images`). Copy the folder over to move from Windows.
 - **Steam**: Play in Steam, store and community pages go through `xdg-open steam://...`. **Now playing** is read from Steam's `~/.steam/registry.vdf` (also the Flatpak and `~/.local/share/Steam` locations), with the Web API as a backup.
-- **Notifications** use `notify-send` (package `libnotify`) when **Settings > Desktop notifications > Use the desktop's notifications** is ticked, and the tray pop-up otherwise. The Developer tools test says which one worked.
+- **Notifications** use `notify-send` (package `libnotify`) when **Settings > Sound and notifications > Use the desktop's notifications** is ticked, and the tray pop-up otherwise. The Developer tools test says which one worked.
 - **Tiling window managers** (Hyprland, i3, sway): the launcher sets `_JAVA_AWT_WM_NONREPARENTING=1`, which stops Java windows from coming up blank.
 - **Emulators and non-Steam games**: pick the program with the file picker; no `.exe` is needed. Time is counted while a program with that name is running.
 - **Not on Linux**: the Discord Rich Presence pipe and the Windows tray-icon behaviour depend on your desktop; a desktop with no tray (for example plain GNOME) simply shows no tray icon.

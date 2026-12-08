@@ -1,6 +1,6 @@
 # Theme assets
 
-Every picture and sound the built-in themes use, and how big each kind of file can be. Use it when you make a theme of your own or touch up a built-in one. The keys that point at these files are in the [theme reference](THEMES.md).
+Every picture and sound the built-in themes use, and how big each kind of file can be. Use it when you make a theme of your own or touch up a built-in one. The keys that point at these files are in the [theme reference](theme-reference.md).
 
 A theme is a folder with a `theme.json` and an `assets/` folder. File names are chosen by the theme (`theme.json` points at them); the names below are the ones the built-in themes use.
 

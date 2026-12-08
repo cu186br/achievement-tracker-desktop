@@ -74,7 +74,7 @@ Under **What to show** choose which of level and title, totals, and the game you
 
 ## Desktop notifications
 
-**Settings > Notifications.** Switch on **Show desktop notifications**, then choose what to be told about: finished games, goals, each unlock, level ups, badges and challenges. Each kind is switched on separately from Discord.
+**Settings > Sound and notifications.** Switch on **Show desktop notifications**, then choose what to be told about: finished games, goals, each unlock, level ups, badges and challenges. Each kind is switched on separately from Discord.
 
 **Social notifications** (separate card): direct messages, party chat, party invites, friend requests, and a friend coming online (only while the program is in the background).
 

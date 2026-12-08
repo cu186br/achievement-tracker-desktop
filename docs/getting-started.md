@@ -36,7 +36,7 @@ Start the program. A start-up animation plays and, with no accounts set up, a sh
 - your **Steam ID or profile name**,
 - optionally your RetroAchievements **user name** and **key**.
 
-Press the button to save and start the first update. You can change any of this later in **Settings > Steam** and **Settings > RetroAchievements**.
+Press the button to save and start the first update. You can change any of this later in **Settings > Accounts**.
 
 ## 4. Fill the library
 
@@ -60,9 +60,9 @@ When you close the window, the program asks whether to keep running in the **sys
 
 | Problem | Fix |
 |---|---|
-| Steam games stay empty | Your Steam game details are private, or the key or ID is wrong. Fix it in Settings > Steam. |
+| Steam games stay empty | Your Steam game details are private, or the key or ID is wrong. Fix it in Settings > Accounts. |
 | "Access denied" or 403 from Steam | The key is wrong or was revoked. Make a new one. |
-| A game has no achievements | Many games have none. Use **Hide games with no achievements** on the Library page. Demos, playtests and betas are skipped by default (Settings > Steam). |
+| A game has no achievements | Many games have none. Use **Hide games with no achievements** on the Library page. Demos, playtests and betas are skipped by default (Settings > Accounts). |
 | Nothing happens on double-click (jar) | Java is not installed or is older than 17. Run `java -version` in a terminal. |
 | A themed window looks odd | Try Settings > Appearance > Themes and choose the built-in look to compare. |
 
