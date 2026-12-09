@@ -1043,3 +1043,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.65.9
 - Same as the reworked 1.65.8 (shared flag in the list and sheet views, "Show only shared games" tick box), re-released under a new number so every installed copy picks it up.
+
+### 1.66.0
+- **Update wishlist button on the To buy page.** One click adds games you wishlisted on Steam and, after asking, removes the ones you took off your wishlist. It does the same as Import Steam wishlist in the More menu.
