@@ -1040,3 +1040,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.65.8
 - **Shared games get a flag.** Games added from Family Sharing now carry a small flag next to their name in the list and sheet views (the card view still says Shared), so it works alongside any status.
 - **Show only shared games** is a tick box in the row with the other Steam options (Hide completed games, Show only hidden games), and replaces the idea of a status.
+
+### 1.65.9
+- Same as the reworked 1.65.8 (shared flag in the list and sheet views, "Show only shared games" tick box), re-released under a new number so every installed copy picks it up.
