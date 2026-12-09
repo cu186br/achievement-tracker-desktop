@@ -41,7 +41,7 @@ When a theme is active the Theme-and-colours card hides the accent, background a
 
 **Cards and animations.** **Compact mode** (smaller, tighter cards), **Percentage** next to the achievement count on cards, and **Pause between tab animations** (0 to 1000 ms).
 
-**Themes.** Choose a full theme (see [Themes](themes-guide.md)), **Import file**, **Import code**, **Open themes folder**, **Save a template**, **Export** and **Copy share code**. Notes about anything a theme set wrongly appear under the list.
+**Themes.** Click a card to choose a full theme (see [Themes](themes-guide.md)); each card is a small preview of that theme's colours and shapes, and **Apply** uses it. Also: **Import file**, **Import code**, **Open themes folder**, **Save a template**, **Export** and **Copy share code**. Notes about anything a theme set wrongly appear under the list.
 
 **Accessibility.**
 

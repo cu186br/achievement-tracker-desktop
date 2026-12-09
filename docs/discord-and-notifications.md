@@ -56,11 +56,7 @@ Nothing to make: the program has its own Discord application built in. It is **o
 
 It shows as **Playing Achievement Tracker** with the trophy picture.
 
-**Your own name and pictures (optional).**
-1. Go to discord.com/developers/applications and press **New Application**. The name you give it is what people see after "Playing".
-2. Copy its **Application ID** (General Information).
-3. Optional picture: in the application open **Rich Presence > Art Assets**, upload a square picture and note the key it is given (you can name it before saving).
-4. Paste the ID into **Application ID** and the key into **Picture** (empty means no picture), then press **Apply** on that card.
+The Application ID and Picture boxes are no longer shown in Settings, since the built-in application needs neither. A value saved there earlier is still used.
 
 ### What it shows
 

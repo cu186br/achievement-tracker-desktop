@@ -1046,3 +1046,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.66.0
 - **Update wishlist button on the To buy page.** One click adds games you wishlisted on Steam and, after asking, removes the ones you took off your wishlist. It does the same as Import Steam wishlist in the More menu.
+
+### 1.67.0
+- **Themes are picked from preview cards.** Settings > Appearance shows every theme as a small picture of the program in that theme (colours, card shape and borders) instead of a drop-down. Click one, then press Apply. The built-in colour schemes in Theme and colours are cards too, and apply as soon as you click.
+- **Finished games border and Start-up animation** are rows of buttons instead of drop-downs.
+- **Discord Rich Presence is simpler.** The Application ID and Picture boxes are gone from Settings, because the built-in application needs neither. Anything you set there before is still used.
