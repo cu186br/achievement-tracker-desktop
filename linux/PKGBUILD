@@ -11,12 +11,12 @@ optdepends=('libnotify: desktop notifications' 'steam: start games and see what 
 provides=('achievement-tracker')
 conflicts=('achievement-tracker')
 options=('!strip')
-source=("achievement-tracker-$pkgver.jar::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/9db3826abc13ca556bd0f46ee64ffe7fe4fe74b2/release/achievement-tracker.jar"
-        "achievement-tracker::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/9db3826abc13ca556bd0f46ee64ffe7fe4fe74b2/linux/achievement-tracker"
-        "achievement-tracker.desktop::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/9db3826abc13ca556bd0f46ee64ffe7fe4fe74b2/linux/achievement-tracker.desktop"
-        "achievement-tracker.png::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/9db3826abc13ca556bd0f46ee64ffe7fe4fe74b2/linux/achievement-tracker.png")
+source=("achievement-tracker-$pkgver.jar::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/c181faefad0e2d76bcb82a59910c8c4c80754e64/release/achievement-tracker.jar"
+        "achievement-tracker::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/c181faefad0e2d76bcb82a59910c8c4c80754e64/linux/achievement-tracker"
+        "achievement-tracker.desktop::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/c181faefad0e2d76bcb82a59910c8c4c80754e64/linux/achievement-tracker.desktop"
+        "achievement-tracker.png::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/c181faefad0e2d76bcb82a59910c8c4c80754e64/linux/achievement-tracker.png")
 noextract=("achievement-tracker-$pkgver.jar")
-sha256sums=('6d70bbbc2d628922e4e6573cdfae8c3668171afd048f686a63f860ffc4928799'
+sha256sums=('34990ac5eb4e241f5ad69cb430921bc910aeb4ea984ff135978bff72217cfc9e'
             'a1ad0017e6c14c0054b6d0eaac298a0be9565eb9f1236fa766ebe23d6b32db7b'
             '7f8310fc2fd93fe479bc622ccee41cca69d4a2462dce816ee168ecd97e084074'
             '27004e7565ccdbf5bd642f394ac361e0ef47c8dc78d2e0befb4cd4cdfea3900c')
