@@ -1051,3 +1051,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Themes are picked from preview cards.** Settings > Appearance shows every theme as a small picture of the program in that theme (colours, card shape and borders) instead of a drop-down. Click one, then press Apply. The built-in colour schemes in Theme and colours are cards too, and apply as soon as you click.
 - **Finished games border and Start-up animation** are rows of buttons instead of drop-downs.
 - **Discord Rich Presence is simpler.** The Application ID and Picture boxes are gone from Settings, because the built-in application needs neither. Anything you set there before is still used.
+
+### 1.67.1
+- **Your own colour presets.** Choose a custom background, card colour and accent, then **Save these colours as a preset...** and name it. Presets show as cards beside the built-in colour schemes, apply with one click, and can be deleted with **Delete selected preset**.
