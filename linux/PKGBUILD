@@ -1,6 +1,6 @@
 # Maintainer: cu186br
 pkgname=achievement-tracker-bin
-pkgver=1.67.0
+pkgver=1.67.1
 pkgrel=1
 pkgdesc='Track Steam and RetroAchievements progress, levels, badges and friends (desktop app)'
 arch=('any')
@@ -11,12 +11,12 @@ optdepends=('libnotify: desktop notifications' 'steam: start games and see what 
 provides=('achievement-tracker')
 conflicts=('achievement-tracker')
 options=('!strip')
-source=("achievement-tracker-$pkgver.jar::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/25ca769070ee046e6aaa4c50008050fd8d0bbbb3/release/achievement-tracker.jar"
-        "achievement-tracker::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/25ca769070ee046e6aaa4c50008050fd8d0bbbb3/linux/achievement-tracker"
-        "achievement-tracker.desktop::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/25ca769070ee046e6aaa4c50008050fd8d0bbbb3/linux/achievement-tracker.desktop"
-        "achievement-tracker.png::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/25ca769070ee046e6aaa4c50008050fd8d0bbbb3/linux/achievement-tracker.png")
+source=("achievement-tracker-$pkgver.jar::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/c983405a80eb15adb8946fbdcd270e74f192e07c/release/achievement-tracker.jar"
+        "achievement-tracker::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/c983405a80eb15adb8946fbdcd270e74f192e07c/linux/achievement-tracker"
+        "achievement-tracker.desktop::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/c983405a80eb15adb8946fbdcd270e74f192e07c/linux/achievement-tracker.desktop"
+        "achievement-tracker.png::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/c983405a80eb15adb8946fbdcd270e74f192e07c/linux/achievement-tracker.png")
 noextract=("achievement-tracker-$pkgver.jar")
-sha256sums=('ac1f26414f69ee879b5b06dcfbaf7b17d7cdb8a3058de0ca2098a6d43f4ac3be'
+sha256sums=('07b21a80cf8ab6b63d21dfe305e42ead8bb6f52ade5ae3266ac5e9f642dc160c'
             'a1ad0017e6c14c0054b6d0eaac298a0be9565eb9f1236fa766ebe23d6b32db7b'
             '7f8310fc2fd93fe479bc622ccee41cca69d4a2462dce816ee168ecd97e084074'
             '27004e7565ccdbf5bd642f394ac361e0ef47c8dc78d2e0befb4cd4cdfea3900c')
