@@ -1038,4 +1038,5 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Developer tools > Memory** can copy a memory report (heap, caches, threads, biggest object types) and free memory on demand, to help track down anything that still grows.
 
 ### 1.65.8
-- **Show all shared games.** The status filter on the Steam page has a new **Shared** choice that lists only the games you added from Family Sharing. Choose All to see everything again.
+- **Shared games get a flag.** Games added from Family Sharing now carry a small flag next to their name in the list and sheet views (the card view still says Shared), so it works alongside any status.
+- **Show only shared games** is a tick box in the row with the other Steam options (Hide completed games, Show only hidden games), and replaces the idea of a status.
