@@ -1083,3 +1083,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.69.3
 - **Colour-blind mode is much faster.** The colour filter now reuses one picture and does whole-number maths per pixel, so menus and animations no longer lag with it on (a full window now takes about 2 ms to filter, a small change well under 1 ms).
+
+### 1.69.4
+- **Fixed the grey box** behind cards (Developer tools and every other card) when colour-blind mode is on. The filter now keeps see-through areas see-through, so the dimmed page and rounded corners show as normal.
