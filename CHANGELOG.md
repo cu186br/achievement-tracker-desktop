@@ -1076,3 +1076,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.69.1
 - **Tidier accent dots.** One even row of dots, and the Custom button is replaced by an empty dotted dot at the end that opens the colour picker (it fills with your colour once you use it).
 - **Start-up animation has its own card**, laid out like the Profile preview: choices centred, with the Preview button centred underneath.
+
+### 1.69.2
+- **Weekly summary day** is one tidy row (Sun to Sat) instead of wrapping onto three lines.
+- **Profile preview** now shows the level ring on the left with your picture and name beside it, like the Profile page.
