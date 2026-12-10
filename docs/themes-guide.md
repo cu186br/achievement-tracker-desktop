@@ -27,7 +27,6 @@ Choose **Built-in look** to go back to the normal themes (Dark, Light, ...). You
 | **Terminal** ![](images/theme-terminal.jpg) | Green on black, monospace font, a shell prompt for a name, `[ bracketed ]` buttons, block progress bars, a block cursor, faint scanlines. |
 | **Hero's Menu** | An adventure-game pause screen: deep blue panels with gold double frames, cream serif text, a gold selection bar, and pages that turn like the faces of a box as you move through the menu. |
 | **Cyberpunk** | A neon night city: near-black sharp-cornered panels, hot yellow edges, upper-case techno type, scanlines, a hacking-style boot log, and a choice of neon (yellow, cyan, magenta, green). |
-| **Radial Menu (test)** | The normal dark look with a half-circle menu at the bottom: the logo inside, and a chip for each page around it that grows and nudges its neighbours when you point at it. An experiment in a new kind of menu. |
 | **Catppuccin Mocha** | The dark Catppuccin palette: soft lavender on deep blue-grey, pill navigation, compact spacing and Catppuccin's own pointers (by a community contributor). |
 | **Catppuccin Latte** | The light Catppuccin palette with the same layout and pointers: pale grey-blue panels with a blue-lavender accent. |
 
@@ -53,6 +52,8 @@ In Settings > Appearance > Themes:
 Themes are data, never code. A theme cannot run anything, read your files or reach the network, so importing one from a friend is safe. Files are read in memory, a path inside a theme cannot leave it, and each file is capped at 4 MB.
 
 ## Making your own
+
+The easy way is the [Theme Maker](theme-maker.md), a separate program with pickers and a live preview. The rest of this section is about writing the file by hand.
 
 1. **Save a template** (Settings > Appearance > Themes). It writes a file listing every key with its default.
 2. Trim it down to what you want to change. Everything is optional: whatever you leave out keeps the built-in look, so a theme can be three lines long:

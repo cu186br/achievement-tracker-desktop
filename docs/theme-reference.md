@@ -76,7 +76,7 @@ Moves the parts of the main window. Every part has a name and every area has a n
 ```
 | Key | Values |
 |---|---|
-| `sidebar` | `left` · `right` · `top` · `bottom` (along an edge the menu becomes a row, like a menu bar) · `radial` (a half circle at the bottom with the logo inside and a chip for each page around it; a chip grows and nudges its neighbours when pointed at. The level card moves to the bottom bar. See the built-in "Radial Menu (test)" theme) |
+| `sidebar` | `left` · `right` · `top` · `bottom` (along an edge the menu becomes a row, like a menu bar) |
 | `sidebarWidth` | 120 to 420 pixels at normal size, for `left` and `right` (0 = as built) |
 | `header` | the bar with the page title, search and buttons: `top` · `bottom` |
 | `statusBar` | the bar with the status text and totals: `top` · `bottom` |
