@@ -1,6 +1,6 @@
 # Maintainer: cu186br
 pkgname=achievement-tracker-bin
-pkgver=1.70.6
+pkgver=1.70.7
 pkgrel=1
 pkgdesc='Track Steam and RetroAchievements progress, levels, badges and friends (desktop app)'
 arch=('any')
@@ -11,12 +11,12 @@ optdepends=('libnotify: desktop notifications' 'steam: start games and see what 
 provides=('achievement-tracker')
 conflicts=('achievement-tracker')
 options=('!strip')
-source=("achievement-tracker-$pkgver.jar::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/e198282f23391553fabddb14955d8bc0dd642915/release/achievement-tracker.jar"
-        "achievement-tracker::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/e198282f23391553fabddb14955d8bc0dd642915/linux/achievement-tracker"
-        "achievement-tracker.desktop::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/e198282f23391553fabddb14955d8bc0dd642915/linux/achievement-tracker.desktop"
-        "achievement-tracker.png::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/e198282f23391553fabddb14955d8bc0dd642915/linux/achievement-tracker.png")
+source=("achievement-tracker-$pkgver.jar::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/be99a433ec121c8a4052449bb06b94933ea78a15/release/achievement-tracker.jar"
+        "achievement-tracker::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/be99a433ec121c8a4052449bb06b94933ea78a15/linux/achievement-tracker"
+        "achievement-tracker.desktop::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/be99a433ec121c8a4052449bb06b94933ea78a15/linux/achievement-tracker.desktop"
+        "achievement-tracker.png::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/be99a433ec121c8a4052449bb06b94933ea78a15/linux/achievement-tracker.png")
 noextract=("achievement-tracker-$pkgver.jar")
-sha256sums=('b6e048c43afc7c7f910d7805ddb1fbdf27dcc51e2cb95afa54120cf8a034a754'
+sha256sums=('4b28b4d31a94d84c0a4a118958f35d23ca8d1ead50511e72d4ef5376ae25f4a5'
             'a1ad0017e6c14c0054b6d0eaac298a0be9565eb9f1236fa766ebe23d6b32db7b'
             '7f8310fc2fd93fe479bc622ccee41cca69d4a2462dce816ee168ecd97e084074'
             '27004e7565ccdbf5bd642f394ac361e0ef47c8dc78d2e0befb4cd4cdfea3900c')
