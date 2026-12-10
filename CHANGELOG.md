@@ -1104,3 +1104,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.70.6
 - Internal changes only.
+
+### 1.70.7
+- **RetroAchievements totals follow the Count button.** In Hardcore, the regular count and softcore points are left out of the numbers at the top; in Regular, the hardcore count, hardcore points and RetroPoints are left out.
