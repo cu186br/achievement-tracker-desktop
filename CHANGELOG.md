@@ -1095,3 +1095,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.70.3
 - Internal changes only.
+
+### 1.70.4
+- Internal changes only.
