@@ -2,50 +2,24 @@
 
 ![Settings](images/settings.jpg)
 
-**Settings** is a grid of seven tiles. Each opens its cards inside the window, with a **< All settings** link to go back. Every card has its own **Apply** and **Revert** buttons at the bottom. Apply is greyed out until something on that card has changed; Revert puts that card back to what was last applied. If you leave Settings with changes that were not applied, you are asked whether to apply them, discard them or stay. The sliders for the pause between tab animations and the sound volume still take effect as you move them.
+**Settings** is a grid of eight tiles in three groups (Connect, Customise and Look after it). Each opens its cards inside the window, with a **< All settings** link to go back. On a long page, a row of buttons under the title jumps to each card. Every card has its own **Apply** and **Revert** buttons at the bottom. Apply is greyed out until something on that card has changed; Revert puts that card back to what was last applied. If you leave Settings with changes that were not applied, you are asked whether to apply them, discard them or stay. The sliders for the pause between tab animations and the sound volume still take effect as you move them. On/off options are switches, and short lists of choices are rows of buttons.
 
-| Tile | Cards inside |
-|---|---|
-| [Accounts](#accounts) | Steam, RetroAchievements, Store prices |
-| [Appearance](#appearance) | Theme and colours, Cards and animations, Themes, Accessibility, Backlog status colours |
-| [Sound and notifications](#sound-and-notifications) | Desktop notifications, Friends and chat, Sound and confetti |
-| [Updating](#updating) | Updating (automatic updates, idle games, the tray) |
-| [Discord](#discord) | Discord, Discord Rich Presence, Role mentions, Discord look, Discord posts one by one |
-| [Backup and restore](#backup-and-restore) | Backups |
-| [About and help](#about-and-help) | Version and program updates, Keyboard shortcuts |
-
-## Accounts
-
-**Steam**
-
-| Setting | Meaning |
-|---|---|
-| Web API key | Your free key from steamcommunity.com/dev/apikey. |
-| Steam ID or profile name | The 17-digit ID, or the custom name after `/id/` in your profile address. |
-| Demos, playtests, betas | Leave out games named demo, playtest or beta (they have no achievements and often give errors). On by default. |
-| Achievement sets | Read each game's achievement sets (base game, DLC, retired) from Steam's community page and show them in the game details. Unofficial page, so it may stop working if Steam changes it. On by default. |
-
-Game details on your Steam profile must be **Public**.
-
-**RetroAchievements:** your user name and Web API key (retroachievements.org > Settings > Accounts).
-
-**Store prices:** **Check Steam Store prices** (every few hours) for the To buy list, and your **Store country**, which sets the currency of prices and store pages.
-
-## Appearance
-
-The **Profile look** card changes the round level bar (thickness, size, its shape (nine to pick from), its colour and the colour of the empty part) and how big your name and Steam picture are on the Profile page. A live preview shows the ring, your picture and your name. The **Round bar** box turns the round level bar off (or back on) on Profile and Levels; your level and XP bar stay in the text beside it. Every built-in theme has its own ring shape, which your own choices here override. press Apply to use it. Reset brings the defaults back.
-
-When a theme is active the Theme-and-colours card hides the accent, background and card colour pickers (the theme owns the colours) and shows a note. A theme can add its own cards here instead; the Terminal theme has a **Terminal colour** card with green, amber, cyan, magenta and white, or your own colour.
-
-**Theme and colours.** The theme (Dark, Black, Light, Midnight, Forest, Mocha, Paper and more), 16 accent colours or your own, your own background and card colours (the text colour follows the theme) with one colour picker (hue, saturation, brightness) and a Reset button, **text size** (11 to 20, default 20), and the border on finished games (gold, your accent, rainbow, none). Press **Apply**.
-
-**Cards and animations.** **Compact mode** (smaller, tighter cards), **Percentage** next to the achievement count on cards, and **Pause between tab animations** (0 to 1000 ms).
+| Group | Tile | Cards inside |
+|---|---|---|
+| Connect | [Accounts](#accounts) | Steam, RetroAchievements, RetroAchievements emulators, Store prices |
+| Connect | [Discord](#discord) | Discord Rich Presence, Discord, Role mentions, Discord look, Discord posts one by one |
+| Customise | [Appearance](#appearance) | Themes, Theme and colours, Cards and animations, Profile look, Backlog status colours |
+| Customise | [Accessibility](#accessibility) | Accessibility |
+| Customise | [Sound and notifications](#sound-and-notifications) | Desktop notifications, Friends and chat, Sound and confetti |
+| Look after it | [Updating](#updating) | Updating (automatic updates, idle games, the tray) |
+| Look after it | [Backup and restore](#backup-and-restore) | Backups |
+| Look after it | [About and help](#about-and-help) | Version and program updates, Keyboard shortcuts |
 
 **Your own colour presets.** Under Theme and colours (with the built-in look), choose a background, card colours and an accent, then press **Save these colours as a preset...** and name it. It appears as a card next to the built-in colour schemes; click it to use it, and **Delete selected preset** removes it.
 
 **Themes.** Click a card to choose a full theme (see [Themes](themes-guide.md)); each card is a small preview of that theme's colours and shapes, and **Apply** uses it. Also: **Import file**, **Import code**, **Open themes folder**, **Save a template**, **Export** and **Copy share code**. Notes about anything a theme set wrongly appear under the list.
 
-**Accessibility.**
+## Accessibility
 
 | Option | What it does |
 |---|---|

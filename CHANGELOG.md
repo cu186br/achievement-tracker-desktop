@@ -1059,3 +1059,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Theme cards show where the menu is.** The preview puts the menu along the top (DOS Menu Bar), on the right (Blue Menu), or as a taskbar with a Start button, matching the theme.
 - **The Start-up animation buttons wrap** onto a second line instead of being cut off, and the Custom colour buttons and Text size box keep their own size instead of stretching across the card.
 - **Clicking a theme card no longer makes the page jump.** The description line keeps a fixed height, the card grid is measured at the right height from the start, and the scroll position is put back after a rebuild.
+
+### 1.68.0
+- **A tidier Settings.** The home page groups its tiles under Connect, Customise and Look after it. Accessibility has its own tile instead of sitting in the middle of Appearance, and the tile descriptions say what is really inside. Long pages (Appearance, Discord, Accounts) have a row of buttons that jump to each card.
+- **A new look for the cards.** On/off options are toggle switches, short lists are rows of buttons instead of drop-downs, and every card has an icon and a line under its title.
+- **Colour presets and theme previews** from 1.67 are included: themes are picked from preview cards that show where the menu is, and your own colour presets can be saved and deleted.
