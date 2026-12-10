@@ -1072,3 +1072,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Colour pickers always show their colour.** A default colour is dimmed and crossed out, with "Theme colour" beside it.
 - **Colour-blind mode applies to everything** (pictures, themes, dialogs), not just text.
 - **Your own Discord application.** A switch in Discord Rich Presence shows the Application ID and Picture key boxes for people who make their own bot.
+
+### 1.69.1
+- **Tidier accent dots.** One even row of dots, and the Custom button is replaced by an empty dotted dot at the end that opens the colour picker (it fills with your colour once you use it).
+- **Start-up animation has its own card**, laid out like the Profile preview: choices centred, with the Preview button centred underneath.

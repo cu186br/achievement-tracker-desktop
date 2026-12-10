@@ -19,6 +19,8 @@
 
 **Text size and numbers.** Text size, and the numbers under Updating, are pill counters: press - or + (hold to repeat) or type a number and press Enter.
 
+**Accent colour.** Click a dot, or the empty dotted dot at the end to pick your own.
+
 **Colours.** Every colour shows its swatch. When a colour is left on the default, the swatch is dimmed and crossed out with "Theme colour" beside it; click it to choose your own, and press **Default** to go back.
 
 **Profile preview.** A card above Profile look shows your ring, name and picture as you change the settings below it.
