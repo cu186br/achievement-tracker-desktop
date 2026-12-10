@@ -1054,3 +1054,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.67.1
 - **Your own colour presets.** Choose a custom background, card colour and accent, then **Save these colours as a preset...** and name it. Presets show as cards beside the built-in colour schemes, apply with one click, and can be deleted with **Delete selected preset**.
+
+### 1.67.2
+- **Theme cards show where the menu is.** The preview puts the menu along the top (DOS Menu Bar), on the right (Blue Menu), or as a taskbar with a Start button, matching the theme.
+- **The Start-up animation buttons wrap** onto a second line instead of being cut off, and the Custom colour buttons and Text size box keep their own size instead of stretching across the card.
+- **Clicking a theme card no longer makes the page jump.** The description line keeps a fixed height, the card grid is measured at the right height from the start, and the scroll position is put back after a rebuild.
