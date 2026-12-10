@@ -1080,3 +1080,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.69.2
 - **Weekly summary day** is one tidy row (Sun to Sat) instead of wrapping onto three lines.
 - **Profile preview** now shows the level ring on the left with your picture and name beside it, like the Profile page.
+
+### 1.69.3
+- **Colour-blind mode is much faster.** The colour filter now reuses one picture and does whole-number maths per pixel, so menus and animations no longer lag with it on (a full window now takes about 2 ms to filter, a small change well under 1 ms).
