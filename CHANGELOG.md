@@ -1064,3 +1064,11 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **A tidier Settings.** The home page groups its tiles under Connect, Customise and Look after it. Accessibility has its own tile instead of sitting in the middle of Appearance, and the tile descriptions say what is really inside. Long pages (Appearance, Discord, Accounts) have a row of buttons that jump to each card.
 - **A new look for the cards.** On/off options are toggle switches, short lists are rows of buttons instead of drop-downs, and every card has an icon and a line under its title.
 - **Colour presets and theme previews** from 1.67 are included: themes are picked from preview cards that show where the menu is, and your own colour presets can be saved and deleted.
+
+### 1.69.0
+- **Settings polish.** Fixed theme previews overlapping other controls and bleeding past their card; buttons line up; the Profile look page has a live preview card (ring, name and picture) above its settings; Cards and animations are spaced out; the Themes buttons are grouped into tidy rows.
+- **Pill counters.** Text size and the Updating numbers are now - [number] + counters that can also be typed in.
+- **Bigger, bordered jump buttons and round buttons.**
+- **Colour pickers always show their colour.** A default colour is dimmed and crossed out, with "Theme colour" beside it.
+- **Colour-blind mode applies to everything** (pictures, themes, dialogs), not just text.
+- **Your own Discord application.** A switch in Discord Rich Presence shows the Application ID and Picture key boxes for people who make their own bot.

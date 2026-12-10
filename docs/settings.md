@@ -17,13 +17,19 @@
 
 **Your own colour presets.** Under Theme and colours (with the built-in look), choose a background, card colours and an accent, then press **Save these colours as a preset...** and name it. It appears as a card next to the built-in colour schemes; click it to use it, and **Delete selected preset** removes it.
 
+**Text size and numbers.** Text size, and the numbers under Updating, are pill counters: press - or + (hold to repeat) or type a number and press Enter.
+
+**Colours.** Every colour shows its swatch. When a colour is left on the default, the swatch is dimmed and crossed out with "Theme colour" beside it; click it to choose your own, and press **Default** to go back.
+
+**Profile preview.** A card above Profile look shows your ring, name and picture as you change the settings below it.
+
 **Themes.** Click a card to choose a full theme (see [Themes](themes-guide.md)); each card is a small preview of that theme's colours and shapes, and **Apply** uses it. Also: **Import file**, **Import code**, **Open themes folder**, **Save a template**, **Export** and **Copy share code**. Notes about anything a theme set wrongly appear under the list.
 
 ## Accessibility
 
 | Option | What it does |
 |---|---|
-| Colour-blind mode | Off, Red-green (protanopia, deuteranopia) or Blue-yellow (tritanopia). Swaps red and green for colours that stay apart on price tags, hearts, ratings and the status dots. It wins over a theme's good/bad colours. |
+| Colour-blind mode | Off, Red-green (protanopia, deuteranopia) or Blue-yellow (tritanopia). Swaps red and green for colours that stay apart on price tags, hearts, ratings and the status dots. It wins over a theme's good/bad colours, and the filter is applied to the whole window (pictures, themes and dialogs), not only text. |
 | Reading font | A dyslexia-friendly font with a little extra letter spacing. Needs OpenDyslexic, Lexend or Atkinson Hyperlegible installed on your computer; it is picked up automatically. |
 | Motion | Turns off all animations: tab fades, the opening intro, smooth scrolling, confetti and level-up effects. |
 | Pointers | Turn off to keep your system mouse pointers instead of the theme's own. Takes effect at once. |

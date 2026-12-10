@@ -56,7 +56,7 @@ Nothing to make: the program has its own Discord application built in. It is **o
 
 It shows as **Playing Achievement Tracker** with the trophy picture.
 
-The Application ID and Picture boxes are no longer shown in Settings, since the built-in application needs neither. A value saved there earlier is still used.
+**Your own bot.** If you make your own Discord application, switch on **Use my own Discord application** in the same card. The Application ID and Picture key boxes then appear. Leave the switch off to use the built-in application, which needs neither.
 
 ### What it shows
 
