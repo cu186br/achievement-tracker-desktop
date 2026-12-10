@@ -1086,3 +1086,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.69.4
 - **Fixed the grey box** behind cards (Developer tools and every other card) when colour-blind mode is on. The filter now keeps see-through areas see-through, so the dimmed page and rounded corners show as normal.
+
+### 1.70.0
+- **Radial Menu (test) theme and a new `radial` menu layout.** The normal dark look with a half-circle menu at the bottom: the logo inside, a chip for every page around it, and a chip that grows and pushes its neighbours aside when you point at it. Themes can use it with `"layout": {"sidebar": "radial"}`. In this layout the level card sits in the bottom bar, and the menu buttons cannot be dragged to reorder.
