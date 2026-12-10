@@ -1107,3 +1107,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.70.7
 - **RetroAchievements totals follow the Count button.** In Hardcore, the regular count and softcore points are left out of the numbers at the top; in Regular, the hardcore count, hardcore points and RetroPoints are left out.
+
+### 1.71.0
+- **New theme: Radial Menu, and a new `radial` menu layout.** The normal dark look with a half-circle menu in the bottom bar. Click the half circle and a round button with a symbol for every page fans out around it; point at one and it grows into a chip with the page's name and nudges its neighbours aside. The page you are on sits inside the half circle. The menu folds away when the mouse leaves. Themes can use it with `"layout": {"sidebar": "radial"}`. In this layout the level card sits in the bottom bar, and the menu buttons cannot be dragged to reorder.

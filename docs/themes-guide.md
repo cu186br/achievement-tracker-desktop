@@ -1,6 +1,6 @@
 # Themes: a guide
 
-A theme changes how the whole program looks and feels: colours, shapes, borders, fonts, animations, sounds, pictures, and even where the buttons sit. The program comes with **seven full themes** and you can make or import your own.
+A theme changes how the whole program looks and feels: colours, shapes, borders, fonts, animations, sounds, pictures, and even where the buttons sit. The program comes with **full themes** and you can make or import your own.
 
 ## Using a theme
 
@@ -27,6 +27,7 @@ Choose **Built-in look** to go back to the normal themes (Dark, Light, ...). You
 | **Terminal** ![](images/theme-terminal.jpg) | Green on black, monospace font, a shell prompt for a name, `[ bracketed ]` buttons, block progress bars, a block cursor, faint scanlines. |
 | **Hero's Menu** | An adventure-game pause screen: deep blue panels with gold double frames, cream serif text, a gold selection bar, and pages that turn like the faces of a box as you move through the menu. |
 | **Cyberpunk** | A neon night city: near-black sharp-cornered panels, hot yellow edges, upper-case techno type, scanlines, a hacking-style boot log, and a choice of neon (yellow, cyan, magenta, green). |
+| **Radial Menu** | The normal dark look with a half-circle menu in the bottom bar. Click the half circle and a round button with a symbol for every page fans out around it; point at one to see its name, and the page you are on sits inside the half circle. The menu folds away again when the mouse leaves. |
 | **Catppuccin Mocha** | The dark Catppuccin palette: soft lavender on deep blue-grey, pill navigation, compact spacing and Catppuccin's own pointers (by a community contributor). |
 | **Catppuccin Latte** | The light Catppuccin palette with the same layout and pointers: pale grey-blue panels with a blue-lavender accent. |
 
