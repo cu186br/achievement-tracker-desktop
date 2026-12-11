@@ -20,6 +20,7 @@ public final class ScriptClient implements SheetBackend {
         this.code = code == null ? "" : code.trim();
     }
 
+    /** Sends one action to the Apps Script web app as JSON and returns its answer; turns sign-in and server errors into readable messages. */
     private Map<String, Object> call(String action, Map<String, Object> extra) throws ApiException {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("code", code);
@@ -32,7 +33,7 @@ public final class ScriptClient implements SheetBackend {
         Object o = null;
         try { o = Json.parse(r.body); } catch (IllegalArgumentException e) { /* not JSON */ }
         if (o == null || !(o instanceof Map)) {
-            if (r.code == 401 || r.code == 403 || r.body.toLowerCase().contains("sign in")) throw new GoogleException("The script link asked for a Google sign-in. Deploy it with \"Who has access: Anyone\" (a separate deployment from your private mobile page).", r.code);
+            if (r.code == 401 || r.code == 403 || r.body.toLowerCase(java.util.Locale.ROOT).contains("sign in")) throw new GoogleException("The script link asked for a Google sign-in. Deploy it with \"Who has access: Anyone\" (a separate deployment from your private mobile page).", r.code);
             throw new GoogleException("The link did not answer like the tracker script (code " + r.code + "). Check you copied the whole link ending in /exec.", r.code);
         }
         Map<String, Object> m = Json.map(o);

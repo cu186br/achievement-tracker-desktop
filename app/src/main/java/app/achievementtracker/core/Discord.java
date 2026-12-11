@@ -27,6 +27,7 @@ public final class Discord {
         return s.pref("dc_url", "").trim();
     }
 
+    /** Sends an alert to a Discord webhook, leaving out the fields the person switched off in Settings. */
     public static void send(Http http, String webhook, Store s, Alerts.Alert a) throws ApiException {
         boolean compact = "1".equals(s.pref("dl_compact", "0"));
         java.util.Set<String> hide = new java.util.HashSet<>();
@@ -143,6 +144,7 @@ public final class Discord {
         post(http, webhook, senderName, "", "", a);
     }
 
+    /** Posts one embed to the webhook; checks first that the link looks like a Discord webhook. */
     private static void post(Http http, String webhook, String senderName, String avatar, String content, Alerts.Alert a) throws ApiException {
         if (!looksLikeWebhook(webhook)) throw new ApiException("That does not look like a Discord webhook link.", 0);
         Map<String, Object> embed = new LinkedHashMap<>();

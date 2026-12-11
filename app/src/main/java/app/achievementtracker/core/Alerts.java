@@ -117,6 +117,7 @@ public final class Alerts {
         return out;
     }
 
+    /** Compares the current totals with the saved ones and returns an alert for each milestone passed since last time. */
     static List<Alert> milestones(Store store, int idleDays) {
         List<Alert> out = new ArrayList<>();
         Map<String, Object> state = new LinkedHashMap<>();
@@ -196,11 +197,6 @@ public final class Alerts {
         if (left > 0) { if (sb.length() > 0) sb.append('\n'); sb.append("\u2026and ").append(left).append(" more"); }
         if (sb.length() > 0) out.add(sb.toString());
         return out;
-    }
-
-    /** All the new achievements in one string (used where a single value is wanted). */
-    static String achLines(List<String> names, List<String> descs, int more) {
-        return String.join("\n", achChunks(names, descs, more));
     }
 
     /** The "Last played" post, laid out like the one the Google Sheet sends: hours, achievements, what is new since the last post and the new achievements. */

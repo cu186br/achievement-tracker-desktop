@@ -18,7 +18,7 @@ public final class AppUpdate {
         try { m = Json.map(Json.parse(json)); } catch (RuntimeException e) { return null; }
         String v = Json.str(m.get("version"), "").trim(), jar = Json.str(m.get("jar"), "").trim();
         if (v.isEmpty() || !jar.startsWith("https://")) return null;
-        return new Info(v, jar, Json.str(m.get("sha256"), "").trim().toLowerCase(), Json.str(m.get("notes"), "").trim());
+        return new Info(v, jar, Json.str(m.get("sha256"), "").trim().toLowerCase(java.util.Locale.ROOT), Json.str(m.get("notes"), "").trim());
     }
 
     /** True when latest is a higher version than current (numbers split on dots; a leading v is ignored). */

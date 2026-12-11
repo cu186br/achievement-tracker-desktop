@@ -286,6 +286,7 @@ public final class Challenges {
 
     // ---- progress -------------------------------------------------------------------------------
 
+    /** How far a challenge is: the matching counter from prog, capped at the challenge target. */
     private static int progressOf(Store store, Challenge c, Map<String, Object> prog) {
         long steam = num(prog, "steam"), ra = num(prog, "ra"), finished = num(prog, "finished"), play = num(prog, "play"), rare = num(prog, "rare"), games = num(prog, "games");
         switch (c.kind) {
@@ -302,9 +303,9 @@ public final class Challenges {
                 return g != null ? 1 : 0;
             }
             case "game": { Game g = store.game(c.gameId); return g != null && g.done() ? 1 : 0; }
-            case "played": return (int) Math.min(c.target, Json.list(prog.get("playedIds")).size());
+            case "played": return Math.min(c.target, Json.list(prog.get("playedIds")).size());
             case "started": return (int) Math.min(c.target, num(prog, "started"));
-            case "days": return (int) Math.min(c.target, Json.list(prog.get("act")).size());
+            case "days": return Math.min(c.target, Json.list(prog.get("act")).size());
             case "xp": return (int) Math.max(0, Math.min(c.target, Xp.profile(store).total - num(prog, "xp0")));
             default: return 0;
         }
@@ -422,6 +423,7 @@ public final class Challenges {
     /** Today's challenges. Newly finished ones are paid out (once) and listed in newlyDone. Call after each update. */
     public static State today(Store store, long nowMs, long tzMs) { return state(store, nowMs, tzMs, true); }
 
+    /** Builds today's state of all challenge periods (rolling over to a new day first); pay says whether finished challenges pay out their XP now. */
     private static State state(Store store, long nowMs, long tzMs, boolean pay) {
         long day = dayOf(nowMs, tzMs);
         rollover(store, day);

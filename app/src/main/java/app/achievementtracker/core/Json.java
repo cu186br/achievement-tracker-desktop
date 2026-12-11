@@ -42,6 +42,7 @@ public final class Json {
 
     private void ws() { while (i < s.length() && Character.isWhitespace(s.charAt(i))) i++; }
 
+    /** Reads the next value, whatever type it is, by looking at its first character. */
     private Object value() {
         if (i >= s.length()) throw err("Unexpected end");
         char c = s.charAt(i);
@@ -100,6 +101,7 @@ public final class Json {
         }
     }
 
+    /** Reads a quoted string, turning escapes (backslash n, backslash u plus four digits and so on) into characters. */
     private String string() {
         StringBuilder b = new StringBuilder();
         i++;
@@ -146,6 +148,7 @@ public final class Json {
         return b.toString();
     }
 
+    /** Writes one value as JSON; numbers that are not finite become null, as JSON has no way to write them. */
     private static void put(StringBuilder b, Object o) {
         if (o == null) b.append("null");
         else if (o instanceof String) quote(b, (String) o);

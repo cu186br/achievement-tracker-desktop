@@ -28,6 +28,7 @@ public final class RetroTracker {
         this.store = store;
     }
 
+    /** Refreshes the RetroAchievements games: reads the completion list, then fetches the details of the games that changed (at most budget of them). */
     public Result update(long nowSec, int budget, Tracker.Progress progress) throws RaException {
         Result res = new Result();
         List<RetroGame> fresh = ra.completion();

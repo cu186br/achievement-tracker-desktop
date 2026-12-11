@@ -168,6 +168,7 @@ public final class Extras {
         public double hours;
     }
 
+    /** Builds a recap (achievements, games, hours) of the days since fromDay. */
     private static Recap recap(Store s, String title, long fromDay, long nowMs, long tzMs) {
         Recap r = new Recap();
         r.title = title;

@@ -27,7 +27,7 @@ public final class ThemeMath {
     public static String label(String key) {
         if (key.equals("auto")) return "Match phone";
         if (key.equals("custom")) return "Custom";
-        return key.substring(0, 1).toUpperCase() + key.substring(1);
+        return key.substring(0, 1).toUpperCase(java.util.Locale.ROOT) + key.substring(1);
     }
 
     private static double chan(int c, int shift) {
@@ -103,13 +103,13 @@ public final class ThemeMath {
 
     public static String[] cleanCustom(String[] c) {
         String[] out = new String[3];
-        for (int i = 0; i < 3; i++) out[i] = c != null && c.length > i && isHex(c[i]) ? c[i].toLowerCase() : DEF_CUSTOM[i];
+        for (int i = 0; i < 3; i++) out[i] = c != null && c.length > i && isHex(c[i]) ? c[i].toLowerCase(java.util.Locale.ROOT) : DEF_CUSTOM[i];
         return out;
     }
 
     /** The accent, nudged until it reads against the page, as the web page does. */
     public static int accent(String hex, Theme t) {
-        return readable(parse(isHex(hex) ? hex.toLowerCase() : DEF_ACCENT), t.bg, 4.5);
+        return readable(parse(isHex(hex) ? hex.toLowerCase(java.util.Locale.ROOT) : DEF_ACCENT), t.bg, 4.5);
     }
 
     /** Dark or white text for use on top of the accent. */

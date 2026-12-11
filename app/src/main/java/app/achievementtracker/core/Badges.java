@@ -43,6 +43,7 @@ public final class Badges {
         }
     }
 
+    /** The built-in badge list: a first badge plus ladders of badges for achievements, finished games, hours, mastered sets and so on. */
     private static List<Badge> builtins() {
         List<Badge> l = new ArrayList<>();
         l.add(b("first10", "Getting Started", "10", "#4cc9b0", "ach", 10, "Unlock 10 achievements"));
@@ -103,7 +104,7 @@ public final class Badges {
         x.name = x.name == null ? "" : x.name.trim();
         if (x.name.length() > 30) x.name = x.name.substring(0, 30);
         x.icon = x.icon == null ? "" : x.icon.trim();
-        if (x.icon.isEmpty() && !x.name.isEmpty()) x.icon = x.name.substring(0, 1).toUpperCase();
+        if (x.icon.isEmpty() && !x.name.isEmpty()) x.icon = x.name.substring(0, 1).toUpperCase(java.util.Locale.ROOT);
         if (x.icon.length() > 3) x.icon = x.icon.substring(0, 3);
         if (!ThemeMath.isHex(x.color)) x.color = "#4cc9b0";
         boolean known = false;

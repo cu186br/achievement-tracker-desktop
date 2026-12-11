@@ -45,6 +45,7 @@ public final class SheetsClient implements SheetBackend {
 
     private static String pathEnc(String s) { return SteamClient.enc(s).replace("+", "%20"); }
 
+    /** Sends one request to the Google Sheets API with the sign-in token and returns the parsed answer; what names the step for error messages. */
     private Object call(String method, String url, String body, String what) throws ApiException {
         Map<String, String> h = new HashMap<>();
         h.put("Authorization", "Bearer " + auth.token());
@@ -56,10 +57,10 @@ public final class SheetsClient implements SheetBackend {
         if (r.code == 429) throw new GoogleException("Google Sheets says too many requests. Try again in a minute.", 429);
         if (r.code >= 400) {
             String msg = Json.str(Json.path(o, "error", "message"), "");
-            if (r.code == 403 && msg.toLowerCase().contains("has not been used")) throw new GoogleException("The Google Sheets API is switched off for your Google Cloud project. Open the project, search for Google Sheets API and click Enable.", r.code);
+            if (r.code == 403 && msg.toLowerCase(java.util.Locale.ROOT).contains("has not been used")) throw new GoogleException("The Google Sheets API is switched off for your Google Cloud project. Open the project, search for Google Sheets API and click Enable.", r.code);
             if (r.code == 403) throw new GoogleException("The service account cannot open this sheet. Share the sheet with " + auth.account().email + " as Editor.", r.code);
             if (r.code == 404) throw new GoogleException("Google could not find that spreadsheet. Check the link, and that it is shared with " + auth.account().email + ".", r.code);
-            if (r.code == 400 && msg.toLowerCase().contains("range")) throw new GoogleException("That tab name was not found in the sheet (" + what + "). Check the spelling.", r.code);
+            if (r.code == 400 && msg.toLowerCase(java.util.Locale.ROOT).contains("range")) throw new GoogleException("That tab name was not found in the sheet (" + what + "). Check the spelling.", r.code);
             throw new GoogleException("Google Sheets error (" + what + ", code " + r.code + ")" + (msg.isEmpty() ? "" : ": " + msg), r.code);
         }
         if (o == null) throw new GoogleException("Google Sheets sent something unreadable (" + what + ").", r.code);

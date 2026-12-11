@@ -137,6 +137,7 @@ public final class SheetSync {
         return sb.toString();
     }
 
+    /** Copies hours, collected and total achievements and last-played from the sheet rows into the matching Steam games (by id, then by name). */
     private void pullSteam(Table t, Result res) {
         int ci = t.col("appid"), hi = t.col("hours played"), ui = t.col("collected achies"), ti = t.col("total achies"), li = t.col("last played"), si = t.statusCol();
         Map<Integer, Game> byId = new HashMap<>();
@@ -179,6 +180,7 @@ public final class SheetSync {
         }
     }
 
+    /** Adds the games from the sheet's GAMES TO BUY column that are not in the buy list yet. */
     private void pullBuy(Table t, Result res) {
         int bi = t.headers.indexOf(BUY), ii = t.headers.indexOf(BUY_ID);
         if (bi < 0) { res.notes.add("(The sheet has no GAMES TO BUY column, so the buy list was skipped.)"); return; }
@@ -234,6 +236,7 @@ public final class SheetSync {
 
     // ---- push -----------------------------------------------------------------------------------
 
+    /** Writes the program's numbers into the sheet; throws when the tab or its GAME LIST column is missing. */
     public Result push() throws ApiException {
         Result res = new Result();
         List<SheetsClient.Tab> tabs = tabs();

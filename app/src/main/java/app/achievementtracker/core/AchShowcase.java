@@ -27,6 +27,7 @@ public final class AchShowcase {
 
     // ---- storage: each pick is [key, name, description, percent*10, unlock time] ----------------
 
+    /** Reads the saved list for one showcase ("rare" or "pins"), also understanding the older "key|name" format. */
     private static List<Rarity.Own> read(Store s, String which) {
         List<Rarity.Own> out = new ArrayList<>();
         try {
@@ -107,6 +108,7 @@ public final class AchShowcase {
         return n == null ? "" : n.replace('\u2019', '\'').replace('\u2018', '\'').toLowerCase(java.util.Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]+", "");
     }
 
+    /** Looks up the icons of showcased achievements that have none yet (one request per game) and saves them; returns true when it learned something new. */
     public static boolean fetchIcons(SteamClient steam, Store s, List<Rarity.Own> want) {
         java.util.Set<Integer> games = new java.util.LinkedHashSet<>();
         for (Rarity.Own o : want) if (o.key > 0 && o.icon.isEmpty() && cachedIcon(s, o).isEmpty()) games.add(o.key);
@@ -153,9 +155,6 @@ public final class AchShowcase {
         }
         return n;
     }
-
-    /** The rarest achievements the rare card would show on its own. */
-    public static List<Rarity.Own> autoRare(Store s, int n) { return Rarity.rarest(s, n); }
 
     private static List<Showcase.Item> items(Store store, String which) {
         List<Showcase.Item> out = new ArrayList<>();

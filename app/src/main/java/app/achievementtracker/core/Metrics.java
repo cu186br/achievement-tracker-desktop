@@ -24,6 +24,7 @@ public final class Metrics {
         return id;
     }
 
+    /** Works out every number the program tracks (totals, hours, streaks...) from the stored games, keyed by name. */
     public static Map<String, Long> compute(Store store, long nowMs, long tzMs) {
         Map<String, Long> m = new LinkedHashMap<>();
         long steamAch = 0, steamDone = 0, games = 0;

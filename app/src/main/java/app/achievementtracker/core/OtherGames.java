@@ -21,6 +21,7 @@ public final class OtherGames {
         public long added;
     }
 
+    /** Reads the list of other games (not on Steam or RetroAchievements) from the saved setting; bad entries are skipped. */
     public static List<Entry> all(Store s) {
         List<Entry> out = new ArrayList<>();
         String raw = s.pref(PREF, "");
@@ -94,7 +95,7 @@ public final class OtherGames {
         String p = pathOrName.trim().replace('\\', '/');
         if (p.endsWith("/")) p = p.substring(0, p.length() - 1);
         int i = p.lastIndexOf('/');
-        return (i >= 0 ? p.substring(i + 1) : p).toLowerCase();
+        return (i >= 0 ? p.substring(i + 1) : p).toLowerCase(java.util.Locale.ROOT);
     }
 
     private static String stem(String n) { return n.endsWith(".exe") ? n.substring(0, n.length() - 4) : n; }

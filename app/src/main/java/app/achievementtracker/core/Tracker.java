@@ -251,6 +251,7 @@ public final class Tracker {
         }
     }
 
+    /** Checks one Steam game against the server, stores its new achievements and records what changed in res. */
     private void check(String id, Game g, long nowSec, Result res) throws SteamException {
         int prevCollected = g.collected;
         boolean wasChecked = g.checkedAt > 0;

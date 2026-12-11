@@ -33,6 +33,7 @@ public final class Showcase {
 
     private static void write(Store s, List<String> k) { s.setPref("showcase", Json.write(new ArrayList<Object>(k))); }
 
+    /** Turns a saved key like "game:123" into the item to show; returns null when the thing no longer exists. */
     private static Item resolve(Store store, String key, long nowMs, long tzMs) {
         int c = key.indexOf(':');
         if (c < 0) return null;

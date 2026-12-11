@@ -99,6 +99,7 @@ public final class Sets {
         return -1;
     }
 
+    /** Turns a list of achievement groups into sets; returns null when the list is not the kind of groups it knows. */
     private static List<AchSet> fromGroups(List<Object> groups) {
         List<AchSet> out = new ArrayList<>();
         boolean sawAch = false;

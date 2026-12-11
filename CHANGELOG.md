@@ -1116,3 +1116,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.71.2
 - **Pointer flicker.** The program no longer re-sets the mouse pointer on every mouse move when it has not changed (round menu, game sheets, profile cards, window edges), which could make the pointer flick between the arrow and the hand on Windows, especially after switching back to the window.
+
+### 1.71.3
+- **Theme pointers no longer flicker.** A theme with its own mouse pointers (the Terminal theme, for example) could make the pointer flick between the arrow and the hand over buttons and lists. The program now asks for the theme's own picture straight away instead of the plain system one, so the two no longer undo each other.
+- **Tidy-up.** Text comparisons no longer depend on the computer's language (a Turkish Windows could miss the Windows or Linux check), unused code was removed, long parts of the program were split into smaller named pieces, and many more comments were added. Nothing should look or work differently.
+- **Runs on Java 17.** The program is now built for Java 17 and newer, so a computer with Java 17 can run the jar directly instead of showing a "class file version" error.
+- **Theme Maker is a web page.** The docs now link to the online Theme Maker instead of a download.

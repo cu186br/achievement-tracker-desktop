@@ -45,6 +45,7 @@ public final class Stats {
 
     public static Result compute(Store store, long nowMs, long tzMs) { return compute(store, nowMs, tzMs, 30); }
 
+    /** Works out everything the Stats page shows (buckets, rankings, daily gains, backlog counts) from the stored games. */
     public static Result compute(Store store, long nowMs, long tzMs, int idleDays) {
         Result r = new Result();
         List<Game> games = store.games();
