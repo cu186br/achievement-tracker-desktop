@@ -1110,3 +1110,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.71.0
 - **New theme: Radial Menu, and a new `radial` menu layout.** The normal dark look with a half-circle menu in the bottom bar. Click the half circle and a round button with a symbol for every page fans out around it; point at one and it grows into a chip with the page's name and nudges its neighbours aside. The page you are on sits inside the half circle. The menu folds away when the mouse leaves. Themes can use it with `"layout": {"sidebar": "radial"}`. In this layout the level card sits in the bottom bar, and the menu buttons cannot be dragged to reorder.
+
+### 1.71.1
+- **Radial Menu:** choosing a page no longer folds the menu straight away. It stays open until the mouse moves away, or until you click the half circle or the current page's chip.
