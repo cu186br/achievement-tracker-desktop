@@ -54,7 +54,7 @@ Themes are data, never code. A theme cannot run anything, read your files or rea
 
 ## Making your own
 
-The easy way is the [Theme Maker](theme-maker.md), a separate program with pickers and a live preview. The rest of this section is about writing the file by hand.
+The easy way is the [Theme Maker](theme-maker.md), a web page with pickers and a live preview, nothing to install. The rest of this section is about writing the file by hand.
 
 1. **Save a template** (Settings > Appearance > Themes). It writes a file listing every key with its default.
 2. Trim it down to what you want to change. Everything is optional: whatever you leave out keeps the built-in look, so a theme can be three lines long:

@@ -18,7 +18,7 @@ Start with [Getting started](getting-started.md). Everything else is for looking
 
 **Themes**
 - [Themes: a guide](themes-guide.md): using, importing, sharing, making
-- [Theme Maker](theme-maker.md): a separate program for making themes with pickers and a live preview
+- [Theme Maker](theme-maker.md): a web page for making themes with pickers and a live preview (https://claude.ai/artifact/8ij827dmqiUCLJKQwxqsQV)
 - [Theme reference](theme-reference.md): every key
 - [Theme assets](theme-assets.md): every picture and sound in the built-in themes, and the size limits for each kind
 
