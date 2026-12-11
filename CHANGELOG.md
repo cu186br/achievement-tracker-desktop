@@ -1113,3 +1113,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.71.1
 - **Radial Menu:** choosing a page no longer folds the menu straight away. It stays open until the mouse moves away, or until you click the half circle or the current page's chip.
+
+### 1.71.2
+- **Pointer flicker.** The program no longer re-sets the mouse pointer on every mouse move when it has not changed (round menu, game sheets, profile cards, window edges), which could make the pointer flick between the arrow and the hand on Windows, especially after switching back to the window.
