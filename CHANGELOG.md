@@ -1129,3 +1129,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.72.1
 - **Play in Steam gets out of the way.** Starting a game from Achievement Tracker now closes the game's window if it is open and minimises the program, so the game has the screen.
+
+### 1.72.2
+- **Play in emulator gets out of the way too.** Starting a RetroAchievements game in the emulator now closes the game's window and minimises the program, the same as Play in Steam.
