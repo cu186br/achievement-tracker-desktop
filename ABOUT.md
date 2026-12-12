@@ -12,7 +12,7 @@ On top of the tracking it adds things to keep you playing:
 - **Desktop notifications**, sounds and confetti after an update, and automatic updating of the games in the background from the system tray.
 - Backups, restore, a full theme system (fourteen built-in themes and your own), custom colours and a draggable menu and Profile layout.
 
-It comes in three forms that share the same ideas: a Google Sheet script (`SteamTracker.gs`), an Android app, and the desktop app. The desktop app (Java) and the Android app share one pure-Java core (`app/src/main/java/app/achievementtracker/core`) that holds the logic. The desktop app keeps its data in a single local file and does not connect to the Google Sheet.
+It is a desktop app written in Java. The logic lives in a pure-Java core (`app/src/main/java/app/achievementtracker/core`) and the interface in `desktop/`. The app keeps its data in a single local file.
 
 ## Libraries
 
@@ -41,7 +41,6 @@ Written by hand rather than taken from a library: a JSON reader and writer, the 
 | RetroAchievements Web API (`retroachievements.org`, `media.retroachievements.org`) | Your retro games, hardcore progress and their images (needs your username and API key). |
 | Discord webhooks (`discord.com`) | Sends posts to a channel. With an optional bot token and server id it can look up role names so a post can ping a role, and `everyone` or `here` can be pinged when the webhook is allowed to. |
 | GitHub raw hosting (`raw.githubusercontent.com`) | The self-updater reads `release/latest.json` and downloads the new jar, checking its SHA-256 first. |
-| Google Sheets, Drive and OAuth (`sheets.googleapis.com`, `www.googleapis.com`, `oauth2.googleapis.com`) | Used by the Sheet script and the shared core's sync code. The desktop app does not use them. |
 
 ## Tools used while building it (not part of the app)
 

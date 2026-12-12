@@ -17,7 +17,7 @@ sh desktop/release.sh 1.37.0 "<jar url>" "notes"      # writes release/achieveme
 
 | Folder | What it holds |
 |---|---|
-| `app/src/main/java/app/achievementtracker/core/` | **Core:** plain Java with no interface code. Steam and RetroAchievements clients, alerts, XP, badges, challenges, statistics, JSON. Shared with the Android app. |
+| `app/src/main/java/app/achievementtracker/core/` | **Core:** plain Java with no interface code. Steam and RetroAchievements clients, alerts, XP, badges, challenges, statistics, JSON. |
 | `desktop/src/app/achievementtracker/desktop/` | **Desktop:** the Swing interface. |
 | `desktop/res/` | Resources packed into the jar: icons, built-in themes (`res/themes`). |
 | `desktop/test/`, `core-tests/` | Tests. |
@@ -55,7 +55,3 @@ sh desktop/release.sh 1.37.0 "<jar url>" "notes"      # writes release/achieveme
 ## The friends server
 
 See [Running the friends server](friends-server.md). Build and run with `server/run.sh` or Docker.
-
-## Other forms of the project
-
-A Google Sheet script (`SteamTracker.gs`) and an Android app share the ideas and the core. The desktop program does not use the Google Sheet.

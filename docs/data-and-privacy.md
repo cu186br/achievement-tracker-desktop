@@ -28,6 +28,6 @@
   - **Discord**, only if you set a webhook (and the bot lookup if you add a token)
   - **GitHub**, to look for program updates
   - **your friends server**, only if you set one up
-- It does not connect to any server of ours, and it does not connect to the Google Sheet script.
+- It does not connect to any server of ours.
 - The friends server receives only what you choose to share, your name and friend code, and (if you sign in with Steam) your public Steam ID. Steam's own page does the sign-in; neither this program nor the server sees your Steam password. No Steam key or other private data leaves your computer. See [Friends, chat and parties](friends-and-chat.md).
 - Themes are data only (colours, numbers, words, pictures, a font and sounds). They cannot run code. Theme files are read in memory, paths inside a theme cannot leave it, and each file is capped at 4 MB.
