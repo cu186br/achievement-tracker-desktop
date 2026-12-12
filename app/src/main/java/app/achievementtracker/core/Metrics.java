@@ -48,6 +48,7 @@ public final class Metrics {
         m.put("steam_done", steamDone);
         m.put("done", steamDone + raDone);
         m.put("ra_mastered", raMast);
+        hours += ManualHours.retroTotal(store);                  // hours typed in for retro games
         hours += OtherGames.totalSeconds(store) / 3600.0;       // games from outside Steam count too
         m.put("hours", (long) hours);
         m.put("games", games);

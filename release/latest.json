@@ -1,1 +1,1 @@
-{"version":"1.71.3","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"8ea9952ee1dcab86e4a428e5198ea27b0399b7b0233f81012bb52a58889187d2","notes":"Pointer flicker fix and tidy-up"}
+{"version":"1.72.0","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"64826c3005e8a23a20c8df5dd953112ec972bf65077ec1401e8fd0243edcb61b","notes":"Set played hours for shared and retro games, pointer fix"}

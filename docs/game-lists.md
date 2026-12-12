@@ -67,3 +67,6 @@ Friends see what you are playing on your profile (Overview tab) while you are on
 ## Shared (family) games
 Press **Add game by AppID** on the Steam page and type the game's AppID or paste its store link. A game you do not own is marked **Shared** on its card and is kept through updates (it is not removed as "no longer in your library"). Press Update afterwards to read its achievements; Steam only returns them for a shared game you have actually played. Right-click a shared game to remove it.
 
+### Hours you played that cannot be counted
+Steam does not report play time for a game you only borrow, and RetroAchievements keeps no play time at all. To add the hours you already played, right-click the game and choose **Set played hours...** (or press **Set played hours** in the game's window). Type the time as `12`, `12.5`, `12h 30m` or `12:30`; type `0` to clear it. A shared game's hours are used in your totals like any other Steam game. A retro game's hours show in its window and are added to **Hours played** on the Stats page. Hours of retro games you play through this program's emulator buttons are still counted on their own, so only add the time from before.
+
