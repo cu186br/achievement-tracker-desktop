@@ -1,0 +1,17 @@
+# One folder per built-in theme, each with a theme.json
+dos
+dos-menu
+aurora
+win95
+winxp
+win7
+terminal
+summit
+balatro
+blue-menu
+sixteen-bit
+cyberpunk
+hero
+catppuccin-mocha
+catppuccin-latte
+radial

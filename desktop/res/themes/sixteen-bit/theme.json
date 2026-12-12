@@ -1,0 +1,145 @@
+{
+  "format": 1,
+  "id": "sixteen-bit",
+  "name": "Sixteen-Bit Blue",
+  "author": "Achievement Tracker",
+  "version": "1.0",
+  "description": "A 16-bit RPG menu: stepped blue windows with crisp white double borders, a pixel pointing glove, crystal-shard icons and a snowy mountain night with a floating pink crystal.",
+  "base": "dark",
+  "ring": {"style":"pixel","thickness":9,"fill":"accent"},
+  "colors": {
+    "bg": "#060a22",
+    "side": "#071040",
+    "card": "#1c32c8",
+    "text": "#ffffff",
+    "muted": "#c0ccff",
+    "line": "#7488e8",
+    "border": "#ffffff",
+    "chip": "#2c48e0",
+    "track": "#0a1260",
+    "accent": "#ff96be",
+    "accentLocked": true,
+    "onAccent": "#08103a",
+    "hover": "#3a58f0"
+  },
+  "shape": {
+    "radius": 0.25,
+    "frame": "double",
+    "borderWidth": 2,
+    "nav": "marker",
+    "bars": "blocks",
+    "buttons": "outline",
+    "sideGradient": [
+      "#2a44d8",
+      "#050c52"
+    ]
+  },
+  "cards": {
+    "opacity": 0.97,
+    "gameOpacity": 0.97
+  },
+  "motion": {"startup": "title"},
+  "effects": {
+    "vignette": 0.2
+  },
+  "layout": {
+    "sidebar": "left",
+    "sidebarWidth": 230
+  },
+  "assets": {
+    "background": "assets/sixteen-bit.png",
+    "backgroundMode": "cover",
+    "cardBackground": "assets/window.png",
+    "cardBackgroundMode": "stretch",
+    "cardBackgroundAlpha": 1,
+    "cardFallback": "assets/no-picture.png",
+    "cardFrame": "assets/card-frame.png",
+    "cardFrameSlice": 8,
+    "logo": "assets/logo.png",
+    "cursors": {
+      "default": "assets/cursors/default.png",
+      "hand": "assets/cursors/hand.png",
+      "text": "assets/cursors/text.png",
+      "move": "assets/cursors/move.png",
+      "resizeH": "assets/cursors/resizeH.png",
+      "resizeV": "assets/cursors/resizeV.png",
+      "resizeDiagDown": "assets/cursors/resizeDiagDown.png",
+      "resizeDiagUp": "assets/cursors/resizeDiagUp.png",
+      "wait": [
+        "assets/cursors/wait0.png",
+        "assets/cursors/wait1.png",
+        "assets/cursors/wait2.png",
+        "assets/cursors/wait3.png"
+      ]
+    },
+    "cursorHotspots": {
+      "default": [
+        33,
+        14
+      ],
+      "hand": [
+        33,
+        14
+      ],
+      "text": [
+        16,
+        16
+      ],
+      "move": [
+        16,
+        16
+      ],
+      "wait": [
+        16,
+        16
+      ],
+      "resizeH": [
+        16,
+        16
+      ],
+      "resizeV": [
+        16,
+        16
+      ],
+      "resizeDiagDown": [
+        16,
+        16
+      ],
+      "resizeDiagUp": [
+        16,
+        16
+      ]
+    },
+    "cursorFrameMs": {
+      "wait": 170
+    },
+    "navIcons": {
+      "profile": "assets/nav/profile.png",
+      "extras": "assets/nav/extras.png",
+      "levels": "assets/nav/levels.png",
+      "stats": "assets/nav/stats.png",
+      "library": "assets/nav/library.png",
+      "other": "assets/nav/other.png",
+      "social": "assets/nav/social.png",
+      "settings": "assets/nav/settings.png"
+    },
+    "titleIcons": {
+      "0": "assets/titles/0.png",
+      "1": "assets/titles/1.png",
+      "2": "assets/titles/2.png",
+      "3": "assets/titles/3.png",
+      "4": "assets/titles/4.png",
+      "5": "assets/titles/5.png",
+      "6": "assets/titles/6.png",
+      "7": "assets/titles/7.png",
+      "8": "assets/titles/8.png",
+      "9": "assets/titles/9.png"
+    },
+    "sounds": {
+      "ping": "assets/sounds/ping.wav",
+      "finish": "assets/sounds/finish.wav",
+      "level": "assets/sounds/level.wav",
+      "prestige": "assets/sounds/prestige.wav"
+    }
+  }
+}

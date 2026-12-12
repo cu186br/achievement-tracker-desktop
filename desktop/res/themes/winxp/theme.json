@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "winxp",
+  "name": "Windows XP",
+  "author": "Achievement Tracker",
+  "version": "1.0",
+  "description": "Luna-style blue title bars with rounded tops, glossy buttons with an orange glow, a blue taskbar with a green Start button and a rolling-hills desktop. Original artwork.",
+  "base": "light",
+  "ring": {"style":"segmented","thickness":14,"segments":24,"fill":"#3ec23e","track":"#ffffff"},
+  "colors": {
+    "bg": "#ece9d8", "side": "#7ba2e7", "card": "#f6f4ec", "text": "#000000", "muted": "#5a5a5a", "line": "#aca899",
+    "border": "#0054e3", "chip": "#d6dff7", "onChip": "#0a246a", "track": "#ffffff",
+    "accent": "#2a60d8", "accentLocked": true, "onAccent": "#ffffff",
+    "good": "#2e8b2e", "bad": "#c83a1e", "warn": "#c88a00",
+    "field": "#ffffff", "onField": "#000000", "tick": "#21a121",
+    "selection": "#316ac5", "onSelection": "#ffffff", "onTitle": "#ffffff",
+    "tooltip": "#ffffe1", "onTooltip": "#000000",
+    "hover": "#f8b330", "buttonBorder": "#003c74",
+    "taskbar": "#245edb", "brandFill": "#3c9a3c", "onBrand": "#ffffff",
+    "windowBorder": "#0054e3",
+    "status": {"BACKLOG": "#c83a1e", "ACTIVE": "#2e8b2e", "IDLE": "#c88a00", "COMPLETED": "#2a60d8"}
+  },
+  "shape": {
+    "radius": 0.7, "frame": "line", "borderWidth": 1, "buttons": "gradient", "nav": "select", "bars": "blocks",
+    "titlebar": "gradient", "titleGradient": ["#0a5ee0", "#3a8bf4", "#0a5ee0", "#0647c4"], "titleDirection": "vertical",
+    "header": "titlebar", "fields": "line", "scrollbars": "thin", "statusStyle": "taskbar",
+    "taskbarGradient": ["#3a82f0", "#245edb", "#1f52c4", "#1941a5"],
+    "sideGradient": ["#7ba2e7", "#6375d6"],
+    "brandStyle": "button", "window": "line", "windowBorderWidth": 3, "closeLabel": "x", "brand": ["start"], "frameless": true, "navInStart": true
+  },
+  "cards": { "opacity": 1, "gameOpacity": 1 },
+  "layout": {
+    "sidebar": "left", "sidebarWidth": 200,
+    "place": { "brand": "bottom-left", "level": "bottom-right", "import": "header-below", "update": "header-below" }
+  },
+  "font": { "family": ["Tahoma", "Verdana", "DejaVu Sans", "SansSerif"], "scale": 0.95, "bold": false },
+  "motion": { "pages": "fade", "pageMs": 120 },
+  "assets": { "cursors": {"default": "assets/cursors/default.png", "hand": "assets/cursors/hand.png", "text": "assets/cursors/text.png", "move": "assets/cursors/move.png", "wait": "assets/cursors/wait.png", "resizeH": "assets/cursors/resizeH.png", "resizeV": "assets/cursors/resizeV.png", "resizeDiagDown": "assets/cursors/resizeDiagDown.png", "resizeDiagUp": "assets/cursors/resizeDiagUp.png"}, "cursorHotspots": {"default": [2, 2], "hand": [11, 3], "text": [16, 16], "move": [16, 16], "wait": [16, 16], "resizeH": [16, 16], "resizeV": [16, 16], "resizeDiagDown": [16, 16], "resizeDiagUp": [16, 16]}, "startIcon": "assets/start.png", "navIcons": {"profile":"assets/nav/profile.png","extras":"assets/nav/extras.png","levels":"assets/nav/levels.png","stats":"assets/nav/stats.png","library":"assets/nav/library.png","other":"assets/nav/other.png","social":"assets/nav/social.png","settings":"assets/nav/settings.png"} }
+}

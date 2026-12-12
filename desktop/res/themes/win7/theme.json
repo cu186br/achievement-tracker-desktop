@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "win7",
+  "name": "Windows 7 Glass",
+  "author": "Achievement Tracker",
+  "version": "1.0",
+  "description": "Glassy light-blue title bar, soft rounded glossy buttons, a pale blue side panel, a dark glass taskbar with a round Start orb. Original artwork.",
+  "base": "light",
+  "ring": {"style":"round","thickness":11,"fill":"#3fc34a","track":"#d4dbe6","glow":true},
+  "colors": {
+    "bg": "#f0f4fa", "side": "#dce8f6", "card": "#ffffff", "text": "#1a1a1a", "muted": "#5b6675", "line": "#b5c4d9",
+    "border": "#8fa6c4", "chip": "#d5e4f7", "onChip": "#1d3b66", "track": "#e3e9f1",
+    "accent": "#3a7bd5", "accentLocked": true, "onAccent": "#ffffff",
+    "good": "#2e8b4a", "bad": "#c4382a", "warn": "#c48a00",
+    "field": "#ffffff", "onField": "#000000", "tick": "#2a8a3a",
+    "selection": "#cfe3fa", "onSelection": "#0a2a55", "onTitle": "#0b1b33",
+    "tooltip": "#f6f9ff", "onTooltip": "#1a1a1a",
+    "hover": "#7fb4ee", "buttonBorder": "#6f87a8",
+    "taskbar": "#2c4a73", "brandFill": "#2a6fc9", "onBrand": "#ffffff",
+    "windowBorder": "#6e8fbc",
+    "status": {"BACKLOG": "#c4382a", "ACTIVE": "#2e8b4a", "IDLE": "#c48a00", "COMPLETED": "#3a7bd5"}
+  },
+  "shape": {
+    "radius": 0.8, "frame": "line", "borderWidth": 1, "buttons": "gradient", "nav": "select", "bars": "round",
+    "titlebar": "gradient", "titleGradient": ["#bcd4f2", "#8fb4e4", "#7ba5dc", "#a3c3ec"], "titleDirection": "vertical",
+    "header": "titlebar", "fields": "line", "scrollbars": "thin", "statusStyle": "taskbar",
+    "taskbarGradient": ["#6a8cb8", "#34527d", "#1f3a60", "#2b4b78"],
+    "sideGradient": ["#e6eef9", "#cddff3"],
+    "brandStyle": "button", "window": "line", "windowBorderWidth": 4, "closeLabel": "x", "brand": ["Start"], "frameless": true, "navInStart": true
+  },
+  "cards": { "opacity": 1, "gameOpacity": 1 },
+  "layout": { "sidebar": "left", "sidebarWidth": 200, "place": { "brand": "bottom-left", "level": "bottom-right", "import": "header-below", "update": "header-below" } },
+  "font": { "family": ["Segoe UI", "Open Sans", "DejaVu Sans", "SansSerif"], "scale": 0.97, "bold": false },
+  "motion": { "pages": "fade", "pageMs": 150 },
+  "assets": { "cursors": {"default": "assets/cursors/default.png", "hand": "assets/cursors/hand.png", "text": "assets/cursors/text.png", "move": "assets/cursors/move.png", "wait": "assets/cursors/wait.png", "resizeH": "assets/cursors/resizeH.png", "resizeV": "assets/cursors/resizeV.png", "resizeDiagDown": "assets/cursors/resizeDiagDown.png", "resizeDiagUp": "assets/cursors/resizeDiagUp.png"}, "cursorHotspots": {"default": [2, 2], "hand": [11, 3], "text": [16, 16], "move": [16, 16], "wait": [16, 16], "resizeH": [16, 16], "resizeV": [16, 16], "resizeDiagDown": [16, 16], "resizeDiagUp": [16, 16]}, "startIcon": "assets/start.png", "navIcons": {"profile":"assets/nav/profile.png","extras":"assets/nav/extras.png","levels":"assets/nav/levels.png","stats":"assets/nav/stats.png","library":"assets/nav/library.png","other":"assets/nav/other.png","social":"assets/nav/social.png","settings":"assets/nav/settings.png"} }
+}

@@ -1,0 +1,120 @@
+{
+  "format": 1,
+  "id": "catppuccin-latte",
+  "name": "Catppuccin - Latte",
+  "author": "Catppuccin",
+  "version": "3.0",
+  "description": "Catppuccin Latte with compact spacing, pill navigation, soft lavender gradients, custom cursors and subtle motion.",
+  "base": "light",
+  "colors": {
+    "bg": "#eff1f5",
+    "side": "#e6e9ef",
+    "card": "#ccd0da",
+    "text": "#4c4f69",
+    "muted": "#5c5f77",
+    "line": "#acb0be",
+    "border": "#7287fd",
+    "chip": "#bcc0cc",
+    "onChip": "#4c4f69",
+    "track": "#bcc0cc",
+    "accent": "#7287fd",
+    "onAccent": "#11111b",
+    "good": "#40a02b",
+    "bad": "#d20f39",
+    "warn": "#df8e1d",
+    "hover": "#1e66f5",
+    "selection": "#7287fd",
+    "onSelection": "#eff1f5",
+    "buttonBorder": "#9ca0b0",
+    "accentLocked": true,
+    "status": {
+      "BACKLOG": "#9ca0b0",
+      "ACTIVE": "#1e66f5",
+      "IDLE": "#fe640b",
+      "COMPLETED": "#40a02b"
+    }
+  },
+  "shape": {
+    "radius": 3,
+    "frame": "round",
+    "borderWidth": 1,
+    "shadow": { "x": 0, "y": 2, "color": "#bcc0cc" },
+    "buttons": "gradient",
+    "nav": "pill",
+    "bars": "round",
+    "sideGradient": ["#ffffff", "#e6e9ef", "#d5dae7"],
+    "sideFrame": "none",
+    "scrollbars": "thin",
+    "navDividers": false
+  },
+  "font": {
+    "family": ["Inter", "Roboto", "Segoe UI", "Tahoma"],
+    "scale": 0.9,
+    "case": "none",
+    "tracking": 0,
+    "bold": true,
+    "caret": "line",
+    "caretBlink": 530
+  },
+  "ring": {
+    "style": "round",
+    "size": 88,
+    "thickness": 11
+  },
+  "layout": {
+    "sidebar": "left",
+    "sidebarWidth": 184,
+    "header": "top",
+    "statusBar": "bottom",
+    "gap": 2
+  },
+  "motion": {
+    "pages": "fade",
+    "pageMs": 180,
+    "startup": "",
+    "splash": true,
+    "scroll": true,
+    "intro": true,
+    "confetti": true,
+    "effects": true,
+    "hover": true
+  },
+  "assets": {
+    "cursors": {
+      "default": "assets/cursors/default.png",
+      "hand": "assets/cursors/hand.png",
+      "text": "assets/cursors/text.png",
+      "move": "assets/cursors/move.png",
+      "wait": [
+        "assets/cursors/wait0.png",
+        "assets/cursors/wait1.png",
+        "assets/cursors/wait2.png",
+        "assets/cursors/wait3.png",
+        "assets/cursors/wait4.png",
+        "assets/cursors/wait5.png",
+        "assets/cursors/wait6.png",
+        "assets/cursors/wait7.png",
+        "assets/cursors/wait8.png",
+        "assets/cursors/wait9.png",
+        "assets/cursors/wait10.png",
+        "assets/cursors/wait11.png"
+      ],
+      "resizeH": "assets/cursors/resizeH.png",
+      "resizeV": "assets/cursors/resizeV.png",
+      "resizeDiagDown": "assets/cursors/resizeDiagDown.png",
+      "resizeDiagUp": "assets/cursors/resizeDiagUp.png"
+    },
+    "cursorHotspots": {
+      "default": [2, 2],
+      "hand": [13, 7],
+      "text": [15, 15],
+      "move": [15, 15],
+      "wait": [15, 15],
+      "resizeH": [15, 15],
+      "resizeV": [15, 15],
+      "resizeDiagDown": [15, 15],
+      "resizeDiagUp": [15, 15]
+    },
+    "cursorFrameMs": { "wait": 60 }
+  }
+}

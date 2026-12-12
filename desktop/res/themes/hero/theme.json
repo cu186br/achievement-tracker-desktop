@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "id": "hero",
+  "name": "Hero's Menu",
+  "author": "Achievement Tracker",
+  "version": "1.0",
+  "description": "An adventure-game pause screen: deep blue panels with gold double frames, cream serif text, a gold selection bar, and pages that turn like the faces of a box when you move through the menu. Made only from colours, shapes and code.",
+  "base": "dark",
+    "ring": {"style":"double","thickness":10,"fill":"accent","glow":true},
+  "colors": {
+    "bg": "#0a1a2c",
+    "side": "#071320",
+    "card": "#123552",
+    "text": "#f5efd6",
+    "muted": "#a8bac8",
+    "line": "#2c5878",
+    "border": "#d9b44a",
+    "chip": "#1b4468",
+    "onChip": "#f5efd6",
+    "track": "#0c2236",
+    "accent": "#e8c14a",
+    "accentLocked": true,
+    "onAccent": "#201600",
+    "good": "#7fe0a0",
+    "bad": "#ff7a6a",
+    "warn": "#e8c14a",
+    "selection": "#e8c14a",
+    "onSelection": "#201600",
+    "tooltip": "#123552",
+    "onTooltip": "#f5efd6",
+    "status": {
+      "BACKLOG": "#ff7a6a",
+      "ACTIVE": "#6fc3ff",
+      "IDLE": "#e8c14a",
+      "COMPLETED": "#7fe0a0"
+    }
+  },
+  "shape": {
+    "radius": 12,
+    "frame": "double",
+    "borderWidth": 2,
+    "buttons": "bevel",
+    "nav": "select",
+    "bars": "round",
+    "titlebar": "plain",
+    "brand": [
+      "ACHIEVEMENT",
+      "TRACKER"
+    ],
+    "brandCursor": false
+  },
+  "cards": {
+    "opacity": 1,
+    "gameOpacity": 1
+  },
+  "layout": {
+    "sidebar": "left",
+    "sidebarWidth": 220
+  },
+  "font": {
+    "family": [
+      "Palatino Linotype",
+      "Book Antiqua",
+      "Georgia",
+      "DejaVu Serif",
+      "Serif"
+    ],
+    "scale": 1.0,
+    "case": "none",
+    "crisp": false,
+    "bold": false,
+    "caret": "line",
+    "caretBlink": 530
+  },
+  "motion": {
+    "pages": "rotate",
+    "pageMs": 200,
+    "startup": "",
+    "intro": true,
+    "confetti": true
+  },
+  "effects": {
+    "vignette": 0.35
+  },
+  "settings": [],
+  "assets": {
+    "cursors": {
+      "default": "assets/cursors/default.png", "hand": "assets/cursors/hand.png", "text": "assets/cursors/text.png", "move": "assets/cursors/move.png",
+      "wait": ["assets/cursors/wait0.png", "assets/cursors/wait1.png", "assets/cursors/wait2.png", "assets/cursors/wait3.png", "assets/cursors/wait4.png", "assets/cursors/wait5.png", "assets/cursors/wait6.png", "assets/cursors/wait7.png"],
+      "resizeH": "assets/cursors/resizeH.png", "resizeV": "assets/cursors/resizeV.png", "resizeDiagDown": "assets/cursors/resizeDiagDown.png", "resizeDiagUp": "assets/cursors/resizeDiagUp.png"
+    },
+    "cursorHotspots": {"default": [3, 3], "hand": [14, 3], "text": [16, 16], "move": [16, 16], "wait": [16, 16], "resizeH": [16, 16], "resizeV": [16, 16], "resizeDiagDown": [16, 16], "resizeDiagUp": [16, 16]},
+    "cursorFrameMs": 90,
+    "cursorTint": "accent"
+  }
+}

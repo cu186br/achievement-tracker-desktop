@@ -1,0 +1,169 @@
+{
+  "format": 1,
+  "id": "cyberpunk",
+  "name": "Cyberpunk",
+  "author": "Achievement Tracker",
+  "version": "1.0",
+  "description": "A neon night city: near-black panels with sharp corners, hot yellow edges, cyan and magenta highlights, upper-case techno type, faint scanlines and a hacking-style boot log. Inspired by cyberpunk games; made only from colours, shapes and code.",
+  "base": "dark",
+    "ring": {"style":"square","thickness":8,"fill":"accent","glow":true},
+  "colors": {
+    "bg": "#3a0610",
+    "side": "#2a040c",
+    "card": "#4a0a16",
+    "text": "#f2f2f7",
+    "muted": "#e0a0aa",
+    "line": "#7a1a2a",
+    "border": "#fcee0a",
+    "chip": "#5c0f1e",
+    "onChip": "#f2f2f7",
+    "track": "#32050d",
+    "accent": "#fcee0a",
+    "accentLocked": true,
+    "onAccent": "#000000",
+    "good": "#00f0ff",
+    "bad": "#ff2a6d",
+    "warn": "#fcee0a",
+    "selection": "#fcee0a",
+    "onSelection": "#000000",
+    "tooltip": "#4a0a16",
+    "onTooltip": "#fcee0a",
+    "status": {
+      "BACKLOG": "#ffffff",
+      "ACTIVE": "#00f0ff",
+      "IDLE": "#fcee0a",
+      "COMPLETED": "#7dff6a"
+    }
+  },
+  "shape": {
+    "radius": 0,
+    "frame": "line",
+    "borderWidth": 1.5,
+    "buttons": "outline",
+    "nav": "marker",
+    "bars": "blocks",
+    "titlebar": "plain",
+    "brand": [
+      "ACHIEVEMENT",
+      "TRACKER"
+    ],
+    "brandCursor": true
+  },
+  "cards": {
+    "opacity": 1,
+    "gameOpacity": 1
+  },
+  "layout": {
+    "sidebar": "left",
+    "sidebarWidth": 220
+  },
+  "font": {
+    "family": [
+      "Bahnschrift",
+      "Rajdhani",
+      "Eurostile",
+      "Segoe UI",
+      "DejaVu Sans Condensed",
+      "DejaVu Sans",
+      "SansSerif"
+    ],
+    "scale": 0.95,
+    "case": "upper",
+    "crisp": false,
+    "bold": true,
+    "caret": "block",
+    "caretBlink": 530
+  },
+  "motion": {
+    "pages": "wipe",
+    "pageMs": 220,
+    "startup": "glitch",
+    "intro": false,
+    "confetti": false
+  },
+  "effects": {
+    "scanlines": 0.07,
+    "scanlineGap": 3,
+    "vignette": 0.4,
+    "flicker": 0.01,
+    "roll": 0.35
+  },
+  "settings": [
+    {
+      "title": "Neon colour",
+      "description": "Pick the neon that edges, buttons and highlights use.",
+      "options": [
+        {
+          "id": "neon",
+          "type": "choice",
+          "label": "Neon",
+          "default": "yellow",
+          "choices": [
+            {
+              "value": "yellow",
+              "label": "Yellow",
+              "swatch": "#fcee0a",
+              "colors": {
+                "accent": "#fcee0a",
+                "border": "#fcee0a",
+                "selection": "#fcee0a",
+                "good": "#00f0ff",
+                "onAccent": "#000000",
+                "onSelection": "#000000"
+              }
+            },
+            {
+              "value": "cyan",
+              "label": "Cyan",
+              "swatch": "#00f0ff",
+              "colors": {
+                "accent": "#00f0ff",
+                "border": "#00f0ff",
+                "selection": "#00f0ff",
+                "good": "#fcee0a",
+                "onAccent": "#000000",
+                "onSelection": "#000000"
+              }
+            },
+            {
+              "value": "magenta",
+              "label": "Magenta",
+              "swatch": "#ff2a6d",
+              "colors": {
+                "accent": "#ff2a6d",
+                "border": "#ff2a6d",
+                "selection": "#ff2a6d",
+                "good": "#00f0ff",
+                "onAccent": "#000000",
+                "onSelection": "#000000"
+              }
+            },
+            {
+              "value": "green",
+              "label": "Green",
+              "swatch": "#7dff6a",
+              "colors": {
+                "accent": "#7dff6a",
+                "border": "#7dff6a",
+                "selection": "#7dff6a",
+                "good": "#ff2a6d",
+                "onAccent": "#000000",
+                "onSelection": "#000000"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "cursors": {
+      "default": "assets/cursors/default.png", "hand": "assets/cursors/hand.png", "text": "assets/cursors/text.png", "move": "assets/cursors/move.png",
+      "wait": ["assets/cursors/wait0.png", "assets/cursors/wait1.png", "assets/cursors/wait2.png", "assets/cursors/wait3.png", "assets/cursors/wait4.png", "assets/cursors/wait5.png", "assets/cursors/wait6.png", "assets/cursors/wait7.png"],
+      "resizeH": "assets/cursors/resizeH.png", "resizeV": "assets/cursors/resizeV.png", "resizeDiagDown": "assets/cursors/resizeDiagDown.png", "resizeDiagUp": "assets/cursors/resizeDiagUp.png"
+    },
+    "cursorHotspots": {"default": [3, 2], "hand": [13, 2], "text": [16, 16], "move": [16, 16], "wait": [16, 16], "resizeH": [16, 16], "resizeV": [16, 16], "resizeDiagDown": [16, 16], "resizeDiagUp": [16, 16]},
+    "cursorFrameMs": 90,
+    "cursorTint": "accent"
+  }
+}

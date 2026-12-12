@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "win95",
+  "name": "Windows 95",
+  "author": "Achievement Tracker",
+  "version": "1.0",
+  "description": "Grey 3D buttons and sunken boxes, a navy title bar, classic scroll bars and a taskbar with a Start button. Original pixel icons.",
+  "base": "light",
+  "ring": {"style":"square","thickness":12,"fill":"accent","track":"#808080"},
+  "colors": {
+    "bg": "#c0c0c0", "side": "#c0c0c0", "card": "#c0c0c0", "text": "#000000", "muted": "#404040", "line": "#808080",
+    "border": "#808080", "chip": "#c0c0c0", "onChip": "#000000", "track": "#c0c0c0",
+    "accent": "#000080", "accentLocked": true, "onAccent": "#ffffff",
+    "good": "#008000", "bad": "#c00000", "warn": "#808000",
+    "field": "#ffffff", "onField": "#000000", "tick": "#000000",
+    "selection": "#000080", "onSelection": "#ffffff", "onTitle": "#ffffff",
+    "tooltip": "#ffffe1", "onTooltip": "#000000",
+    "taskbar": "#c0c0c0", "brandFill": "#c0c0c0", "onBrand": "#000000",
+    "bevel": ["#ffffff", "#dfdfdf", "#808080", "#000000"],
+    "status": {"BACKLOG": "#c00000", "ACTIVE": "#008000", "IDLE": "#808000", "COMPLETED": "#000080"}
+  },
+  "shape": {
+    "radius": 0, "frame": "win95", "borderWidth": 2, "buttons": "win95", "nav": "select", "bars": "blocks",
+    "titlebar": "gradient", "titleGradient": ["#000080", "#1084d0"], "titleDirection": "horizontal",
+    "header": "titlebar", "fields": "sunken", "scrollbars": "classic", "statusStyle": "taskbar",
+    "brandStyle": "button", "window": "raised", "closeLabel": "X", "brand": ["Start"],
+    "cardFrameStyle": "sunken", "frameless": true, "navInStart": true
+  },
+  "cards": { "opacity": 1, "gameOpacity": 1 },
+  "layout": {
+    "sidebar": "left", "sidebarWidth": 190,
+    "place": { "brand": "bottom-left", "level": "bottom-right", "import": "header-below", "update": "header-below" }
+  },
+  "font": { "family": ["Tahoma", "MS Sans Serif", "Microsoft Sans Serif", "DejaVu Sans", "SansSerif"], "scale": 0.92, "crisp": true, "bold": false },
+  "motion": { "pages": "none", "splash": false, "intro": false, "scroll": false, "confetti": false, "hover": false },
+  "assets": { "cursors": {"default": "assets/cursors/default.png", "hand": "assets/cursors/hand.png", "text": "assets/cursors/text.png", "move": "assets/cursors/move.png", "wait": "assets/cursors/wait.png", "resizeH": "assets/cursors/resizeH.png", "resizeV": "assets/cursors/resizeV.png", "resizeDiagDown": "assets/cursors/resizeDiagDown.png", "resizeDiagUp": "assets/cursors/resizeDiagUp.png"}, "cursorHotspots": {"default": [2, 2], "hand": [11, 3], "text": [16, 16], "move": [16, 16], "wait": [16, 16], "resizeH": [16, 16], "resizeV": [16, 16], "resizeDiagDown": [16, 16], "resizeDiagUp": [16, 16]}, "startIcon": "assets/start.png", "navIcons": {"profile":"assets/nav/profile.png","extras":"assets/nav/extras.png","levels":"assets/nav/levels.png","stats":"assets/nav/stats.png","library":"assets/nav/library.png","other":"assets/nav/other.png","social":"assets/nav/social.png","settings":"assets/nav/settings.png"} }
+}

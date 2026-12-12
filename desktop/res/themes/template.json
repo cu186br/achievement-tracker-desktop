@@ -1,0 +1,64 @@
+{
+  "_help": "Every key is optional: leave a line out to keep the built-in look. Keys starting with _ are ignored. Full guide: docs/THEMES.md",
+  "format": 1,
+  "id": "my-theme",
+  "name": "My theme",
+  "author": "",
+  "version": "1.0",
+  "description": "",
+  "base": "dark",
+  "colors": {
+    "bg": "#0f1419", "side": "#0b0f13", "card": "#18202a", "text": "#e6edf3", "muted": "#9aa7b4",
+    "line": "#243040", "border": "#243040", "chip": "#33404f", "onChip": "#e6edf3", "track": "#2a3644",
+    "accent": "#4cc9b0", "accentLocked": false, "onAccent": "#0b1117",
+    "good": "#2e9e5b", "bad": "#ff5d73", "warn": "#ffd54a",
+    "status": { "BACKLOG": "#f4cccc", "ACTIVE": "#d9ead3", "IDLE": "#ffe599", "COMPLETED": "#d9d2e9" }
+  },
+  "shape": {
+    "radius": 1,
+    "frame": "round",
+    "borderWidth": 1,
+    "shadow": { "x": 0, "y": 0, "color": "#000000" },
+    "buttons": "flat",
+    "buttonFormat": "%s",
+    "nav": "pill",
+    "bars": "round",
+    "titlebar": "plain",
+    "frameless": false,
+    "_classic": "Optional: header titlebar, fields sunken, scrollbars classic, statusStyle taskbar, brandStyle button, window raised, sideFrame, titleGradient [..]. See docs/THEMES.md.",
+    "brand": ["Achievement", "Tracker"]
+  },
+  "font": {
+    "family": ["Segoe UI", "Inter", "SansSerif"],
+    "file": "",
+    "scale": 1,
+    "case": "none",
+    "tracking": 0,
+    "crisp": false,
+    "bold": true,
+    "caret": "line",
+    "caretBlink": 530
+  },
+  "cards": { "opacity": 1, "gameOpacity": 1 },
+  "layout": {
+    "sidebar": "left", "sidebarWidth": 0, "header": "top", "statusBar": "bottom", "gap": 0,
+    "place": {
+      "_help": "part: a region name, or { \"in\": region, \"order\": number }. Parts: title search-label search filter import update more tabs brand nav level status chips app-update. Regions: header-left header-center header-right header-below sidebar-top sidebar-bottom bottom-left bottom-center bottom-right hidden",
+      "update": { "in": "header-right", "order": 50 }
+    }
+  },
+  "motion": { "pages": "fade", "pageMs": 0, "splash": true, "scroll": true, "intro": true, "confetti": true, "effects": true, "hover": true },
+  "effects": { "scanlines": 0, "scanlineGap": 2, "vignette": 0, "flicker": 0 },
+  "assets": {
+    "background": "", "backgroundMode": "cover", "backgroundAlpha": 1,
+    "sidebar": "",
+    "cardBackground": "", "cardBackgroundMode": "cover", "cardBackgroundAlpha": 1,
+    "cardFallback": "", "cardFrame": "", "cardFrameSlice": 16,
+    "logo": "", "navIcons": { "profile": "", "extras": "", "levels": "", "stats": "", "library": "", "other": "", "social": "", "settings": "" },
+    "titleIcons": { "0": "", "1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "7": "", "8": "", "9": "" },
+    "overlay": "", "overlayMode": "tile", "overlayAlpha": 1,
+    "cursors": { "default": "", "hand": "", "text": "", "move": "", "wait": "" }, "cursorHotspots": { "default": [0, 0], "hand": [0, 0] },
+    "sounds": { "ping": "", "finish": "", "level": "", "prestige": "" }
+  },
+  "_settings": "Optional cards in Settings > Appearance: [{\"title\":\"My card\",\"options\":[{\"id\":\"tint\",\"type\":\"choice\",\"label\":\"Tint\",\"default\":\"a\",\"choices\":[{\"value\":\"a\",\"label\":\"A\",\"swatch\":\"#ffffff\",\"colors\":{}}]}]}] - rename to settings to use. See docs/THEMES.md"
+}

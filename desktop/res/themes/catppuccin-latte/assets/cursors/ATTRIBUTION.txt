@@ -1,0 +1,8 @@
+﻿Catppuccin Cursors â€” latte / lavender
+Source : https://github.com/catppuccin/cursors (v2.0.0)
+License: GNU GPL v2.0 (see LICENSE in this folder)
+Based on Volantes Cursors by varlesh.
+
+These PNGs are the 32px raster variants extracted verbatim from the official
+Xcursor release, with the declared hotspots preserved for the Achievement
+Tracker renderer. See AUTHORS for the upstream credits.

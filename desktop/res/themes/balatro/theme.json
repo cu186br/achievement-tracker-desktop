@@ -1,0 +1,134 @@
+{
+  "format": 1,
+  "id": "balatro",
+  "name": "Card Table",
+  "author": "Achievement Tracker",
+  "version": "1.0",
+  "description": "A slowly swirling red and blue table behind chunky dark-edged panels like playing cards, with suit-shaped menu icons, poker-chip level emblems and a spinner that deals the four suits.",
+  "base": "dark",
+  "ring": {"style":"chip","thickness":9,"fill":"#ffb000","track":"#2f6fb0"},
+  "colors": {
+    "bg": "#141a20",
+    "side": "#10151a",
+    "card": "#2a3338",
+    "text": "#ffffff",
+    "muted": "#a9b8c4",
+    "line": "#44525c",
+    "border": "#181c22",
+    "chip": "#3a4750",
+    "track": "#1a2127",
+    "accent": "#ff4c40",
+    "accentLocked": true,
+    "onAccent": "#ffffff"
+  },
+  "shape": {
+    "radius": 1.5,
+    "frame": "line",
+    "borderWidth": 3,
+    "nav": "pill"
+  },
+  "cards": {
+    "opacity": 0.82,
+    "gameOpacity": 0.97
+  },
+  "motion": { "startup": "cards" },
+  "effects": {
+    "vignette": 0.15
+  },
+  "font": {
+    "bold": true
+  },
+  "assets": {
+    "background": "assets/balatro.png",
+    "backgroundMode": "cover",
+    "cardFallback": "assets/no-picture.png",
+    "cardFrame": "assets/card-frame.png",
+    "cardFrameSlice": 14,
+    "logo": "assets/logo.png",
+    "cursors": {
+      "default": "assets/cursors/default.png",
+      "hand": "assets/cursors/hand.png",
+      "text": "assets/cursors/text.png",
+      "move": "assets/cursors/move.png",
+      "resizeH": "assets/cursors/resizeH.png",
+      "resizeV": "assets/cursors/resizeV.png",
+      "resizeDiagDown": "assets/cursors/resizeDiagDown.png",
+      "resizeDiagUp": "assets/cursors/resizeDiagUp.png",
+      "wait": [
+        "assets/cursors/wait0.png",
+        "assets/cursors/wait1.png",
+        "assets/cursors/wait2.png",
+        "assets/cursors/wait3.png"
+      ]
+    },
+    "cursorHotspots": {
+      "default": [
+        2,
+        2
+      ],
+      "hand": [
+        24,
+        10
+      ],
+      "text": [
+        12,
+        12
+      ],
+      "move": [
+        12,
+        12
+      ],
+      "wait": [
+        12,
+        12
+      ],
+      "resizeH": [
+        12,
+        12
+      ],
+      "resizeV": [
+        12,
+        12
+      ],
+      "resizeDiagDown": [
+        12,
+        12
+      ],
+      "resizeDiagUp": [
+        12,
+        12
+      ]
+    },
+    "cursorFrameMs": {
+      "wait": 220
+    },
+    "navIcons": {
+      "profile": "assets/nav/profile.png",
+      "extras": "assets/nav/extras.png",
+      "levels": "assets/nav/levels.png",
+      "stats": "assets/nav/stats.png",
+      "library": "assets/nav/library.png",
+      "other": "assets/nav/other.png",
+      "social": "assets/nav/social.png",
+      "settings": "assets/nav/settings.png"
+    },
+    "titleIcons": {
+      "0": "assets/titles/0.png",
+      "1": "assets/titles/1.png",
+      "2": "assets/titles/2.png",
+      "3": "assets/titles/3.png",
+      "4": "assets/titles/4.png",
+      "5": "assets/titles/5.png",
+      "6": "assets/titles/6.png",
+      "7": "assets/titles/7.png",
+      "8": "assets/titles/8.png",
+      "9": "assets/titles/9.png"
+    },
+    "sounds": {
+      "ping": "assets/sounds/ping.wav",
+      "finish": "assets/sounds/finish.wav",
+      "level": "assets/sounds/level.wav",
+      "prestige": "assets/sounds/prestige.wav"
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "terminal",
+  "name": "Terminal",
+  "author": "Achievement Tracker",
+  "version": "1.0",
+  "description": "Green text on black in a monospace font, a shell prompt for a name, square [ bracketed ] buttons, block progress bars, a blinking block cursor and faint scanlines.",
+  "base": "dark",
+    "ring": {"style":"ticks","thickness":10,"segments":32,"fill":"text"},
+  "colors": {
+    "bg": "#0a0f0a",
+    "side": "#070b07",
+    "card": "#0d140d",
+    "text": "#33ff66",
+    "muted": "#1fa844",
+    "line": "#145c26",
+    "border": "#1fa844",
+    "chip": "#123d1d",
+    "onChip": "#33ff66",
+    "track": "#0f1f12",
+    "accent": "#ffb000",
+    "accentLocked": true,
+    "onAccent": "#000000",
+    "good": "#33ff66",
+    "bad": "#ff5050",
+    "warn": "#ffb000",
+    "selection": "#33ff66",
+    "onSelection": "#000000",
+    "tooltip": "#0d140d",
+    "onTooltip": "#33ff66",
+    "status": {
+      "BACKLOG": "#ff5050",
+      "ACTIVE": "#33ff66",
+      "IDLE": "#ffb000",
+      "COMPLETED": "#5fd7ff"
+    }
+  },
+  "shape": {
+    "radius": 0,
+    "frame": "line",
+    "borderWidth": 1,
+    "buttons": "text",
+    "buttonFormat": "[ %s ]",
+    "nav": "marker",
+    "bars": "blocks",
+    "titlebar": "plain",
+    "brand": [
+      "user@tracker:~$"
+    ],
+    "brandCursor": true
+  },
+  "cards": {
+    "opacity": 1,
+    "gameOpacity": 1
+  },
+  "layout": {
+    "sidebar": "left",
+    "sidebarWidth": 210
+  },
+  "font": {
+    "family": [
+      "JetBrains Mono",
+      "Cascadia Mono",
+      "Consolas",
+      "DejaVu Sans Mono",
+      "Courier New",
+      "Monospaced"
+    ],
+    "scale": 0.88,
+    "case": "none",
+    "crisp": true,
+    "bold": false,
+    "caret": "block",
+    "caretBlink": 530
+  },
+  "motion": {
+    "pages": "wipe",
+    "pageMs": 260,
+    "startup": "boot",
+    "intro": false,
+    "confetti": false
+  },
+  "effects": {
+    "scanlines": 0.08,
+    "scanlineGap": 3,
+    "vignette": 0.3,
+    "flicker": 0.012,
+    "roll": 0.5
+  },
+  "settings": [
+    {
+      "title": "Terminal colour",
+      "description": "Pick the colour of the text, like the phosphor of an old monitor, or choose your own.",
+      "options": [
+        {
+          "id": "phosphor",
+          "type": "choice",
+          "label": "Colour",
+          "default": "green",
+          "choices": [
+            {
+              "value": "green",
+              "label": "Green",
+              "swatch": "#33ff66",
+              "colors": {
+                "text": "#33ff66",
+                "muted": "#1fa844",
+                "line": "#145c26",
+                "border": "#1fa844",
+                "chip": "#123d1d",
+                "onChip": "#33ff66",
+                "track": "#0f1f12",
+                "selection": "#33ff66",
+                "onTooltip": "#33ff66",
+                "tooltip": "#0d140d",
+                "accent": "#ffb000",
+                "bg": "#0a0f0a",
+                "side": "#070b07",
+                "card": "#0d140d",
+                "good": "#33ff66"
+              }
+            },
+            {
+              "value": "amber",
+              "label": "Amber",
+              "swatch": "#ffb000",
+              "colors": {
+                "text": "#ffb000",
+                "muted": "#b37b00",
+                "line": "#664600",
+                "border": "#b37b00",
+                "chip": "#3d2b00",
+                "onChip": "#ffb000",
+                "track": "#1f1700",
+                "selection": "#ffb000",
+                "onTooltip": "#ffb000",
+                "tooltip": "#151008",
+                "accent": "#5fd7ff",
+                "bg": "#0f0b05",
+                "side": "#0b0803",
+                "card": "#151008",
+                "good": "#ffb000"
+              }
+            },
+            {
+              "value": "cyan",
+              "label": "Cyan",
+              "swatch": "#4de1ff",
+              "colors": {
+                "text": "#4de1ff",
+                "muted": "#2b9fbb",
+                "line": "#135566",
+                "border": "#2b9fbb",
+                "chip": "#0f3340",
+                "onChip": "#4de1ff",
+                "track": "#0b1f26",
+                "selection": "#4de1ff",
+                "onTooltip": "#4de1ff",
+                "tooltip": "#0a1519",
+                "accent": "#ffb000",
+                "bg": "#060d10",
+                "side": "#040a0c",
+                "card": "#0a1519",
+                "good": "#4de1ff"
+              }
+            },
+            {
+              "value": "magenta",
+              "label": "Magenta",
+              "swatch": "#ff6ad5",
+              "colors": {
+                "text": "#ff6ad5",
+                "muted": "#b8449a",
+                "line": "#5c1f4d",
+                "border": "#b8449a",
+                "chip": "#3d1433",
+                "onChip": "#ff6ad5",
+                "track": "#1f0c19",
+                "selection": "#ff6ad5",
+                "onTooltip": "#ff6ad5",
+                "tooltip": "#160b13",
+                "accent": "#33ff66",
+                "bg": "#0e060c",
+                "side": "#0a040a",
+                "card": "#160b13",
+                "good": "#ff6ad5"
+              }
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "swatch": "#e6e6e6",
+              "colors": {
+                "text": "#e6e6e6",
+                "muted": "#9a9a9a",
+                "line": "#444444",
+                "border": "#9a9a9a",
+                "chip": "#262626",
+                "onChip": "#e6e6e6",
+                "track": "#181818",
+                "selection": "#e6e6e6",
+                "onTooltip": "#e6e6e6",
+                "tooltip": "#121212",
+                "accent": "#33ff66",
+                "bg": "#0c0c0c",
+                "side": "#080808",
+                "card": "#121212",
+                "good": "#e6e6e6"
+              }
+            }
+          ]
+        },
+        {
+          "id": "custom",
+          "type": "color",
+          "label": "Or your own colour",
+          "default": "",
+          "sets": [
+            "text",
+            "onChip",
+            "selection",
+            "onTooltip",
+            "good"
+          ],
+          "derive": {
+            "muted": 0.35,
+            "border": 0.35,
+            "line": 0.7,
+            "chip": 0.8,
+            "track": 0.88
+          }
+        }
+      ]
+    }
+  ],
+  "assets": { "cursors": {"default": "assets/cursors/default.png", "hand": "assets/cursors/hand.png", "text": "assets/cursors/text.png", "move": "assets/cursors/move.png", "wait": "assets/cursors/wait.png", "resizeH": "assets/cursors/resizeH.png", "resizeV": "assets/cursors/resizeV.png", "resizeDiagDown": "assets/cursors/resizeDiagDown.png", "resizeDiagUp": "assets/cursors/resizeDiagUp.png"}, "cursorHotspots": {"default": [0, 0], "hand": [9, 1], "text": [7, 16], "move": [16, 16], "wait": [16, 16], "resizeH": [16, 16], "resizeV": [16, 16], "resizeDiagDown": [16, 16], "resizeDiagUp": [16, 16]}, "cursorTint": "text" }
+}

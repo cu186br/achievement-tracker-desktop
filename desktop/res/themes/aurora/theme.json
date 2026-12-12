@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "aurora",
+  "name": "Aurora Glass",
+  "author": "Achievement Tracker",
+  "version": "1.0",
+  "description": "A night-sky picture behind frosted, see-through panels, glowing game-card frames, menu icons and a logo. Shows the picture and transparency keys.",
+  "base": "dark",
+  "ring": {"style":"gauge","thickness":9,"fill":"accent","glow":true},
+  "colors": {
+    "bg": "#080c1c",
+    "side": "#0a0f20",
+    "card": "#111a36",
+    "text": "#eaf2ff",
+    "muted": "#9fb0d0",
+    "line": "#2a3a66",
+    "border": "#3b5088",
+    "chip": "#26365f",
+    "track": "#1a2548",
+    "accent": "#5eead4",
+    "accentLocked": true,
+    "onAccent": "#06121a"
+  },
+  "shape": { "radius": 1.4, "frame": "line", "borderWidth": 1, "nav": "pill" },
+  "cards": { "opacity": 0.58, "gameOpacity": 0.94 },
+  "effects": { "vignette": 0.25 },
+  "assets": { "cursors": {"default": "assets/cursors/default.png", "hand": "assets/cursors/hand.png", "text": "assets/cursors/text.png", "move": "assets/cursors/move.png", "wait": "assets/cursors/wait.png", "resizeH": "assets/cursors/resizeH.png", "resizeV": "assets/cursors/resizeV.png", "resizeDiagDown": "assets/cursors/resizeDiagDown.png", "resizeDiagUp": "assets/cursors/resizeDiagUp.png"}, "cursorHotspots": {"default": [2, 2], "hand": [9, 2], "text": [13, 13], "move": [13, 13], "wait": [13, 13], "resizeH": [13, 13], "resizeV": [13, 13], "resizeDiagDown": [13, 13], "resizeDiagUp": [13, 13]},
+    "background": "assets/aurora.png",
+    "backgroundMode": "cover",
+    "cardBackground": "assets/frost.png",
+    "cardBackgroundMode": "tile",
+    "cardBackgroundAlpha": 1,
+    "cardFallback": "assets/no-picture.png",
+    "cardFrame": "assets/card-frame.png",
+    "cardFrameSlice": 16,
+    "logo": "assets/logo.png",
+    "navIcons": {
+      "profile": "assets/nav/profile.png", "extras": "assets/nav/extras.png", "levels": "assets/nav/levels.png", "stats": "assets/nav/stats.png",
+      "library": "assets/nav/library.png", "other": "assets/nav/other.png", "social": "assets/nav/social.png", "settings": "assets/nav/settings.png"
+    }
+  }
+}

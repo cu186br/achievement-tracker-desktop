@@ -1,0 +1,135 @@
+{
+  "format": 1,
+  "id": "summit",
+  "name": "Summit",
+  "author": "Achievement Tracker",
+  "version": "1.0",
+  "description": "A pixel-art mountain at dusk behind sharp-cornered, mostly see-through panels, with a strawberry-pink accent and a marker beside the menu page you are on.",
+  "base": "dark",
+  "ring": {"style":"ticks","thickness":8,"segments":30,"fill":"accent"},
+  "colors": {
+    "bg": "#140f2c",
+    "side": "#120d28",
+    "card": "#231a45",
+    "text": "#fbeff4",
+    "muted": "#b9a6d4",
+    "line": "#4a3a7c",
+    "border": "#6b57a8",
+    "chip": "#35286a",
+    "track": "#2a1f55",
+    "accent": "#ff6f91",
+    "accentLocked": true,
+    "onAccent": "#2a0f22"
+  },
+  "shape": {
+    "radius": 0,
+    "frame": "line",
+    "borderWidth": 2,
+    "nav": "marker"
+  },
+  "cards": {
+    "opacity": 0.62,
+    "gameOpacity": 0.95
+  },
+  "motion": { "startup": "summit" },
+  "effects": {
+    "vignette": 0.2
+  },
+  "assets": {
+    "background": "assets/summit.png",
+    "backgroundMode": "cover",
+    "cursors": {
+      "default": "assets/cursors/default.png",
+      "hand": "assets/cursors/hand.png",
+      "text": "assets/cursors/text.png",
+      "move": "assets/cursors/move.png",
+      "resizeH": "assets/cursors/resizeH.png",
+      "resizeV": "assets/cursors/resizeV.png",
+      "resizeDiagDown": "assets/cursors/resizeDiagDown.png",
+      "resizeDiagUp": "assets/cursors/resizeDiagUp.png",
+      "wait": [
+        "assets/cursors/wait0.png",
+        "assets/cursors/wait1.png",
+        "assets/cursors/wait2.png",
+        "assets/cursors/wait3.png",
+        "assets/cursors/wait4.png",
+        "assets/cursors/wait5.png",
+        "assets/cursors/wait6.png",
+        "assets/cursors/wait7.png"
+      ]
+    },
+    "cursorHotspots": {
+      "default": [
+        2,
+        2
+      ],
+      "hand": [
+        24,
+        10
+      ],
+      "text": [
+        12,
+        12
+      ],
+      "move": [
+        12,
+        12
+      ],
+      "wait": [
+        12,
+        12
+      ],
+      "resizeH": [
+        12,
+        12
+      ],
+      "resizeV": [
+        12,
+        12
+      ],
+      "resizeDiagDown": [
+        12,
+        12
+      ],
+      "resizeDiagUp": [
+        12,
+        12
+      ]
+    },
+    "cursorFrameMs": {
+      "wait": 90
+    },
+    "cardFallback": "assets/no-picture.png",
+    "cardFrame": "assets/card-frame.png",
+    "cardFrameSlice": 14,
+    "logo": "assets/logo.png",
+    "navIcons": {
+      "profile": "assets/nav/profile.png",
+      "extras": "assets/nav/extras.png",
+      "levels": "assets/nav/levels.png",
+      "stats": "assets/nav/stats.png",
+      "library": "assets/nav/library.png",
+      "other": "assets/nav/other.png",
+      "social": "assets/nav/social.png",
+      "settings": "assets/nav/settings.png"
+    },
+    "titleIcons": {
+      "0": "assets/titles/0.png",
+      "1": "assets/titles/1.png",
+      "2": "assets/titles/2.png",
+      "3": "assets/titles/3.png",
+      "4": "assets/titles/4.png",
+      "5": "assets/titles/5.png",
+      "6": "assets/titles/6.png",
+      "7": "assets/titles/7.png",
+      "8": "assets/titles/8.png",
+      "9": "assets/titles/9.png"
+    },
+    "sounds": {
+      "ping": "assets/sounds/ping.wav",
+      "finish": "assets/sounds/finish.wav",
+      "level": "assets/sounds/level.wav",
+      "prestige": "assets/sounds/prestige.wav"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "id": "radial",
+  "name": "Radial Menu",
+  "author": "Achievement Tracker",
+  "version": "1.0",
+  "description": "The normal dark look with a half-circle menu in the bottom bar. Click it to fan out a round button for every page; point at one to read its name.",
+  "base": "dark",
+  "layout": { "sidebar": "radial" }
+}

@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "id": "dos-menu",
+  "name": "DOS Menu Bar",
+  "author": "Achievement Tracker",
+  "version": "1.0",
+  "description": "The DOS look with a menu bar along the top (like EDIT.COM) and the search, filter and import buttons moved around. Shows what the layout keys can do.",
+  "base": "dark",
+    "ring": {"style":"square","thickness":14,"fill":"accent","track":"#000070"},
+  "colors": {
+    "bg": "#0000aa",
+    "side": "#000000",
+    "card": "#0000aa",
+    "text": "#ffffff",
+    "muted": "#aaaaaa",
+    "line": "#5555ff",
+    "border": "#ffffff",
+    "chip": "#aaaaaa",
+    "onChip": "#000000",
+    "track": "#000055",
+    "accent": "#ffff55",
+    "accentLocked": true,
+    "onAccent": "#000000",
+    "good": "#55ff55",
+    "bad": "#ff5555",
+    "warn": "#ffff55",
+    "status": {
+      "BACKLOG": "#ff5555",
+      "ACTIVE": "#55ff55",
+      "IDLE": "#ffff55",
+      "COMPLETED": "#ff55ff"
+    }
+  },
+  "shape": {
+    "radius": 0,
+    "frame": "double",
+    "borderWidth": 1,
+    "shadow": {
+      "x": 8,
+      "y": 8,
+      "color": "#000000"
+    },
+    "buttons": "shadow",
+    "buttonFormat": "< %s >",
+    "nav": "invert", "navDividers": true,
+    "bars": "blocks",
+    "titlebar": "bar",
+    "brandCursor": true,
+    "brand": [
+      "TRACKER"
+    ]
+  },
+  "font": {
+    "family": [
+      "Perfect DOS VGA 437",
+      "Px437 IBM VGA 8x16",
+      "Consolas",
+      "Lucida Console",
+      "DejaVu Sans Mono",
+      "Courier New",
+      "Monospaced"
+    ],
+    "scale": 0.88,
+    "case": "upper",
+    "caret": "block",
+    "caretBlink": 500
+  },
+  "motion": {
+    "pages": "wipe",
+    "pageMs": 280,
+    "splash": false,
+    "startup": "boot",
+    "bootBeep": true,
+    "bootLines": ["ACHIEVEMENT TRACKER SYSTEM  V{ver}", "(C) YOU 2026. ALL RIGHTS RESERVED.", "", "MEMORY TEST: 640K OK", "EXTENDED MEMORY: 15360K OK", "DETECTING DRIVES .......... C: OK", "LOADING GAMES ............. OK", "SYNCING ACHIEVEMENTS ...... OK", "", "STARTING DOS...", "C:\\>TRACKER.EXE"],
+    "scroll": false
+  },
+  "effects": {
+    "scanlines": 0.14,
+    "scanlineGap": 3,
+    "vignette": 0.35,
+    "flicker": 0.012, "roll": 0.4
+  },
+  "assets": { "cursors": {"default": "assets/cursors/default.png", "hand": "assets/cursors/hand.png", "text": "assets/cursors/text.png", "move": "assets/cursors/move.png", "wait": "assets/cursors/wait.png", "resizeH": "assets/cursors/resizeH.png", "resizeV": "assets/cursors/resizeV.png", "resizeDiagDown": "assets/cursors/resizeDiagDown.png", "resizeDiagUp": "assets/cursors/resizeDiagUp.png"}, "cursorHotspots": {"default": [2, 2], "hand": [11, 3], "text": [16, 16], "move": [16, 16], "wait": [16, 16], "resizeH": [16, 16], "resizeV": [16, 16], "resizeDiagDown": [16, 16], "resizeDiagUp": [16, 16]},
+    "sounds": {
+      "ping": "assets/ping.wav",
+      "finish": "assets/finish.wav",
+      "level": "assets/level.wav"
+    }
+  },
+  "layout": {
+    "sidebar": "top",
+    "header": "top",
+    "statusBar": "bottom",
+    "gap": 10,
+    "place": {
+      "search-label": "hidden",
+      "import": "header-left",
+      "filter": {
+        "in": "header-center",
+        "order": 1
+      },
+      "search": {
+        "in": "header-center",
+        "order": 2
+      },
+      "level": "bottom-left"
+    }
+  }
+}
