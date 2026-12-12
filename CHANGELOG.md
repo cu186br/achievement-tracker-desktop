@@ -1126,3 +1126,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.72.0
 - **Played hours you set yourself.** A Family Sharing game (which Steam does not count for you) and any RetroAchievements game (the site keeps no play time) can now be given the hours you already played. Right-click the game and choose **Set played hours...**, or use the button in the game's window. You can type 12, 12.5, 12h 30m or 12:30, and 0 clears it. The hours show on the game and count in the Hours played total.
 - **Pointer flicker, second part.** With a theme that has its own mouse pointers (Terminal, Cyberpunk), Windows could still flick between the arrow and the hand over a button because the window and the button disagreed about the pointer. The window now always uses the same pointer as the thing under the mouse.
+
+### 1.72.1
+- **Play in Steam gets out of the way.** Starting a game from Achievement Tracker now closes the game's window if it is open and minimises the program, so the game has the screen.

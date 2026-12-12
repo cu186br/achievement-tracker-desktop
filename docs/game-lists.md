@@ -37,6 +37,7 @@ Double-click a card (or choose **Open details**) for the game window: banner, st
 |---|---|
 | Open details | The game window above. |
 | Open Steam / RetroAchievements page | Steam games open in the Steam app when it is found. |
+| Play in Steam | Starts the game through Steam. The game's window is closed and Achievement Tracker is minimised so the game has the screen (the same from the **Play in Steam** button in the game's window). |
 | Copy name / Copy app id | To the clipboard. |
 | Add to favourites | The heart; also on the Favourites tab. |
 | Pin to the top | Keeps the game first in the list whatever the sort. |
