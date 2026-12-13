@@ -35,7 +35,7 @@ public final class Badges {
 
     private static String full(long v) { return String.format(java.util.Locale.US, "%,d", v); }
 
-    /** One badge for each goal on a ladder; the ladders are the same ones the Google Sheet and the Overview use. */
+    /** One badge for each goal on a ladder; the ladders are the same ones the Overview uses. */
     private static void ladder(List<Badge> l, String prefix, String metric, long[] goals, String[] names, String suffix, String verb) {
         for (int i = 0; i < goals.length; i++) {
             long g = goals[i];
@@ -158,7 +158,7 @@ public final class Badges {
     public static List<Badge> newlyEarned(Store store, long nowMs, long tzMs) {
         List<Badge> all = all(store, nowMs, tzMs);
         boolean first = store.pref("badges_seen", "").isEmpty();
-        boolean moved = !first && !"2".equals(store.pref("badges_ladder", ""));      // the goals now follow the sheet's ladders: note what you already have without announcing it
+        boolean moved = !first && !"2".equals(store.pref("badges_ladder", ""));      // the goals now follow the current ladders: note what you already have without announcing it
         store.setPref("badges_ladder", "2");
         java.util.Set<String> seen = new java.util.LinkedHashSet<>();
         if (!first) {

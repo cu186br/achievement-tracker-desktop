@@ -12,7 +12,7 @@ import java.util.Map;
 
 /**
  * What is worth telling you about after an update: games finished, RetroAchievements games mastered, and goals passed.
- * The same alerts go to the phone and to Discord; the app decides which kinds go where.
+ * The same alerts go to desktop notifications and to Discord; the app decides which kinds go where.
  * Pass settled=true only when no games are left to check, so totals that are still growing never announce goals.
  */
 public final class Alerts {
@@ -199,7 +199,7 @@ public final class Alerts {
         return out;
     }
 
-    /** The "Last played" post, laid out like the one the Google Sheet sends: hours, achievements, what is new since the last post and the new achievements. */
+    /** The "Last played" post, hours, achievements, what is new since the last post and the new achievements. */
     public static Alert lastPlayed(Models.Unlock u) {
         boolean ra = u.source.equals("ra");
         String ach = u.total > 0 ? u.collected + " / " + u.total : "No achievements";

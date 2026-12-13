@@ -3,7 +3,7 @@ package app.achievementtracker.core;
 import java.io.IOException;
 import java.util.Map;
 
-/** The only way the core talks to the network. The phone uses HttpURLConnection; the tests use a fake. */
+/** The only way the core talks to the network. It uses HttpURLConnection; the tests use a fake. */
 public interface Http {
     final class Response {
         public final int code;

@@ -1,6 +1,6 @@
 package app.achievementtracker.core;
 
-/** Reads the date formats RetroAchievements uses, without java.time (not available on older phones). */
+/** Reads the date formats RetroAchievements uses, without java.time. */
 public final class Dates {
     private Dates() { }
 

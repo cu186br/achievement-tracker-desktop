@@ -7,7 +7,7 @@ import app.achievementtracker.core.Models.RetroGame;
 
 import java.util.List;
 
-/** Where the app keeps its data. The phone uses SQLite; the tests use memory. */
+/** Where the app keeps its data. The desktop app uses FileStore; the tests use memory. */
 public interface Store {
     List<Game> games();
 

@@ -1365,14 +1365,14 @@ final class Look {
         s.setBackground(c(card));
     }
 
-    // ---- backlog status colours (the same ones as the sheet) -------------------------------------
+    // ---- backlog status colours (the default status colours) -------------------------------------
 
     static final String[] STATUS_WORDS = {"BACKLOG", "ACTIVE", "IDLE", "COMPLETED"};
     private static final String[] STATUS_DEFAULT = {"#f4cccc", "#d9ead3", "#ffe599", "#d9d2e9"};
     /** Pastels that differ in brightness and hue along the blue/orange axis, for the colour-blind modes. */
     private static final String[] STATUS_CB = {"#f5c28a", "#a9d4f5", "#fff3a0", "#d3c6ea"};
 
-    /** Status word to #rrggbb. Starts as the sheet's defaults; "Pull from sheet" or Settings change them. */
+    /** Status word to #rrggbb. Starts as the built-in defaults; Settings change them. */
     static java.util.Map<String, String> statusColours(Store s) {
         java.util.Map<String, String> m = new java.util.LinkedHashMap<>();
         for (int i = 0; i < STATUS_WORDS.length; i++) m.put(STATUS_WORDS[i], skin != null && skin.status.containsKey(STATUS_WORDS[i]) ? skin.status.get(STATUS_WORDS[i]) : "off".equals(cb) ? STATUS_DEFAULT[i] : STATUS_CB[i]);

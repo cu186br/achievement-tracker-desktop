@@ -25,7 +25,7 @@ public final class ThemeMath {
     public static int parse(String h) { return Integer.parseInt(h.substring(1), 16); }
 
     public static String label(String key) {
-        if (key.equals("auto")) return "Match phone";
+        if (key.equals("auto")) return "Match system";
         if (key.equals("custom")) return "Custom";
         return key.substring(0, 1).toUpperCase(java.util.Locale.ROOT) + key.substring(1);
     }
@@ -83,9 +83,9 @@ public final class ThemeMath {
         return t;
     }
 
-    /** The theme for a key. "auto" follows the phone (phoneIsDark); "custom" uses the three custom colours. */
-    public static Theme theme(String key, String[] custom, boolean phoneIsDark) {
-        if (key.equals("auto")) key = phoneIsDark ? "dark" : "light";
+    /** The theme for a key. "auto" follows the system (systemIsDark); "custom" uses the three custom colours. */
+    public static Theme theme(String key, String[] custom, boolean systemIsDark) {
+        if (key.equals("auto")) key = systemIsDark ? "dark" : "light";
         switch (key) {
             case "black": return fixed("Black", 0x000000, 0x0d1014, 0x1f262e, 0xe6edf3, 0x9aa7b4, 0x242d37, 0x33404f, false);
             case "light": return fixed("Light", 0xf6f8fa, 0xffffff, 0xd8dee4, 0x1f2328, 0x57606a, 0xd8dee4, 0xa9b4bf, true);

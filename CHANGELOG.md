@@ -10,7 +10,7 @@ Newest version at the bottom. Version numbers match Settings > About and updates
 
 ### Desktop: badges and Discord (Batch 3)
 
-- **Badges follow the sheet's goals.** Achievements 100 to 25,000, hours 100 to 10,000, games finished 1 to 500, retro mastered 1 to 100, retro points 1,000 to 100,000, plus games owned, levels, prestige and daily-challenge streaks. Your own badges are kept. Every badge you earn also posts like a goal post.
+- **Badges follow the new goal ladders.** Achievements 100 to 25,000, hours 100 to 10,000, games finished 1 to 500, retro mastered 1 to 100, retro points 1,000 to 100,000, plus games owned, levels, prestige and daily-challenge streaks. Your own badges are kept. Every badge you earn also posts like a goal post.
 - **Discord posts, one by one** (Settings): a title, colour and role to mention for each kind of post, with a "Send sample" button. Titles can use `{game} {done} {total} {pct} {name} {console}`.
 - **New posts** (all off until you switch them on under "Post when"): rare achievements (you choose what counts as rare, default 5% of players), a weekly summary on the day you choose, and a warning when an update runs into trouble (at most one every six hours).
 
@@ -22,7 +22,7 @@ Badge details and the badge maker, the showcase editor, appearance, game details
 
 - **Settings** opens as a grid of cards (Steam, RetroAchievements, Updating, Discord, Notifications, Backlog colours, Look and feel). Click one to open it inside the window; "All settings" goes back. Save changes and Revert stay at the bottom.
 - **Tab switching** waits for the running animation to finish plus a pause (default 250 ms, 0 to 1000 ms under Look and feel) so animations no longer overlap.
-- **Prestige trophies** on the Levels page use the six trophy pictures (`desktop/res/prestige1..6.png`, cut from your sheet with the black background removed); tiers you have not reached are greyed out. Your trophy also shows next to your name on the profile.
+- **Prestige trophies** on the Levels page use the six trophy pictures (`desktop/res/prestige1..6.png`, cut from your own pictures with the black background removed); tiers you have not reached are greyed out. Your trophy also shows next to your name on the profile.
 - **Level titles** each have a small emblem drawn in code (Newcomer to Immortal), on the level road, the sidebar level card and the profile.
 
 ### Desktop: Steam Store prices (Batch 4)
@@ -1132,3 +1132,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.72.2
 - **Play in emulator gets out of the way too.** Starting a RetroAchievements game in the emulator now closes the game's window and minimises the program, the same as Play in Steam.
+
+### 1.72.3
+- Internal changes only: leftover code the program no longer uses was removed and a few comments were tidied.

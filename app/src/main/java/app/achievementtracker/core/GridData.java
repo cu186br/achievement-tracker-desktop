@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * The table view: your games as rows and columns, like the sheet, but kept in the app's own database
+ * The table view: your games as rows and columns, kept in the app's own database
  * so there is no row or cell limit. Sorting, searching, totals and CSV export all live here.
  */
 public final class GridData {
@@ -257,7 +257,7 @@ public final class GridData {
         }
     }
 
-    /** The bottom row: counts and sums, like the totals row on the sheet. */
+    /** The bottom row: counts and sums, the totals row. */
     public String[] totals() {
         String[] t = new String[cols.size()];
         java.util.Arrays.fill(t, "");

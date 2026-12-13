@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** One full update. Unlike the phone there is no per-run cap: it keeps going until every game is checked. */
+/** One full update. There is no per-run cap: it keeps going until every game is checked. */
 final class Updater {
     private Updater() { }
 

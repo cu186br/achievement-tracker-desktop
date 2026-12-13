@@ -36,8 +36,6 @@ public class CoreTests {
         status();
         buyAndInsights();
         retro();
-        google();
-        scriptLink();
         alerts();
         grid();
         features();
@@ -785,7 +783,7 @@ public class CoreTests {
         check(ThemeMath.isHex("#a1B2c3") && !ThemeMath.isHex("a1b2c3") && !ThemeMath.isHex("#12345"), "hex check");
         ThemeMath.Theme d = ThemeMath.theme("dark", null, true);
         check(d.bg == 0x0f1419 && d.card == 0x18202a && !d.light, "dark theme exact");
-        check(ThemeMath.theme("auto", null, false).light && !ThemeMath.theme("auto", null, true).light, "auto follows phone");
+        check(ThemeMath.theme("auto", null, false).light && !ThemeMath.theme("auto", null, true).light, "auto follows the system");
         for (String k : ThemeMath.KEYS) {
             ThemeMath.Theme t = ThemeMath.theme(k, null, true);
             check(ThemeMath.ratio(t.text, t.bg) >= 4.5 && ThemeMath.ratio(t.text, t.card) >= 4.5, "text readable in " + k);
@@ -934,21 +932,6 @@ public class CoreTests {
         RetroTracker.Result r429 = new RetroTracker(new RaClient(fl, "bob", "k"), st2).update(1, 5, null);
         check(!r429.errors.isEmpty() && r429.remaining > 0, "retro rate limit stops");
     }
-
-    static String serviceJson() throws Exception {
-        java.security.KeyPairGenerator kg = java.security.KeyPairGenerator.getInstance("RSA");
-        kg.initialize(2048);
-        java.security.KeyPair kp = kg.generateKeyPair();
-        keyPair = kp;
-        String b64 = java.util.Base64.getMimeEncoder(64, "\n".getBytes()).encodeToString(kp.getPrivate().getEncoded());
-        Map<String, Object> m = new LinkedHashMap<>();
-        m.put("type", "service_account");
-        m.put("client_email", "tracker@proj.iam.gserviceaccount.com");
-        m.put("private_key", "-----BEGIN PRIVATE KEY-----\n" + b64 + "\n-----END PRIVATE KEY-----\n");
-        m.put("token_uri", "https://oauth2.googleapis.com/token");
-        return Json.write(m);
-    }
-    static java.security.KeyPair keyPair;
 
     static List<Object> row(Object... v) { return new ArrayList<>(Arrays.asList(v)); }
 
@@ -1177,7 +1160,7 @@ public class CoreTests {
         Badges.deleteCustom(bs, saved.id);
         check(Badges.custom(bs).isEmpty(), "custom badge deleted");
 
-        // ---- badges follow the sheet's ladders; Discord extras
+        // ---- badges follow the goal ladders; Discord extras
         {
             java.util.Set<String> ids = new java.util.HashSet<>();
             for (Badges.Badge x : Badges.all(new MemoryStore(), now, tz)) ids.add(x.id);
@@ -1187,7 +1170,7 @@ public class CoreTests {
             for (long g : Milestones.MASTERED) ladders &= ids.contains("mast" + g);
             for (long g : Milestones.POINTS) ladders &= ids.contains("pts" + g);
             for (long g : Milestones.COMPLETED) ladders &= ids.contains("done" + g);
-            check(ladders, "every sheet goal has a badge");
+            check(ladders, "every goal has a badge");
             MemoryStore ms = new MemoryStore();
             ms.setPref("badges_seen", "[\"first10\"]");
             check(Badges.newlyEarned(ms, now, tz).isEmpty() && "2".equals(ms.pref("badges_ladder", "")), "moving to the new ladders announces nothing");
@@ -1366,204 +1349,5 @@ public class CoreTests {
         try { Discord.send(slow, hook, "", first.get(0)); check(false, "429"); } catch (ApiException e) { check(e.rateLimited(), "rate limit passed on"); }
     }
 
-    /** The sheet's own script link: a tiny in-memory script that answers like doPost does. */
-    static void scriptLink() throws Exception {
-        final Map<String, List<List<Object>>> tabs = new LinkedHashMap<>();
-        List<List<Object>> steam = new ArrayList<>();
-        steam.add(row("GAME LIST", "APPID", "HOURS PLAYED", "COLLECTED ACHIES", "TOTAL ACHIES", "LAST PLAYED", "BACKLOG STATUS"));
-        steam.add(row("Alpha", 10L, 5.5, 3L, 10L, 45000.5, "ACTIVE"));
-        steam.add(row("Beta", 20L, 0L, 4L, 8L, "", "COMPLETED"));
-        tabs.put("STEAM", steam);
-        final List<String> actions = new ArrayList<>();
-        Http script = new Fake() {
-            @Override public Response send(String m, String url, Map<String, String> h, String ct, String body) {
-                Map<String, Object> b = Json.map(Json.parse(body));
-                actions.add(Json.str(b.get("action"), "") + "|" + ct);
-                if (!"sesame".equals(Json.str(b.get("code"), ""))) return new Response(200, "{\"ok\":false,\"error\":\"Wrong code.\"}");
-                Map<String, Object> out = new LinkedHashMap<>();
-                out.put("ok", true);
-                String act = Json.str(b.get("action"), "");
-                if (act.equals("tabs")) {
-                    List<Object> l = new ArrayList<>();
-                    int id = 1;
-                    for (Map.Entry<String, List<List<Object>>> e : tabs.entrySet()) {
-                        Map<String, Object> t = new LinkedHashMap<>();
-                        t.put("title", e.getKey()); t.put("sheetId", id++); t.put("rows", e.getValue().size() + 5);
-                        l.add(t);
-                    }
-                    out.put("tabs", l);
-                } else if (act.equals("statusColours")) {
-                    Map<String, Object> col = new LinkedHashMap<>();
-                    col.put("BACKLOG", "#F4CCCC"); col.put("ACTIVE", "#d9ead3"); col.put("IDLE", "nonsense");
-                    out.put("colours", col);
-                } else if (act.equals("read")) {
-                    out.put("values", tabs.get(Json.str(b.get("tab"), "")));
-                } else if (act.equals("write")) {
-                    for (Object w : Json.list(b.get("writes"))) {
-                        Map<String, Object> wm = Json.map(w);
-                        List<List<Object>> g = tabs.get(Json.str(wm.get("tab"), ""));
-                        String a1 = Json.str(wm.get("a1"), "");
-                        int i = 0; while (i < a1.length() && Character.isLetter(a1.charAt(i))) i++;
-                        int col = 0; for (int k = 0; k < i; k++) col = col * 26 + (a1.charAt(k) - 'A' + 1);
-                        int rowNo = Integer.parseInt(a1.substring(i).split(":")[0]);
-                        int r = rowNo - 1;
-                        for (Object vr : Json.list(wm.get("values"))) {
-                            while (g.size() <= r) g.add(new ArrayList<Object>());
-                            List<Object> rowL = g.get(r++);
-                            int c = col - 1;
-                            for (Object v : Json.list(vr)) { while (rowL.size() <= c) rowL.add(""); rowL.set(c++, v); }
-                        }
-                    }
-                }
-                return new Response(200, Json.write(out));
-            }
-        };
-        ScriptClient sc = new ScriptClient(script, "https://script.google.com/macros/s/X/exec", "sesame");
-        Map<String, String> sheetCol = sc.statusColours();
-        check(sheetCol.size() == 2 && sheetCol.get("BACKLOG").equals("#f4cccc") && sheetCol.get("ACTIVE").equals("#d9ead3"), "status colours come from the sheet, bad ones dropped");
-        check(sc.tabs().size() == 1 && sc.tabs().get(0).title.equals("STEAM") && sc.tabs().get(0).rows == 8, "script link lists tabs");
-        check(actions.get(0).endsWith("|text/plain;charset=utf-8"), "script link posts plain text (no preflight)");
-        check(sc.read("STEAM").size() == 3, "script link reads a tab");
-        try { new ScriptClient(script, "u", "nope").tabs(); check(false, "wrong code"); } catch (GoogleException e) { check(e.getMessage().contains("Wrong code"), "wrong code message passes through"); }
-        Http html = new Fake() { @Override public Response send(String m, String u, Map<String, String> h, String c, String b) { return new Response(200, "<html>Sign in</html>"); } };
-        try { new ScriptClient(html, "u", "c").tabs(); check(false, "sign-in page"); } catch (GoogleException e) { check(e.getMessage().contains("Anyone"), "sign-in page explains the deployment"); }
 
-        MemoryStore st = new MemoryStore();
-        SheetSync sync = new SheetSync(sc, st, "STEAM", "", 30);
-        SheetSync.Result pr = sync.pull();
-        check(st.game(10) != null && "ACTIVE".equals(st.game(10).status), "pull through the script link brings statuses");
-        Game a = st.game(10); a.status = "COMPLETED"; st.saveGame(a);
-        sync.push();
-        int sc2 = steam.get(0).indexOf("BACKLOG STATUS");
-        check("COMPLETED".equals(steam.get(1).get(sc2)), "push through the script link writes the status");
-
-        // RETRO rows: game id first, then the name
-        List<List<Object>> ra = new ArrayList<>();
-        ra.add(row("GAME LIST", "CONSOLE", "GAME ID", "COLLECTED ACHIES", "HARDCORE ACHIES", "TOTAL ACHIES"));
-        ra.add(row("Sonic", "MD", 5L, 3L, 1L, 30L));
-        ra.add(row("Mario Kart", "SNES", "", 7L, 2L, 40L));
-        ra.add(row("Mystery", "NES", "", 1L, 0L, 9L));
-        tabs.put("RETRO", ra);
-        MemoryStore st2 = new MemoryStore();
-        Models.RetroGame mk = new Models.RetroGame(99); mk.title = "mario kart!"; st2.saveRetro(mk);
-        SheetSync.Result rr = new SheetSync(sc, st2, "STEAM", "RETRO", 30).pull();
-        check(st2.retroGame(5) != null && st2.retroGame(5).collected == 3 && rr.retroAdded == 1, "retro row with an id is added by id");
-        check(st2.retroGame(99).collected == 7 && st2.retroGame(99).total == 40, "retro row without an id fills the app game with the same name");
-        check(rr.notes.toString().contains("1 retro rows have no GAME ID"), "unmatched name is reported");
-    }
-
-    static void google() throws Exception {
-        // base64
-        java.util.Random rnd = new java.util.Random(1);
-        boolean b64ok = true;
-        for (int n = 0; n < 40; n++) {
-            byte[] b = new byte[n]; rnd.nextBytes(b);
-            String expect = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(b);
-            if (!app.achievementtracker.core.Base64.encodeUrl(b).equals(expect) || !Arrays.equals(app.achievementtracker.core.Base64.decode(expect), b)) b64ok = false;
-        }
-        check(b64ok, "own base64 matches the standard one");
-
-        // service account and token
-        ServiceAccount sa = ServiceAccount.parse(serviceJson());
-        check(sa.email.equals("tracker@proj.iam.gserviceaccount.com"), "service account email");
-        String[] parts = sa.jwt(1000).split("\\.");
-        check(parts.length == 3, "jwt has three parts");
-        java.security.Signature v = java.security.Signature.getInstance("SHA256withRSA");
-        v.initVerify(keyPair.getPublic());
-        v.update((parts[0] + "." + parts[1]).getBytes("UTF-8"));
-        check(v.verify(app.achievementtracker.core.Base64.decode(parts[2])), "jwt signature verifies with the public key");
-        Map<String, Object> claim = Json.map(Json.parse(new String(app.achievementtracker.core.Base64.decode(parts[1]), "UTF-8")));
-        check("tracker@proj.iam.gserviceaccount.com".equals(claim.get("iss")) && String.valueOf(claim.get("scope")).endsWith("/auth/spreadsheets") && Json.lng(claim.get("exp"), 0) - Json.lng(claim.get("iat"), 0) == 3600, "jwt claims");
-        try { ServiceAccount.parse("{}"); check(false, "empty key file rejected"); } catch (GoogleException e) { check(true, "empty key file rejected"); }
-        try { ServiceAccount.parse("nonsense"); check(false, "junk key file rejected"); } catch (GoogleException e) { check(true, "junk key file rejected"); }
-
-        Fake fa = new Fake();
-        fa.routes.put("oauth2", new Http.Response(200, "{\"access_token\":\"tok\",\"expires_in\":3600}"));
-        GoogleAuth auth = new GoogleAuth(fa, sa);
-        check("tok".equals(auth.token()) && "tok".equals(auth.token()) && fa.sent.size() == 1, "token fetched once and reused");
-        check(fa.sent.get(0)[2].contains("grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer") && fa.sent.get(0)[2].contains("assertion=" + parts[0].substring(0, 10)), "token request is a form with the jwt");
-        Fake fb = new Fake();
-        fb.routes.put("oauth2", new Http.Response(400, "{\"error\":\"invalid_grant\",\"error_description\":\"Invalid JWT Signature.\"}"));
-        try { new GoogleAuth(fb, sa).token(); check(false, "bad key throws"); } catch (GoogleException e) { check(e.getMessage().contains("Invalid JWT"), "bad key message"); }
-
-        check(SheetsClient.idFrom("https://docs.google.com/spreadsheets/d/1AbC_dEf-9/edit#gid=0").equals("1AbC_dEf-9") && SheetsClient.idFrom(" 1AbC ").equals("1AbC"), "sheet id from link or id");
-        check(SheetsClient.colLetters(0).equals("A") && SheetsClient.colLetters(25).equals("Z") && SheetsClient.colLetters(26).equals("AA") && SheetsClient.colLetters(27).equals("AB"), "column letters");
-
-        // errors
-        for (int[] c : new int[][]{{403}, {404}}) {
-            Fake fe = new Fake();
-            fe.routes.put("oauth2", new Http.Response(200, "{\"access_token\":\"tok\"}"));
-            fe.routes.put("sheets.googleapis", new Http.Response(c[0], "{\"error\":{\"message\":\"nope\"}}"));
-            try { new SheetsClient(fe, new GoogleAuth(fe, sa), "ID").tabs(); check(false, "sheets " + c[0]); } catch (GoogleException e) { check(e.getMessage().contains("tracker@proj"), "sheets " + c[0] + " names the account to share with"); }
-        }
-        Fake fo = new Fake();
-        fo.routes.put("oauth2", new Http.Response(200, "{\"access_token\":\"tok\"}"));
-        fo.routes.put("sheets.googleapis", new Http.Response(403, "{\"error\":{\"message\":\"Google Sheets API has not been used in project 1 before or it is disabled.\"}}"));
-        try { new SheetsClient(fo, new GoogleAuth(fo, sa), "ID").tabs(); check(false, "api off"); } catch (GoogleException e) { check(e.getMessage().contains("Enable"), "api switched off message"); }
-
-        // a pretend spreadsheet
-        Fake f = new Fake();
-        f.routes.put("oauth2", new Http.Response(200, "{\"access_token\":\"tok\",\"expires_in\":3600}"));
-        f.routes.put("sheets.properties", new Http.Response(200, "{\"sheets\":[{\"properties\":{\"sheetId\":11,\"title\":\"STEAM\",\"gridProperties\":{\"rowCount\":6}}},{\"properties\":{\"sheetId\":12,\"title\":\"RETRO\",\"gridProperties\":{\"rowCount\":50}}}]}"));
-        List<List<Object>> steam = new ArrayList<>();
-        steam.add(row("GAME LIST", "APPID", "HOURS PLAYED", "COLLECTED ACHIES", "TOTAL ACHIES", "LAST PLAYED", "BACKLOG STATUS", "GAMES TO BUY", "BUY APPID"));
-        steam.add(row("Alpha", 10L, 5.5, 3L, 10L, 45000.5, "ACTIVE", "Wish One", 555L));
-        steam.add(row("Beta (shared)", 20L, 0L, 4L, 8L, "", "COMPLETED"));
-        steam.add(row("Gamma", "", 1L, 1L, 2L));
-        steam.add(row("Totals", "", 6L));
-        steam.add(row("", "", "", "", "", "", "", "Wish Two"));
-        f.routes.put("values/%27STEAM%27", new Http.Response(200, grid(steam)));
-        List<List<Object>> retroG = new ArrayList<>();
-        retroG.add(row("GAME LIST", "CONSOLE", "GAME ID", "COLLECTED ACHIES", "HARDCORE ACHIES", "TOTAL ACHIES"));
-        retroG.add(row("Mario", "SNES", 77L, 5L, 2L, 20L));
-        retroG.add(row("No id", "NES", "", 1L, 1L, 2L));
-        f.routes.put("values/%27RETRO%27", new Http.Response(200, grid(retroG)));
-        f.routes.put("batchUpdate", new Http.Response(200, "{}"));
-
-        MemoryStore st = new MemoryStore();
-        Game a = new Game(10); a.name = "Alpha"; a.hours = 9; a.collected = 7; a.total = 10; a.lastPlayed = System.currentTimeMillis() / 1000; a.checkedAt = 100;
-        st.saveGame(a);
-        SheetSync sync = new SheetSync(new SheetsClient(f, new GoogleAuth(f, sa), "ID"), st, "steam", "retro", 30);
-        SheetSync.Result pr = sync.pull();
-        check(pr.gamesAdded == 1 && pr.gamesFilled == 0 && pr.statuses == 1, "pull counts: " + pr.summary("x"));
-        check(st.game(10).collected == 7 && st.game(10).hours == 9, "pull keeps the app's own numbers for games it checked");
-        check(st.game(10).status.isEmpty(), "pull leaves status automatic when the sheet agrees with it");
-        Game b = st.game(20);
-        check(b != null && b.name.equals("Beta (shared)") && b.total == 8 && b.collected == 4 && "COMPLETED".equals(b.status), "pull adds a sheet-only game with its numbers and status");
-        check(st.game(0) == null && st.games().size() == 2, "rows without an app id are skipped, totals row stops the table");
-        check(st.buy().size() == 2 && st.buy().get(0).appid == 555 && st.buy().get(0).name.equals("Wish One") && st.buy().get(1).appid < 0, "pull brings in the buy list, below the totals row too");
-        check(st.retroGame(77) != null && st.retroGame(77).total == 20 && st.retroGame(77).hardcore == 2 && st.retroGame(77).console.equals("SNES") && st.retroGames().size() == 1, "pull brings in retro games with a game id");
-        check(sync.pull().gamesAdded == 0 && st.buy().size() == 2, "pulling twice adds nothing twice");
-        check(f.sent.get(f.sent.size() - 1)[3].equals("Bearer tok"), "requests carry the access token");
-
-        // numbers from the sheet fill games the app has never checked
-        MemoryStore st2 = new MemoryStore();
-        Game c = new Game(10); c.name = "Alpha"; st2.saveGame(c);
-        new SheetSync(new SheetsClient(f, new GoogleAuth(f, sa), "ID"), st2, "STEAM", "", 30).pull();
-        check(st2.game(10).total == 10 && st2.game(10).collected == 3 && st2.game(10).hours == 5.5 && st2.game(10).lastPlayed == Math.round((45000.5 - 25569) * 86400), "pull fills an unchecked game, date serial converted");
-
-        // push
-        f.sent.clear();
-        a.status = "IDLE";
-        st.saveGame(a);
-        st.saveBuy(new BuyItem(900, "Zed", 9));
-        SheetSync.Result pu = sync.push();
-        check(pu.statuses == 1 && pu.buyAdded == 1, "push counts: " + pu.statuses + "/" + pu.buyAdded);
-        List<String[]> posts = new ArrayList<>();
-        for (String[] s : f.sent) if (s[1].contains("batchUpdate")) posts.add(s);
-        check(posts.size() == 2, "push grows the tab, then writes (" + posts.size() + " calls)");
-        String grow = posts.get(0)[2], wrote = posts.get(1)[2];
-        check(grow.contains("appendDimension") && grow.contains("\"length\":1"), "tab grown by the rows it needs: " + grow);
-        check(wrote.contains("'STEAM'!G2") && wrote.contains("\"IDLE\"") && wrote.contains("'STEAM'!H7:H7") && wrote.contains("Zed") && wrote.contains("'STEAM'!I7:I7") && wrote.contains("900"), "push writes the status cell and appends to the buy column: " + wrote);
-        check(!wrote.contains("Wish One"), "buy games already on the sheet are not written again");
-        check(wrote.contains("\"valueInputOption\":\"RAW\""), "values written as plain text");
-
-        // nothing to push
-        f.sent.clear();
-        MemoryStore st3 = new MemoryStore();
-        SheetSync.Result none = new SheetSync(new SheetsClient(f, new GoogleAuth(f, sa), "ID"), st3, "STEAM", "", 30).push();
-        boolean wrote3 = false; for (String[] s : f.sent) if (s[1].contains("batchUpdate")) wrote3 = true;
-        check(none.statuses == 0 && none.buyAdded == 0 && !wrote3, "nothing to push means no write call");
-        try { new SheetSync(new SheetsClient(f, new GoogleAuth(f, sa), "ID"), st3, "Missing", "", 30).pull(); check(false, "unknown tab"); } catch (GoogleException e) { check(e.getMessage().contains("STEAM, RETRO"), "unknown tab lists the tabs found"); }
-    }
 }
