@@ -33,9 +33,8 @@ final class CardsTab {
         final String id = store.pref("steam", "");
         JPanel go = new JPanel(new GridLayout(1, 0, 8, 0));
         go.setOpaque(false);
-        go.add(Look.button("View in inventory", false, e -> GameInfo.open(TradingCards.inventoryUrl(id, appid))));
-        go.add(Look.button("Sell on the market", false, e -> GameInfo.open(TradingCards.marketUrl(appid))));
-        go.add(Look.button("Open the card page", false, e -> GameInfo.open(TradingCards.pageUrl(id, appid))));
+        go.add(Look.button("View in inventory", false, e -> SteamLink.openPage(TradingCards.inventoryUrl(id, appid))));
+        go.add(Look.button("Open the card page", false, e -> SteamLink.openPage(TradingCards.pageUrl(id, appid))));
         card.add(go, BorderLayout.SOUTH);
 
         final Runnable[] show = new Runnable[1];

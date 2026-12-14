@@ -247,6 +247,25 @@ public final class SteamClient {
         return out;
     }
 
+    /** The description of each achievement from the game's public achievements page, by shown name. Empty when the page cannot be read. */
+    public Map<String, String> globalDescriptions(int appid) {
+        Map<String, String> out = new HashMap<>();
+        try {
+            Http.Response r = http.get("https://steamcommunity.com/stats/" + appid + "/achievements?l=english");
+            if (r.code != 200 || r.body == null) return out;
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("<h3>(.*?)</h3>\\s*<h5>(.*?)</h5>", java.util.regex.Pattern.DOTALL).matcher(r.body);
+            while (m.find()) {
+                String name = clean(m.group(1)), desc = clean(m.group(2));
+                if (!name.isEmpty() && !desc.isEmpty()) out.put(name, desc);
+            }
+        } catch (IOException | RuntimeException e) { /* a bonus */ }
+        return out;
+    }
+
+    private static String clean(String t) {
+        return t.replaceAll("<[^>]*>", "").replace("&amp;", "&").replace("&quot;", "\"").replace("&#39;", "'").replace("&#x27;", "'").replace("&lt;", "<").replace("&gt;", ">").trim();
+    }
+
     public Map<String, String> communityIcons(String sid, int appid) {
         Map<String, String> out = new HashMap<>();
         try {

@@ -160,9 +160,13 @@ final class AchTab {
         } else if (canAsk) {
             note.setText("Reading the full list from Steam...");
             new Thread(() -> {
-                final List<Row> fresh = fetch(store, key);
+                List<Row> got = null;
+                String why = "";
+                try { got = fetch(store, key); if (got == null) why = "Steam has no achievement list for this game."; } catch (Exception e) { why = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage(); }
+                final List<Row> fresh = got;
+                final String reason = why;
                 SwingUtilities.invokeLater(() -> {
-                    if (fresh == null) { note.setText(rows.isEmpty() ? "Steam could not be reached." : "Steam could not be reached (check your key and ID in Settings), so this is the saved list: the achievements you still need and your rarest unlocks."); return; }
+                    if (fresh == null) { note.setText("Showing the saved list (what you still need and your rarest unlocks). " + reason); return; }
                     synchronized (CACHE) { CACHE.put(key, new Object[]{System.currentTimeMillis(), fresh}); }
                     rows.clear();
                     rows.addAll(fresh);
@@ -205,9 +209,9 @@ final class AchTab {
         return new ArrayList<>(by.values());
     }
 
-    /** The whole list from Steam, or null when it could not be read. */
-    private static List<Row> fetch(Store store, int appid) {
-        try {
+    /** The whole list from Steam (null when the game has none); throws with Steam's own words when it could not be read. */
+    private static List<Row> fetch(Store store, int appid) throws Exception {
+        {
             SteamClient sc = new SteamClient(new DesktopHttp(), store.pref("key", ""), store.pref("steam", ""));
             AchData d = sc.achievements(sc.resolveId(), appid);
             if (d == null) return null;
@@ -231,8 +235,14 @@ final class AchTab {
                 r.pct = p == null ? -1 : p;
                 out.add(r);
             }
+            boolean bare = false;
+            for (Row r : out) if (r.desc.isEmpty() && !r.hidden) bare = true;
+            if (bare) {                                                  // some games leave descriptions out of both lists: the public page has them
+                Map<String, String> pub = sc.globalDescriptions(appid);
+                for (Row r : out) if (r.desc.isEmpty() && pub.containsKey(r.name)) r.desc = pub.get(r.name);
+            }
             return out;
-        } catch (Exception e) { return null; }
+        }
     }
 
     private static void sortRows(List<Row> rows, int how) {

@@ -310,6 +310,10 @@ public class CoreTests {
 
         Fake f = new Fake();
         f.routes.put("GetSchemaForGame", new Http.Response(200, "{\"game\":{\"availableGameStats\":{\"achievements\":[{\"name\":\"A1\",\"displayName\":\"First\",\"hidden\":0,\"description\":\"Do it\",\"icon\":\"x.jpg\"},{\"name\":\"A2\",\"displayName\":\"Secret\",\"hidden\":1,\"description\":\"\"}]}}}"));
+        Fake f2 = new Fake();
+        f2.routes.put("/stats/5/achievements", new Http.Response(200, "<div class=\"achieveTxt\"><h3>First &amp; Best</h3><h5>Do it &quot;now&quot;</h5></div><div class=\"achieveTxt\"><h3>Empty</h3><h5></h5></div>"));
+        Map<String, String> gd = new SteamClient(f2, "k", "1").globalDescriptions(5);
+        check(gd.size() == 1 && "Do it \"now\"".equals(gd.get("First & Best")), "descriptions from the public achievements page");
         List<SteamClient.SchemaAch> sc = new SteamClient(f, "k", "1").schema(5);
         check(sc.size() == 2 && !sc.get(0).hidden && sc.get(1).hidden && sc.get(0).desc.equals("Do it") && sc.get(0).icon.endsWith("/5/x.jpg"), "schema: hidden flag, details and picture");
     }

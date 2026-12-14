@@ -1147,3 +1147,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.73.1
 - **The Achievements tab now reads the whole list.** It only worked when Settings held the 17-digit Steam ID; a profile name (like the one most people type) left it showing just the saved list, without descriptions for achievements you had earned. Both now work, and the Cards tab and its buttons accept a profile name too.
 - **Notes show as they look.** The Notes tab opens on your formatted notes. **Edit** opens the text box and toolbar on the right, and **Done** closes it again. An empty note says how to start one.
+
+### 1.73.2
+- **Cards open in Steam.** View in inventory and Open the card page now open inside the Steam app when it is installed, and in your browser only when it is not. The Sell on the market button is gone.
+- **Achievement descriptions.** When Steam's two lists leave a description out, the game's public achievements page is read to fill it in. And when the Achievements tab cannot read the full list from Steam, it now says why under the list instead of quietly showing the saved one.

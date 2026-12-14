@@ -59,6 +59,11 @@ final class SteamLink {
         launch("steam://openurl/https://steamcommunity.com/app/" + appid, "https://steamcommunity.com/app/" + appid);
     }
 
+    /** Any web page, inside Steam when it is installed (its own browser), and in the normal browser when it is not. */
+    static void openPage(String url) {
+        launch("steam://openurl/" + url, url);
+    }
+
     /** The store page of one game. */
     static void openStore(int appid) {
         launch("steam://store/" + appid, "https://store.steampowered.com/app/" + appid);

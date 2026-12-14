@@ -45,7 +45,6 @@ public final class TradingCards {
     }
     public static String pageUrl(String steamId, int appid) { return profileBase(steamId) + "/gamecards/" + appid + "/?l=english"; }
     public static String inventoryUrl(String steamId, int appid) { return profileBase(steamId) + "/inventory/#753_6"; }
-    public static String marketUrl(int appid) { return "https://steamcommunity.com/market/search?appid=753&category_753_Game%5B0%5D=tag_app_" + appid + "&category_753_cardborder%5B0%5D=tag_cardborder_0"; }
 
     private static String text(String html) {
         return TAGS.matcher(html).replaceAll(" ").replace("&amp;", "&").replace("&#39;", "'").replace("&quot;", "\"").replace("&lt;", "<").replace("&gt;", ">").replaceAll("\\s+", " ").trim();
