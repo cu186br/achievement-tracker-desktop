@@ -72,7 +72,7 @@ Log in to RetroAchievements inside the emulator so your achievements count; the 
 ## Playing now (Steam)
 The program notices which Steam game is running, with no need to find its exe. On Windows it reads Steam's own record of the running game every ten seconds; anywhere else (or if that is not available) it asks Steam's Web API once a minute, which needs your Steam key and ID and a public "game details" setting on your Steam profile. The running game's card says **Playing now**, and the game's details show the time this program has watched you play it. This is separate from Steam's own hours.
 
-On the Profile page the line under your level shows every game you are playing right now: the Steam game and each emulator game started from the program, one line each with how long it has been running. If you only want one of them there, open Settings > Profile look and set **Playing now shows** to "Only the Steam game" or "Only the emulator game".
+On the Profile page the line under your level shows every game you are playing right now: the Steam game and each emulator game started from the program, one line each with how long it has been running (an emulator game shows its system, such as "SNES emulator"). If you only want one of them there, open Settings > Profile look and set **Playing now shows** to "Only the Steam game" or "Only the emulator game".
 
 Friends see what you are playing on your profile (Overview tab) while you are online. Turn it off with the **What I'm playing** box under "Share with friends" on the Friends page.
 

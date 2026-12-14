@@ -1170,3 +1170,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.74.0
 - **Profile shows everything you are playing.** The "Playing now" line used to show one game, the Steam one first. It now lists the running Steam game and every emulator game started from the program, one line each with how long it has been going (an emulator game's time shows once it passes a minute).
 - **Choose what it shows.** Settings > Profile look has a new **Playing now shows** box: everything (the default), only the Steam game, or only the emulator game. Reset on that card puts it back to everything.
+
+### 1.74.1
+- **The Playing now line names the emulator's system.** An emulator game now reads, for example, "Sly Cooper and the Thievius Raccoonus (PlayStation 2 emulator)" instead of just "(emulator)".

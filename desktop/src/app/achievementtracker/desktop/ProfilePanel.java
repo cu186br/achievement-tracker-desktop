@@ -792,7 +792,7 @@ final class ProfilePanel extends JPanel {
         if (!nowShow.equals("steam")) {
             for (app.achievementtracker.core.Models.RetroGame rg : s.retroGames()) if (Emu.running(rg.id)) {
                 long secs = Emu.runningSeconds(rg.id);
-                nowLines.add("\u25B6 Playing now: " + rg.title + " (emulator)" + (secs >= 60 ? "  (" + Emu.duration(secs) + ")" : ""));
+                nowLines.add("\u25B6 Playing now: " + rg.title + " (" + (rg.console == null || rg.console.isEmpty() ? "" : rg.console + " ") + "emulator)" + (secs >= 60 ? "  (" + Emu.duration(secs) + ")" : ""));
             }
         }
         final java.util.List<JLabel> nowLabels = new java.util.ArrayList<>();
