@@ -1163,3 +1163,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **No Cards tab for games without trading cards.** The app checks the game's Steam store page (the "Steam Trading Cards" category) and leaves the tab out when there are none. If the store has not answered yet the tab shows first and disappears once it does.
 - **New wording for hidden achievements:** "This achievement's details are hidden. To see them, look at the achievement info in Steam."
 - **Uneven achievement rows fixed.** When the Achievements tab was opened fresh, some rows could be taller than the rest until you scrolled and switched tabs. Wrapped text now asks the layout to measure again whenever its line count changes.
+
+### 1.73.6
+- **Collected achievements with no description** (the hidden ones, where Steam gives no text even after you earn them) now show the same "details are hidden, look at the achievement info in Steam" line instead of a blank gap.

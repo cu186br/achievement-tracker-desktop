@@ -289,6 +289,7 @@ final class AchTab {
         body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
         if (secret) body.add(left(Look.wrapped(HIDDEN_NOTE, 12, Look.muted)));
         else if (!r.desc.isEmpty()) body.add(left(Look.wrapped(r.desc, 12, Look.muted)));
+        else if (r.got) body.add(left(Look.wrapped(HIDDEN_NOTE, 12, Look.muted)));      // earned, but Steam gives no description for it (hidden ones)
         text.add(body, BorderLayout.CENTER);
         p.add(text, BorderLayout.CENTER);
 
