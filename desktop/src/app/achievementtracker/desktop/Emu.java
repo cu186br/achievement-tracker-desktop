@@ -16,6 +16,9 @@ final class Emu {
 
     static boolean running(int raId) { return RUNNING.containsKey(raId); }
 
+    /** Seconds since this game's emulator was started from the app (0 when it is not running). */
+    static long runningSeconds(int raId) { Long b = RUNNING.get(raId); return b == null ? 0 : Math.max(0, (System.currentTimeMillis() - b) / 1000); }
+
     static String duration(long sec) {
         long h = sec / 3600, m = (sec % 3600) / 60;
         return h > 0 ? h + " h " + m + " min" : sec >= 60 ? m + " min" : sec + " s";

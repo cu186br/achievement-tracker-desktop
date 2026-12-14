@@ -781,24 +781,29 @@ final class ProfilePanel extends JPanel {
         } catch (NumberFormatException e) { /* hidden or not read yet */ }
         if (!s.pref("ra_user", "").isEmpty()) { if (facts.length() > 0) facts.append("   \u2022   "); facts.append("RetroAchievements: ").append(s.pref("ra_user", "")); }
         JLabel factsLabel = Look.label(facts.length() == 0 ? " " : facts.toString(), 12, Look.muted, false);
-        String nowText = "";
+        // everything being played right now: the Steam game and every emulator game started from the app; Settings > Profile look can narrow it
+        final java.util.List<String> nowLines = new java.util.ArrayList<>();
+        String nowShow = s.pref("now_show", "all");
         int npId = app.achievementtracker.core.NowPlaying.app(s);
-        if (npId > 0) {
+        if (npId > 0 && !nowShow.equals("emu")) {
             long mins = app.achievementtracker.core.NowPlaying.since(s) > 0 ? Math.max(0, (ctx.now() / 1000 - app.achievementtracker.core.NowPlaying.since(s)) / 60) : 0;
-            nowText = "\u25B6 Playing now: " + app.achievementtracker.core.NowPlaying.title(s, npId, app.achievementtracker.core.NowPlaying.name(s)) + (mins > 0 ? "  (" + Emu.duration(mins * 60) + ")" : "");
-        } else {
-            for (app.achievementtracker.core.Models.RetroGame rg : s.retroGames()) if (Emu.running(rg.id)) { nowText = "\u25B6 Playing now: " + rg.title + " (emulator)"; break; }
+            nowLines.add("\u25B6 Playing now: " + app.achievementtracker.core.NowPlaying.title(s, npId, app.achievementtracker.core.NowPlaying.name(s)) + (mins > 0 ? "  (" + Emu.duration(mins * 60) + ")" : ""));
         }
-        JLabel nowLabel = Look.label(nowText.isEmpty() ? " " : nowText, 13, Look.acc, true);
-        nowLabel.setVisible(!nowText.isEmpty());
-        nowLabel.setAlignmentX(LEFT_ALIGNMENT);
+        if (!nowShow.equals("steam")) {
+            for (app.achievementtracker.core.Models.RetroGame rg : s.retroGames()) if (Emu.running(rg.id)) {
+                long secs = Emu.runningSeconds(rg.id);
+                nowLines.add("\u25B6 Playing now: " + rg.title + " (emulator)" + (secs >= 60 ? "  (" + Emu.duration(secs) + ")" : ""));
+            }
+        }
+        final java.util.List<JLabel> nowLabels = new java.util.ArrayList<>();
+        for (String line : nowLines) { JLabel l = Look.label(line, 13, Look.acc, true); l.setAlignmentX(LEFT_ALIGNMENT); nowLabels.add(l); }
         for (JComponent c : new JComponent[]{nameRow, sub, bar, nums, factsLabel}) c.setAlignmentX(LEFT_ALIGNMENT);
         bar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 10));
         mid.add(Box.createVerticalGlue());
         mid.add(nameRow);
         mid.add(Box.createVerticalStrut(2));
         mid.add(sub);
-        if (!nowText.isEmpty()) { mid.add(Box.createVerticalStrut(2)); mid.add(nowLabel); }
+        for (JLabel l : nowLabels) { mid.add(Box.createVerticalStrut(2)); mid.add(l); }
         mid.add(Box.createVerticalStrut(10));
         mid.add(bar);
         mid.add(Box.createVerticalStrut(6));

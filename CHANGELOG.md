@@ -1166,3 +1166,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.73.6
 - **Collected achievements with no description** (the hidden ones, where Steam gives no text even after you earn them) now show the same "details are hidden, look at the achievement info in Steam" line instead of a blank gap.
+
+### 1.74.0
+- **Profile shows everything you are playing.** The "Playing now" line used to show one game, the Steam one first. It now lists the running Steam game and every emulator game started from the program, one line each with how long it has been going (an emulator game's time shows once it passes a minute).
+- **Choose what it shows.** Settings > Profile look has a new **Playing now shows** box: everything (the default), only the Steam game, or only the emulator game. Reset on that card puts it back to everything.

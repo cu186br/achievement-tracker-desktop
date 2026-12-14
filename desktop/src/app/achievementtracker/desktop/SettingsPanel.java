@@ -990,9 +990,20 @@ final class SettingsPanel extends JPanel {
             }, e -> { st.setPref(o[0], ""); resume = "look"; ctx.restyle(); })));
         }
         }
+        final String[] nowKeys = {"all", "steam", "emu"};
+        final JComboBox<String> nowBox = new JComboBox<>(new String[]{"Everything I am playing", "Only the Steam game", "Only the emulator game"});
+        Look.style(nowBox);
+        int nowAt = java.util.Arrays.asList(nowKeys).indexOf(st.pref("now_show", "all"));
+        nowBox.setSelectedIndex(Math.max(0, nowAt));
+        nowBox.addActionListener(e -> { st.setPref("now_show", nowKeys[nowBox.getSelectedIndex()]); resume = "look"; ctx.restyle(); });
+        JPanel np = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        np.setOpaque(false);
+        np.add(Dialogs.chipsFor(nowBox));
+        c.add(row("Playing now shows", np));
         final JLabel msg = Look.label(" ", 12, Look.muted, false);
         c.add(buttons(msg,
-            Look.button("Reset", false, e -> { for (String k : new String[]{"ring_thick", "ring_size", "ring_style", "ring_fill", "ring_track", "name_size", "pic_size"}) st.setPref(k, ""); resume = "look"; ctx.restyle(); }),
+            Look.button("Reset", false, e -> { for (String k : new String[]{"ring_thick"
+, "ring_size", "ring_style", "ring_fill", "ring_track", "name_size", "pic_size", "now_show"}) st.setPref(k, ""); resume = "look"; ctx.restyle(); }),
             Look.button("Apply", true, e -> { Look.load(st); resume = "look"; ctx.restyle(); })));
         return c;
     }
