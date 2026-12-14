@@ -38,7 +38,7 @@ Double-click a card (or choose **Open details**) for the game window. It has tab
 
 ### Hidden achievements
 
-A hidden achievement you have not earned shows only its name and the share of players who have it; its description says "This is a hidden achievement. Its details will be shown once you have collected it." Click it and you are asked "Reveal its secrets?". **Reveal** shows the details and remembers your choice for that game; **Hide again** puts it back. Once you earn an achievement it always shows in full. Steam does not always give out the description of a hidden achievement, and when it does not, the card says so.
+A hidden achievement you have not earned shows its picture, its name and the share of players who have it; its description says "This is a hidden achievement. Its details will be shown once you have collected it." Once you earn it, it shows in full.
 
 ## Right-click menu
 

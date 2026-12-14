@@ -2,7 +2,6 @@ package app.achievementtracker.desktop;
 
 import app.achievementtracker.core.AchPins;
 import app.achievementtracker.core.Earned;
-import app.achievementtracker.core.HiddenReveal;
 import app.achievementtracker.core.Models.AchData;
 import app.achievementtracker.core.Models.Missing;
 import app.achievementtracker.core.Rarity;
@@ -57,7 +56,6 @@ final class AchTab {
         final String[] filter = {"all"};
         final int[] sort = {0};
         final int[] shown = {PAGE};
-        final java.util.Set<String> asking = new java.util.HashSet<>();
         final JLabel note = (JLabel) Look.label(" ", 12, Look.muted, false);
 
         // ---- controls: search and sort on one line, the filters under them
@@ -112,7 +110,7 @@ final class AchTab {
                 if (filter[0].equals("need") && r.got) continue;
                 if (filter[0].equals("hidden") && !(r.hidden && !r.got)) continue;
                 if (!q.isEmpty()) {
-                    boolean secret = r.hidden && !r.got && !HiddenReveal.has(store, pinKey, r.name);
+                    boolean secret = r.hidden && !r.got;
                     if (!r.name.toLowerCase(Locale.ROOT).contains(q) && (secret || !r.desc.toLowerCase(Locale.ROOT).contains(q))) continue;
                 }
                 out.add(r);
@@ -123,7 +121,7 @@ final class AchTab {
             else if (out.isEmpty()) list.add(plain("Nothing matches."));
             int n = Math.min(shown[0], out.size());
             for (int i = 0; i < n; i++) {
-                JComponent c = rowCard(ctx, steam, pinKey, out.get(i), asking, redraw[0]);
+                JComponent c = rowCard(ctx, steam, pinKey, out.get(i));
                 c.setAlignmentX(Component.LEFT_ALIGNMENT);
                 list.add(c);
                 list.add(Box.createVerticalStrut(8));
@@ -259,11 +257,9 @@ final class AchTab {
 
     // ---- one row -----------------------------------------------------------------------------------
 
-    private static JComponent rowCard(final Ctx ctx, final boolean steam, final int pinKey, final Row r, final java.util.Set<String> asking, final Runnable redraw) {
+    private static JComponent rowCard(final Ctx ctx, final boolean steam, final int pinKey, final Row r) {
         final Store store = ctx.store();
-        final boolean secret = r.hidden && !r.got && !HiddenReveal.has(store, pinKey, r.name);
-        final boolean revealed = r.hidden && !r.got && !secret;
-        final boolean asked = secret && asking.contains(r.name);
+        final boolean secret = r.hidden && !r.got;
         JPanel p = new JPanel(new BorderLayout(14, 0)) {
             @Override protected void paintComponent(Graphics g0) {
                 Graphics2D g = (Graphics2D) g0.create();
@@ -279,7 +275,7 @@ final class AchTab {
         };
         p.setOpaque(false);
         p.setBorder(BorderFactory.createEmptyBorder(10, 14, 10, 14));
-        p.add(icon(r, secret), BorderLayout.WEST);
+        p.add(icon(r), BorderLayout.WEST);
 
         JPanel text = new JPanel(new BorderLayout(0, 3));
         text.setOpaque(false);
@@ -287,37 +283,12 @@ final class AchTab {
         head.setOpaque(false);
         head.add(Look.label(r.name, 14, r.got ? Look.acc : Look.text, true));
         if (secret) head.add(Look.label("Hidden", 11, Look.muted, false));
-        if (revealed) head.add(Look.label("Revealed", 11, Look.acc, false));
         text.add(head, BorderLayout.NORTH);
         JPanel body = new JPanel();
         body.setOpaque(false);
         body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
-        if (secret && !asked) {
-            body.add(left(Look.wrapped(HIDDEN_NOTE, 12, Look.muted)));
-            p.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-            p.setToolTipText("Click to see this achievement's details");
-            p.addMouseListener(new MouseAdapter() { @Override public void mouseClicked(MouseEvent e) { asking.add(r.name); redraw.run(); } });
-        } else if (asked) {
-            body.add(left(Look.wrapped("Reveal its secrets? You can hide them again later.", 12, Look.muted)));
-            body.add(Box.createVerticalStrut(6));
-            JPanel b = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
-            b.setOpaque(false);
-            b.setAlignmentX(Component.LEFT_ALIGNMENT);
-            b.add(Look.button("Reveal", true, e -> { HiddenReveal.set(store, pinKey, r.name, true); asking.remove(r.name); redraw.run(); }));
-            b.add(Look.button("Keep hidden", false, e -> { asking.remove(r.name); redraw.run(); }));
-            body.add(b);
-        } else {
-            String d = r.desc.isEmpty() ? (revealed ? "Steam does not share this one's details until it is unlocked." : "") : r.desc;
-            if (!d.isEmpty()) body.add(left(Look.wrapped(d, 12, Look.muted)));
-            if (revealed) {
-                JComponent again = Look.label("Hide again", 12, Look.acc, false);
-                again.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-                again.setAlignmentX(Component.LEFT_ALIGNMENT);
-                again.setBorder(BorderFactory.createEmptyBorder(4, 0, 0, 0));
-                again.addMouseListener(new MouseAdapter() { @Override public void mouseClicked(MouseEvent e) { HiddenReveal.set(store, pinKey, r.name, false); redraw.run(); } });
-                body.add(again);
-            }
-        }
+        if (secret) body.add(left(Look.wrapped(HIDDEN_NOTE, 12, Look.muted)));
+        else if (!r.desc.isEmpty()) body.add(left(Look.wrapped(r.desc, 12, Look.muted)));
         text.add(body, BorderLayout.CENTER);
         p.add(text, BorderLayout.CENTER);
 
@@ -340,8 +311,8 @@ final class AchTab {
 
     private static JComponent left(JComponent c) { c.setAlignmentX(Component.LEFT_ALIGNMENT); return c; }
 
-    /** The achievement's picture (greyed until you have it), or a padlock while it is hidden. */
-    private static JComponent icon(final Row r, final boolean secret) {
+    /** The achievement's picture (greyed until you have it), or a padlock when no picture is known. */
+    private static JComponent icon(final Row r) {
         final JComponent[] self = new JComponent[1];
         self[0] = new JComponent() {
             @Override public Dimension getPreferredSize() { int d = Math.round(44 * Look.scale); return new Dimension(d, d); }
@@ -353,7 +324,7 @@ final class AchTab {
                 Shape clip = new Look.RR(x, y, d, d, 10, 10);
                 g.setColor(Look.c(ThemeMath.mix(Look.card, Look.bg, 0.6)));
                 g.fill(clip);
-                BufferedImage img = secret || r.icon.isEmpty() ? null : Images.get(r.icon, () -> SwingUtilities.invokeLater(() -> self[0].repaint()));
+                BufferedImage img = r.icon.isEmpty() ? null : Images.get(r.icon, () -> SwingUtilities.invokeLater(() -> self[0].repaint()));
                 if (img != null) {
                     Shape old = g.getClip();
                     g.clip(clip);
@@ -364,7 +335,7 @@ final class AchTab {
                     g.setColor(Look.c(Look.acc));
                     g.setStroke(new BasicStroke(Math.max(2.5f, d / 12f), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
                     g.drawPolyline(new int[]{x + d * 3 / 10, x + d * 9 / 20, x + d * 7 / 10}, new int[]{y + d / 2, y + d * 13 / 20, y + d * 7 /20}, 3);
-                } else if (secret || !r.got) {
+                } else {
                     g.setColor(Look.c(Look.muted));
                     int bw = d / 2, bh = d * 5 / 12, bx = x + (d - bw) / 2, by = y + d / 2 - 1;
                     g.fillRoundRect(bx, by, bw, bh, 5, 5);

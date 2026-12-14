@@ -1154,3 +1154,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.73.3
 - **A closer look at a trading card.** Click a card on the Cards tab and it grows from its place to the middle of the window, with its name and whether you own it. Click anywhere or press Escape and it shrinks back.
+
+### 1.73.4
+- **Hidden achievements show their own picture.** The padlock placeholder is gone: an achievement you have not earned shows its real icon (dimmed, like the others). The padlock only appears when Steam gave no picture at all.
+- **Removed the "Reveal its secrets?" step.** It could not show the real details for most games, so a hidden achievement now simply says it is hidden until you collect it.

@@ -268,15 +268,6 @@ public class CoreTests {
 
     static void notesAndCards() throws Exception {
         MemoryStore st = new MemoryStore();
-        check(!HiddenReveal.has(st, 7, "Secret"), "nothing revealed at first");
-        HiddenReveal.set(st, 7, "Secret", true);
-        check(HiddenReveal.has(st, 7, "Secret") && !HiddenReveal.has(st, 8, "Secret"), "reveal is per game");
-        HiddenReveal.set(st, 7, "Odd|name \"x\"", true);
-        check(HiddenReveal.has(st, 7, "Odd|name \"x\""), "reveal keeps odd names");
-        HiddenReveal.set(st, 7, "Secret", false);
-        check(!HiddenReveal.has(st, 7, "Secret"), "hide again");
-        HiddenReveal.forget(st, 7);
-        check(!HiddenReveal.has(st, 7, "Odd|name \"x\""), "forget a game's reveals");
 
         check(MarkdownLite.toHtml("**a** and _b_ and ~~c~~ and <u>d</u>").equals("<p><b>a</b> and <i>b</i> and <s>c</s> and <u>d</u></p>"), "markdown inline marks");
         check(MarkdownLite.toHtml("<script>x</script>").contains("&lt;script&gt;"), "markdown escapes tags");
