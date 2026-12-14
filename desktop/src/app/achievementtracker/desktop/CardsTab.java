@@ -127,7 +127,18 @@ final class CardsTab {
                 g.dispose();
             }
         };
-        self[0].setToolTipText(c.name + (c.copies > 0 ? " (you have " + c.copies + ")" : " (you do not have this one)"));
+        self[0].setToolTipText(c.name + (c.copies > 0 ? " (you have " + c.copies + ")" : " (you do not have this one)") + " - click for a closer look");
+        self[0].setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        self[0].addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseClicked(java.awt.event.MouseEvent e) {
+                JRootPane rp = SwingUtilities.getRootPane(self[0]);
+                if (rp == null || !SwingUtilities.isLeftMouseButton(e)) return;
+                int w = self[0].getWidth();
+                int cw = Math.min(w - 8, Math.round(120 * Look.scale)), cx = (w - cw) / 2, ph = Math.round(cw * 1.3f);
+                Point at = SwingUtilities.convertPoint(self[0], cx, 0, rp.getLayeredPane());
+                Zoom.open(rp.getLayeredPane(), new Rectangle(at.x, at.y, cw, ph), c);
+            }
+        });
         return self[0];
     }
 
@@ -140,4 +151,99 @@ final class CardsTab {
         } catch (Exception e) { /* only a help for fixing the reader */ }
     }
 
+
+    /** A card enlarged over the window: it grows from where it was clicked to the middle of the window; a click, or Escape, shrinks it back. */
+    private static final class Zoom extends JComponent {
+        private static final int MS = 260;
+        private final JLayeredPane lp;
+        private final Rectangle from;
+        private final TradingCards.Card card;
+        private final javax.swing.Timer timer;
+        private long started;
+        private boolean closing;
+        private float t;                                   // 0 = at the card's place, 1 = fully enlarged
+
+        static void open(JLayeredPane lp, Rectangle from, TradingCards.Card card) {
+            for (Component k : lp.getComponentsInLayer(JLayeredPane.DRAG_LAYER)) if (k instanceof Zoom) return;      // one at a time
+            Zoom z = new Zoom(lp, from, card);
+            lp.add(z, JLayeredPane.DRAG_LAYER);
+            z.setBounds(0, 0, lp.getWidth(), lp.getHeight());
+            z.requestFocusInWindow();
+            z.start(false);
+        }
+
+        private Zoom(JLayeredPane lp, Rectangle from, TradingCards.Card card) {
+            this.lp = lp; this.from = from; this.card = card;
+            setOpaque(false);
+            setFocusable(true);
+            setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mousePressed(java.awt.event.MouseEvent e) { start(true); } });
+            getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_ESCAPE, 0), "close");
+            getActionMap().put("close", new AbstractAction() { @Override public void actionPerformed(java.awt.event.ActionEvent e) { start(true); } });
+            timer = new javax.swing.Timer(15, e -> step());
+        }
+
+        private void start(boolean close) {
+            if (close && closing) return;
+            closing = close;
+            started = System.currentTimeMillis() - (long) ((close ? 1 - t : t) * MS);        // carry on from wherever it is, so a quick click does not jump
+            timer.start();
+        }
+
+        private void step() {
+            float p = Math.min(1f, (System.currentTimeMillis() - started) / (float) MS);
+            t = closing ? 1 - p : p;
+            if (p >= 1f) { timer.stop(); if (closing) { lp.remove(this); lp.repaint(); return; } }
+            repaint();
+        }
+
+        private static float ease(float x) { float u = 1 - x; return 1 - u * u * u; }
+
+        @Override protected void paintComponent(Graphics g0) {
+            Graphics2D g = (Graphics2D) g0.create();
+            Look.aa(g);
+            float e = ease(t);
+            g.setColor(new Color(0, 0, 0, Math.round(185 * e)));
+            g.fillRect(0, 0, getWidth(), getHeight());
+            int th = Math.round(Math.min(getHeight() * 0.68f, getWidth() / 1.3f * 0.8f)), tw = Math.round(th / 1.3f);
+            int tx = (getWidth() - tw) / 2, ty = Math.round((getHeight() - th) / 2f - 34 * Look.scale);
+            int x = Math.round(from.x + (tx - from.x) * e), y = Math.round(from.y + (ty - from.y) * e);
+            int w = Math.round(from.width + (tw - from.width) * e), h = Math.round(from.height + (th - from.height) * e);
+            Shape clip = new Look.RR(x, y, w, h, 8 + 10 * e, 8 + 10 * e);
+            for (int i = 8; i >= 1; i--) {                                         // a soft shadow that grows with the card
+                g.setColor(new Color(0, 0, 0, Math.round(10 * e)));
+                g.fill(new Look.RR(x - i, y - i + 6 * e, w + 2 * i, h + 2 * i, 12 + i, 12 + i));
+            }
+            g.setColor(Look.c(ThemeMath.mix(Look.card, Look.bg, 0.6)));
+            g.fill(clip);
+            BufferedImage img = card.image.isEmpty() ? null : Images.get(card.image, () -> SwingUtilities.invokeLater(this::repaint));
+            if (img != null) {
+                Shape old = g.getClip();
+                g.clip(clip);
+                if (!card.owned()) g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.55f));
+                Images.cover(g, img, x, y, w, h);
+                g.setClip(old);
+                g.setComposite(AlphaComposite.SrcOver);
+            }
+            g.setColor(Look.c(card.owned() ? Look.acc : Look.line));
+            g.setStroke(new BasicStroke(1.5f + 1.5f * e));
+            g.draw(clip);
+            float fade = Math.max(0f, (e - 0.55f) / 0.45f);                       // the words come in once the card is nearly there
+            if (fade > 0) {
+                g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, fade));
+                g.setFont(Look.f(18, true));
+                FontMetrics fm = g.getFontMetrics();
+                String name = card.name + (card.copies > 1 ? "  (" + card.copies + ")" : "");
+                g.setColor(Color.WHITE);
+                int base = ty + th + fm.getAscent() + Math.round(16 * Look.scale);
+                g.drawString(name, (getWidth() - fm.stringWidth(name)) / 2, base);
+                g.setFont(Look.f(13, false));
+                fm = g.getFontMetrics();
+                String sub = (card.owned() ? "You have this card" : "You do not have this card yet") + "   \u00B7   Click anywhere to close";
+                g.setColor(new Color(255, 255, 255, 190));
+                g.drawString(sub, (getWidth() - fm.stringWidth(sub)) / 2, base + Math.round(26 * Look.scale));
+            }
+            g.dispose();
+        }
+    }
 }

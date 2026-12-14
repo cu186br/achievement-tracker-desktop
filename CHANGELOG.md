@@ -1151,3 +1151,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.73.2
 - **Cards open in Steam.** View in inventory and Open the card page now open inside the Steam app when it is installed, and in your browser only when it is not. The Sell on the market button is gone.
 - **Achievement descriptions.** When Steam's two lists leave a description out, the game's public achievements page is read to fill it in. And when the Achievements tab cannot read the full list from Steam, it now says why under the list instead of quietly showing the saved one.
+
+### 1.73.3
+- **A closer look at a trading card.** Click a card on the Cards tab and it grows from its place to the middle of the window, with its name and whether you own it. Click anywhere or press Escape and it shrinks back.
