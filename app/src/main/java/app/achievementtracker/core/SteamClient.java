@@ -175,6 +175,29 @@ public final class SteamClient {
         return out;
     }
 
+    /** One achievement as the game describes it: its shown name and details, whether it is hidden, and its picture. */
+    public static final class SchemaAch {
+        public String api = "", name = "", desc = "", icon = "";
+        public boolean hidden;
+    }
+
+    /** Every achievement of a game in the game's own order, with the hidden flag and the description when Steam gives one. */
+    public List<SchemaAch> schema(int appid) throws SteamException {
+        Object o = get(API + "ISteamUserStats/GetSchemaForGame/v2/?key=" + enc(key) + "&appid=" + appid + "&l=english", "achievement details for " + appid);
+        List<SchemaAch> out = new ArrayList<>();
+        for (Object x : Json.list(Json.path(o, "game", "availableGameStats", "achievements"))) {
+            Map<String, Object> m = Json.map(x);
+            SchemaAch a = new SchemaAch();
+            a.api = Json.str(m.get("name"), "");
+            a.name = Json.str(m.get("displayName"), a.api);
+            a.desc = Json.str(m.get("description"), "");
+            a.icon = iconUrl(appid, Json.str(m.get("icon"), ""));
+            a.hidden = Json.lng(m.get("hidden"), 0) == 1;
+            out.add(a);
+        }
+        return out;
+    }
+
     /** The picture of each achievement of a game, as a web address, by internal name and by shown name. Empty when Steam does not say. */
     public Map<String, String> achievementIcons(int appid) throws SteamException {
         Object o = get(API + "ISteamUserStats/GetSchemaForGame/v2/?key=" + enc(key) + "&appid=" + appid + "&l=english", "achievement pictures for " + appid);

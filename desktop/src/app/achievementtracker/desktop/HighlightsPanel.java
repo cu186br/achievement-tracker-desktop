@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** One page for what is worth a look: this week, goals, what to finish next, rare achievements, a timeline, tags, pins and the last update. */
+/** One page for what is worth a look: this week, what to finish next, rare achievements, a timeline, tags, pins and the last update. */
 final class HighlightsPanel extends JPanel {
     private final Ctx ctx;
 
@@ -38,7 +38,6 @@ final class HighlightsPanel extends JPanel {
         JPanel grid = new JPanel(new Wall());
         grid.setOpaque(false);
         grid.add(weekCard());
-        grid.add(goalsCard());
         grid.add(nextCard());
         grid.add(rareCard());
         grid.add(ownedRareCard());
@@ -179,40 +178,7 @@ final class HighlightsPanel extends JPanel {
         sh.setVisible(true);
     }
 
-    // ---- goals ----------------------------------------------------------------------------------
-
-    private JComponent goalsCard() {
-        final Store s = ctx.store();
-        final List<Extras.Goal> goals = Extras.goals(s);
-        JPanel c = card("Goals", goals.isEmpty() ? null : goals.size() + (goals.size() == 1 ? " goal" : " goals"));
-        JPanel b = body();
-        if (goals.isEmpty()) b.add(note("Set a target, like 5,000 achievements or 20 games finished, and watch the bar fill."));
-        for (final Extras.Goal g : goals) {
-            long p = Extras.progress(s, g, ctx.now(), ctx.tz());
-            boolean done = p >= g.target;
-            JPanel r = new JPanel(new BorderLayout(8, 2));
-            r.setOpaque(false);
-            r.setAlignmentX(LEFT_ALIGNMENT);
-            JPanel top = new JPanel(new BorderLayout());
-            top.setOpaque(false);
-            top.add(new Look.Marquee((done ? "✓  " : "") + Extras.title(s, g), 13, done ? Look.acc : Look.text, true), BorderLayout.CENTER);
-            top.add(Look.label(Look.num(Math.min(p, g.target * 100)) + " / " + Look.num(g.target), 12, Look.muted, false), BorderLayout.EAST);
-            r.add(top, BorderLayout.NORTH);
-            r.add(new Look.Bar(Math.min(1.0, (double) p / g.target), 8), BorderLayout.CENTER);
-            r.setMaximumSize(new Dimension(Integer.MAX_VALUE, 60));
-            r.setBorder(BorderFactory.createEmptyBorder(0, 0, 8, 0));
-            r.putClientProperty("goal", g);
-            b.add(r);
-        }
-        reorderable(b, ctx, true);
-        c.add(Look.scrollCapped(ProfilePanel.wrapClear(b), Math.round(300 * Math.max(1f, Look.scale))), BorderLayout.CENTER);
-        JPanel bb = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-        bb.setOpaque(false);
-        if (!goals.isEmpty()) bb.add(Look.button("Edit goals", false, e -> manageGoals(ctx)));
-        bb.add(Look.button("Add a goal", true, e -> addGoal(ctx)));
-        c.add(bb, BorderLayout.SOUTH);
-        return c;
-    }
+    // ---- goals: their page is GoalsPanel; the editing helpers below are shared with the Profile card ----
 
     static void addGoal(final Ctx ctx) { editGoal(ctx, null, null); }
 
@@ -371,7 +337,7 @@ final class HighlightsPanel extends JPanel {
      * Lets the goal rows in this column be dragged up and down by clicking on them (not on their buttons).
      * Each row carries its goal as the "goal" property; the new order is saved when the mouse is let go.
      */
-    private static void reorderable(final JPanel rows, final Ctx ctx, final boolean refresh) {
+    static void reorderable(final JPanel rows, final Ctx ctx, final boolean refresh) {
         final Lift lift = new Lift();
         for (final Component row : rows.getComponents()) {
             if (!(row instanceof JComponent) || ((JComponent) row).getClientProperty("goal") == null) continue;
@@ -420,7 +386,7 @@ final class HighlightsPanel extends JPanel {
         if (part instanceof Container) for (Component k : ((Container) part).getComponents()) hookDrag(k, row, rows, lift, ctx, refresh);
     }
 
-    private static int indexOf(List<Extras.Goal> l, Extras.Goal g) {
+    static int indexOf(List<Extras.Goal> l, Extras.Goal g) {
         for (int i = 0; i < l.size(); i++) if (l.get(i).type.equals(g.type) && l.get(i).target == g.target && l.get(i).appid == g.appid && l.get(i).name.equals(g.name)) return i;
         return -1;
     }

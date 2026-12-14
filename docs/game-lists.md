@@ -29,7 +29,16 @@ You can set the status by hand (right-click) and set it back to automatic. Finis
 
 ## The game window
 
-Double-click a card (or choose **Open details**) for the game window: banner, status, collected, done, left, hours, last played, last unlock, the achievements you still need (easiest first, with the share of players who have each), your rarest unlocks in the game, an **Achievement sets** section for games that have sets, and your **Notes** for it.
+Double-click a card (or choose **Open details**) for the game window. It has tabs along the top:
+
+- **Overview:** the banner, status, collected, done, left, hours, last played and last unlock, with quick facts on the right (achievements still needed, your rarest unlock, trading cards, your notes; click one to open its tab), the **Achievement sets** section for games that have sets, and the **Play in Steam** and **Open store page** buttons (or **Play in emulator** and **Open on RetroAchievements**).
+- **Achievements:** every achievement in the game, with a **search** box, a **sort** menu (game order, rarest first, easiest first, recently unlocked, name) and filters for **All**, **Collected**, **Uncollected** and **Hidden**. The star on an achievement you still need pins it to your Goals. The full list is read from Steam when the tab opens (Settings needs your Steam key and ID); without that, or when Steam cannot be reached, it shows what is saved: the achievements you still need and your rarest unlocks. RetroAchievements games show the same saved list.
+- **Notes:** your notes for the game, with a toolbar for **bold**, *italic*, underline, ~~strikethrough~~, bullet, numbered and checkbox lists, headings and links. A preview on the right shows how it looks. Typing `-` or `1.` starts a list and Enter continues it; Ctrl+B, Ctrl+I and Ctrl+U format the selection. It saves as you type. Notes are plain text with a little markdown, so older notes open unchanged.
+- **Cards** (Steam games): the game's trading cards as pictures, the ones you own in colour and the missing ones dimmed, with how many copies you hold and how many card drops are left, plus buttons for your Steam inventory, the Steam market and the card page. They are read from your public profile's card page (your Steam **Game details** must be public) and kept for a day. If a game has no cards the tab says so.
+
+### Hidden achievements
+
+A hidden achievement you have not earned shows only its name and the share of players who have it; its description says "This is a hidden achievement. Its details will be shown once you have collected it." Click it and you are asked "Reveal its secrets?". **Reveal** shows the details and remembers your choice for that game; **Hide again** puts it back. Once you earn an achievement it always shows in full. Steam does not always give out the description of a hidden achievement, and when it does not, the card says so.
 
 ## Right-click menu
 

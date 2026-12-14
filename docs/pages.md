@@ -1,8 +1,8 @@
 # The pages
 
-The menu on the left lists the pages. **Drag a menu button up or down to reorder them** (the order is remembered, and Ctrl+1 to Ctrl+8 follow it). Your level is always shown at the bottom of the menu. A theme may move the menu (to the top, the right, the bottom) but the pages are always the same.
+The menu on the left lists the pages. **Drag a menu button up or down to reorder them** (the order is remembered, and Ctrl+1 to Ctrl+9 follow it). Your level is always shown at the bottom of the menu. A theme may move the menu (to the top, the right, the bottom) but the pages are always the same.
 
-- [Profile](#profile) · [Highlights](#highlights) · [Levels](#levels) · [Statistics](#statistics) · [Library](#library) · [Other games](#other-games) · [Social](#social) · [Settings](#settings)
+- [Profile](#profile) · [Highlights](#highlights) · [Goals](#goals) · [Levels](#levels) · [Statistics](#statistics) · [Library](#library) · [Other games](#other-games) · [Social](#social) · [Settings](#settings)
 
 ## The status line
 
@@ -32,7 +32,11 @@ Your player card shows your name, picture, Steam level, the year you joined, you
 
 ## Highlights
 
-This week (with **Weekly** and **Yearly recap** pop-ups), Goals, **Next to finish**, **Rare achievements to chase** (the rarest ones you still need), **Your rarest achievements**, a **Timeline** of your latest unlocks, **Since your last update**. Clicking a tag opens the Library filtered to it.
+This week (with **Weekly** and **Yearly recap** pop-ups), **Next to finish**, **Rare achievements to chase** (the rarest ones you still need), **Your rarest achievements**, a **Timeline** of your latest unlocks, **Since your last update**. Clicking a tag opens the Library filtered to it.
+
+## Goals
+
+Every goal you set, and every achievement you pinned with the star, each with a progress bar. **Add a goal** sits at the top right; each goal has **Edit** and **Remove**, and you can drag a goal up or down to reorder it. The filters show **All**, **Running**, **Done** or **Pinned achievements**. The same goals also show on the Goals card on Profile. See [goals](levels-xp-badges.md#goals).
 
 ## Levels
 

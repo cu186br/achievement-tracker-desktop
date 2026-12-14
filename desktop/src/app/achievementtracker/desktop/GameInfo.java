@@ -55,30 +55,68 @@ final class GameInfo {
         }
 
         final Sheet d = new Sheet(ctx.frame(), title);
-        JPanel root = new JPanel(new BorderLayout(18, 0));
+        final JPanel root = new JPanel(new BorderLayout(0, 14));
         root.setBackground(Look.c(Look.bg));
-        root.setBorder(BorderFactory.createEmptyBorder(20, 20, 18, 20));
+        root.setBorder(BorderFactory.createEmptyBorder(14, 20, 18, 20));
 
-        // ---- left: header card + notes
-        JPanel left = new JPanel(new BorderLayout(0, 16));
-        left.setOpaque(false);
-        left.add(header(ctx, store, steam, sg, title, bannerUrl, statusNow, stats), BorderLayout.NORTH);
-
-        // ---- right: what is still missing
-        final JComponent list = achievementsCard(ctx, store, steam, sg, key, miss);
-        root.add(list, BorderLayout.EAST);
-
-        // ---- notes, under the numbers
+        // ---- the four tabs: Overview, Achievements, Notes and (Steam only) Cards. Each is built the first time it is opened.
+        final String[][] tabs = steam ? new String[][]{{"overview", "Overview"}, {"ach", "Achievements"}, {"notes", "Notes"}, {"cards", "Cards"}}
+                                      : new String[][]{{"overview", "Overview"}, {"ach", "Achievements"}, {"notes", "Notes"}};
+        final CardLayout cl = new CardLayout();
+        final JPanel pages = new JPanel(cl);
+        pages.setOpaque(false);
         final Runnable[] saveNote = new Runnable[1];
-        left.add(notesCard(ctx, store, noteKey, saveNote), BorderLayout.CENTER);
-        root.add(left, BorderLayout.CENTER);
+        final java.util.Set<String> built = new java.util.HashSet<>();
+        final JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        bar.setOpaque(false);
+        final String fTitle = title, fBanner = bannerUrl, fNoteKey = noteKey, fStatus = statusNow;
+        final String[][] fStats = stats;
+        final List<Missing> fMiss = miss;
+        final java.util.function.Consumer<String> open = new java.util.function.Consumer<String>() {
+            @Override public void accept(String id) {
+                if (built.add(id)) {
+                    JComponent c;
+                    if (id.equals("overview")) c = overviewTab(ctx, store, steam, sg, key, fTitle, fBanner, fStatus, fStats, fMiss, this);
+                    else if (id.equals("ach")) c = AchTab.build(ctx, steam, key, fTitle);
+                    else if (id.equals("notes")) c = NotesTab.build(ctx, store, fNoteKey, saveNote);
+                    else c = CardsTab.build(ctx, key);
+                    pages.add(c, id);
+                    pages.revalidate();
+                }
+                cl.show(pages, id);
+                bar.removeAll();
+                for (int i = 0; i < tabs.length; i++) bar.add(tabButton(tabs[i][1], tabs[i][0].equals(id), tabs[i][0], this));
+                bar.revalidate();
+                bar.repaint();
+            }
+        };
+        open.accept("overview");
+        root.add(bar, BorderLayout.NORTH);
+        root.add(pages, BorderLayout.CENTER);
 
         d.setContentPane(root);
-        d.onClose(saveNote[0]);
+        d.onClose(() -> { if (saveNote[0] != null) saveNote[0].run(); });
         d.setSize(1600, 1000);
         d.setMinimumSize(new Dimension(860, 560));
         d.setLocationRelativeTo(ctx.frame());
         d.setVisible(true);
+    }
+
+    /** One tab button; the open tab is drawn as the primary button. */
+    private static JButton tabButton(String label, boolean on, final String id, final java.util.function.Consumer<String> open) {
+        return Look.button(label, on, e -> open.accept(id));
+    }
+
+    /** The Overview tab: the banner and numbers on the left, on the right the quick facts and the play buttons. */
+    private static JComponent overviewTab(final Ctx ctx, final Store store, final boolean steam, final Game sg, final int key, String title, String bannerUrl, String statusNow, String[][] stats, List<Missing> miss, final java.util.function.Consumer<String> open) {
+        JPanel row = new JPanel(new BorderLayout(18, 0));
+        row.setOpaque(false);
+        JPanel left = new JPanel(new BorderLayout(0, 16));
+        left.setOpaque(false);
+        left.add(header(ctx, store, steam, sg, title, bannerUrl, statusNow, stats), BorderLayout.NORTH);
+        row.add(left, BorderLayout.CENTER);
+        row.add(overviewRight(ctx, store, steam, sg, key, miss, open), BorderLayout.EAST);
+        return row;
     }
 
     /** A RetroAchievements game's title, for a question about it. */
@@ -112,71 +150,30 @@ final class GameInfo {
                 {"Last award", date(rg.lastAward)}};
     }
 
-    /** The right-hand card: the achievements you still need (grouped by set when the game has sets), your rarest unlocks, and the play buttons. */
-    private static JComponent achievementsCard(final Ctx ctx, final Store store, final boolean steam, final Game sg, final int key, List<Missing> miss) {
-        final JComponent[] rareHead = new JComponent[1];
+    /** The right-hand card of the Overview: a few quick facts (each opens its tab), the achievement sets when the game has any, and the play buttons. */
+    private static JComponent overviewRight(final Ctx ctx, final Store store, final boolean steam, final Game sg, final int key, List<Missing> miss, final java.util.function.Consumer<String> open) {
         Look.Card list = new Look.Card(new BorderLayout(0, 10), 18);
-        JPanel lh = new JPanel(new BorderLayout());
-        lh.setOpaque(false);
-        final JLabel lhTitle = (JLabel) Look.label("Achievements you still need", 16, Look.text, true);
-        final JLabel lhCount = (JLabel) Look.label(miss.size() + " left", 12, Look.muted, false);
-        lh.add(lhTitle, BorderLayout.WEST);
-        lh.add(lhCount, BorderLayout.EAST);
-        list.add(lh, BorderLayout.NORTH);
+        list.add(Look.label("At a glance", 16, Look.text, true), BorderLayout.NORTH);
+        JPanel col = new JPanel();
+        col.setOpaque(false);
+        col.setLayout(new BoxLayout(col, BoxLayout.Y_AXIS));
+        col.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 6));
         final java.util.List<app.achievementtracker.core.Rarity.Own> mine = app.achievementtracker.core.Rarity.forGame(store, steam ? key : -key);
-        if (miss.isEmpty() && mine.isEmpty() && !(steam && app.achievementtracker.core.Sets.has(store, key))) {
-            list.add(Look.label(steam && sg.total <= 0 ? "No achievement list yet. Press Update now." : "Nothing left. You have them all.", 13, Look.muted, false), BorderLayout.CENTER);
-        } else {
-            JPanel col = new JPanel();
-            col.setOpaque(false);
-            col.setLayout(new BoxLayout(col, BoxLayout.Y_AXIS));
-            col.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 6));
-            final boolean hasSets = steam && !app.achievementtracker.core.Sets.progress(store, key).isEmpty();
-            if (steam) addSets(col, store, key, steam, ctx);
-            if (hasSets) { /* with sets, the achievements show under the set that is open, not in one long list */ }
-            else if (miss.isEmpty()) {
-                JComponent none = Look.label("Nothing left. You have them all.", 13, Look.muted, false);
-                none.setAlignmentX(Component.LEFT_ALIGNMENT);
-                col.add(none);
-                col.add(Box.createVerticalStrut(10));
-            }
-            for (Missing m : hasSets ? java.util.Collections.<Missing>emptyList() : miss) {
-                JComponent c = row(m, steam, ctx, steam ? key : -key);
-                c.setAlignmentX(Component.LEFT_ALIGNMENT);
-                col.add(c);
-                col.add(Box.createVerticalStrut(8));
-            }
-            if (!mine.isEmpty()) {
-                JComponent h = Look.label("Your rarest unlocks in this game", 16, Look.text, true);
-                h.setAlignmentX(Component.LEFT_ALIGNMENT);
-                h.setBorder(BorderFactory.createEmptyBorder(10, 0, 8, 0));
-                rareHead[0] = h;
-                col.add(h);
-                for (app.achievementtracker.core.Rarity.Own o : mine) {
-                    JComponent c = row(new Missing(o.name, o.desc, o.pct), true, ctx, null);
-                    c.setAlignmentX(Component.LEFT_ALIGNMENT);
-                    col.add(c);
-                    col.add(Box.createVerticalStrut(8));
-                }
-            }
-            JComponent top = ProfilePanel.wrapTop(col);
-            top.setBackground(Look.c(Look.card));
-            final JScrollPane sp = Look.scroll(top);
-            sp.getViewport().setBackground(Look.c(Look.card));
-            list.add(sp, BorderLayout.CENTER);
-            if (!mine.isEmpty() && rareHead[0] != null) {
-                final int nMine = mine.size(), nMiss = miss.size();
-                final JComponent rh = rareHead[0];
-                // once the "rarest unlocks" heading has scrolled up past the top, it takes the place of the card's own title
-                sp.getViewport().addChangeListener(ev -> {
-                    int y = SwingUtilities.convertPoint(rh.getParent(), rh.getLocation(), sp.getViewport().getView()).y;
-                    boolean past = y <= sp.getViewport().getViewPosition().y + 2;
-                    String t = past ? "Your rarest unlocks in this game" : "Achievements you still need";
-                    String c = past ? nMine + " shown" : nMiss + " left";
-                    if (!lhTitle.getText().equals(t)) { lhTitle.setText(t); lhCount.setText(c); }
-                });
-            }
+        col.add(fact("Achievements still needed", miss.isEmpty() ? (steam && sg.total <= 0 ? "No list yet. Press Update now." : "None. You have them all.") : miss.size() + " left", "ach", open));
+        if (!mine.isEmpty()) col.add(fact("Your rarest unlock", mine.get(0).name + (mine.get(0).pct >= 0 ? "  \u00B7  " + String.format(java.util.Locale.US, "%.1f%%", mine.get(0).pct) : ""), "ach", open));
+        if (steam) {
+            app.achievementtracker.core.TradingCards.Info ci = app.achievementtracker.core.TradingCards.load(store, key);
+            col.add(fact("Trading cards", ci == null ? "Open to see them" : !ci.has() ? "None for this game" : ci.owned() + " of " + ci.cards.size() + " collected" + (ci.drops > 0 ? "  \u00B7  " + ci.drops + (ci.drops == 1 ? " drop left" : " drops left") : ""), "cards", open));
         }
+        String note = store.pref(steam ? "note:" + key : "rnote:" + key, "");
+        col.add(fact("Notes", note.trim().isEmpty() ? "Nothing written yet" : firstLine(note), "notes", open));
+        if (steam) addSets(col, store, key, steam, ctx);
+        JComponent top = ProfilePanel.wrapTop(col);
+        top.setBackground(Look.c(Look.card));
+        final JScrollPane sp = Look.scroll(top);
+        sp.getViewport().setBackground(Look.c(Look.card));
+        list.add(sp, BorderLayout.CENTER);
+
         JPanel go = new JPanel(new GridLayout(1, 0, 8, 0));
         go.setOpaque(false);
         if (steam) { go.add(Look.button("Play in Steam", false, e -> SteamLink.play(ctx.frame(), key))); go.add(Look.button("Open store page", false, e -> SteamLink.openStore(key))); }
@@ -196,32 +193,43 @@ final class GameInfo {
         if (!steam && app.achievementtracker.core.Emulators.seconds(store, key) > 0) south.add(Look.label("Played in the emulator from this program: " + Emu.duration(app.achievementtracker.core.Emulators.seconds(store, key)), 12, Look.muted, false), BorderLayout.NORTH);
         south.add(go, BorderLayout.CENTER);
         list.add(south, BorderLayout.SOUTH);
-        list.setPreferredSize(new Dimension(Math.round(640 * Look.scale), 100));
+        list.setPreferredSize(new Dimension(Math.round(560 * Look.scale), 100));
         return list;
     }
 
-    /** The notes card: a text box saved with its button, and by the returned Runnable (saveOut[0]) when the window closes. */
-    private static JComponent notesCard(final Ctx ctx, final Store store, final String noteKey, Runnable[] saveOut) {
-        Look.Card notes = new Look.Card(new BorderLayout(0, 10), 18);
-        notes.add(Look.label("Notes", 16, Look.text, true), BorderLayout.NORTH);
-        final JTextArea note = new JTextArea(store.pref(noteKey, ""));
-        note.setLineWrap(true);
-        note.setWrapStyleWord(true);
-        note.setFont(Look.f(13, false));
-        note.setBackground(Look.c(ThemeMath.mix(Look.card, Look.bg, 0.45)));
-        note.setForeground(Look.c(Look.text));
-        note.setCaretColor(Look.c(Look.text));
-        note.setBorder(BorderFactory.createEmptyBorder(10, 12, 10, 12));
-        JScrollPane nsp = Look.scroll(note);
-        nsp.getViewport().setBackground(note.getBackground());
-        notes.add(nsp, BorderLayout.CENTER);
-        JPanel nb = new JPanel(new GridLayout(0, 1, 0, 8));
-        nb.setOpaque(false);
-        final Runnable saveNote = () -> { if (!note.getText().equals(store.pref(noteKey, ""))) { store.setPref(noteKey, note.getText()); ctx.changed(); } };
-        nb.add(Look.button("Save", true, e -> { saveNote.run(); ctx.say("Saved"); }));
-        notes.add(nb, BorderLayout.SOUTH);
-        saveOut[0] = saveNote;
-        return notes;
+    private static String firstLine(String note) {
+        String l = note.trim().split("\n", 2)[0].replaceAll("[#*_~>\\[\\]]", "").trim();
+        return l.length() > 60 ? l.substring(0, 58) + "\u2026" : l;
+    }
+
+    /** One quick fact: a small heading and its value; clicking it opens the tab it belongs to. */
+    private static JComponent fact(String heading, String value, final String tab, final java.util.function.Consumer<String> open) {
+        JPanel p = new JPanel(new BorderLayout(0, 2)) {
+            @Override protected void paintComponent(Graphics g0) {
+                Graphics2D g = (Graphics2D) g0.create();
+                Look.aa(g);
+                Shape r = new Look.RR(0.5f, 0.5f, getWidth() - 1, getHeight() - 1, 14, 14);
+                g.setColor(Look.c(ThemeMath.mix(Look.card, Look.bg, 0.45)));
+                g.fill(r);
+                g.setColor(Look.c(ThemeMath.mix(Look.card, Look.line, 0.6)));
+                g.draw(r);
+                g.dispose();
+            }
+            @Override public Dimension getMaximumSize() { return new Dimension(Short.MAX_VALUE, getPreferredSize().height); }
+        };
+        p.setOpaque(false);
+        p.setAlignmentX(Component.LEFT_ALIGNMENT);
+        p.setBorder(BorderFactory.createEmptyBorder(10, 16, 10, 16));
+        p.add(Look.label(heading, 11, Look.muted, false), BorderLayout.NORTH);
+        p.add(Look.label(value, 14, Look.text, true), BorderLayout.CENTER);
+        p.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        p.addMouseListener(new MouseAdapter() { @Override public void mouseClicked(MouseEvent e) { open.accept(tab); } });
+        JPanel wrap = new JPanel(new BorderLayout());
+        wrap.setOpaque(false);
+        wrap.setAlignmentX(Component.LEFT_ALIGNMENT);
+        wrap.setBorder(BorderFactory.createEmptyBorder(0, 0, 8, 0));
+        wrap.add(p, BorderLayout.CENTER);
+        return wrap;
     }
 
     private static JComponent header(final Ctx ctx, final Store store, boolean steam, final Game sg, String title, final String bannerUrl, String statusNow, String[][] stats) {
@@ -321,36 +329,7 @@ final class GameInfo {
         JPanel east = new JPanel(new BorderLayout(10, 0));
         east.setOpaque(false);
         p.add(east, BorderLayout.EAST);
-        if (pinKey != null) {                                  // the star: pin this achievement to your Goals
-            final JComponent star = new JComponent() {
-                @Override protected void paintComponent(Graphics g0) {
-                    Graphics2D g = (Graphics2D) g0.create();
-                    Look.aa(g);
-                    boolean on = AchPins.has(ctx.store(), pinKey, m.name);
-                    g.setColor(on ? new Color(0xf0c24b) : Look.c(Look.muted));
-                    java.awt.geom.Path2D.Double sp = new java.awt.geom.Path2D.Double();
-                    double cx = getWidth() / 2.0, cy = getHeight() / 2.0, r = Math.min(getWidth(), getHeight()) * 0.42;
-                    for (int i = 0; i < 10; i++) {
-                        double a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 == 0 ? r : r * 0.45;
-                        if (i == 0) sp.moveTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); else sp.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
-                    }
-                    sp.closePath();
-                    if (on) g.fill(sp); else { g.setStroke(new BasicStroke(1.5f)); g.draw(sp); }
-                    g.dispose();
-                }
-                @Override public Dimension getPreferredSize() { int d = Math.round(26 * Math.max(1f, Look.scale)); return new Dimension(d, d); }
-            };
-            star.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-            star.setToolTipText("Pin to your Goals (click again to unpin)");
-            star.addMouseListener(new MouseAdapter() {
-                @Override public void mouseClicked(MouseEvent e) {
-                    AchPins.toggle(ctx.store(), pinKey, m.name);
-                    star.repaint();
-                    ctx.changed();
-                }
-            });
-            east.add(star, BorderLayout.WEST);
-        }
+        if (pinKey != null) east.add(pinStar(ctx, pinKey, m.name), BorderLayout.WEST);       // the star: pin this achievement to your Goals
         String right = steam ? (m.pct >= 0 ? String.format("%.1f%%", m.pct) : "") : (m.points > 0 ? m.points + " pts" : "");
         if (!right.isEmpty()) {
             JPanel r = new JPanel(new GridLayout(2, 1, 0, 3));
@@ -364,6 +343,38 @@ final class GameInfo {
             east.add(r, BorderLayout.CENTER);
         }
         return p;
+    }
+
+    /** The star on an achievement you still need: click to pin it to your Goals, click again to unpin. */
+    static JComponent pinStar(final Ctx ctx, final int pinKey, final String name) {
+        final JComponent star = new JComponent() {
+            @Override protected void paintComponent(Graphics g0) {
+                Graphics2D g = (Graphics2D) g0.create();
+                Look.aa(g);
+                boolean on = AchPins.has(ctx.store(), pinKey, name);
+                g.setColor(on ? new Color(0xf0c24b) : Look.c(Look.muted));
+                java.awt.geom.Path2D.Double sp = new java.awt.geom.Path2D.Double();
+                double cx = getWidth() / 2.0, cy = getHeight() / 2.0, r = Math.min(getWidth(), getHeight()) * 0.42;
+                for (int i = 0; i < 10; i++) {
+                    double a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 == 0 ? r : r * 0.45;
+                    if (i == 0) sp.moveTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); else sp.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+                }
+                sp.closePath();
+                if (on) g.fill(sp); else { g.setStroke(new BasicStroke(1.5f)); g.draw(sp); }
+                g.dispose();
+            }
+            @Override public Dimension getPreferredSize() { int d = Math.round(26 * Math.max(1f, Look.scale)); return new Dimension(d, d); }
+        };
+        star.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        star.setToolTipText("Pin to your Goals (click again to unpin)");
+        star.addMouseListener(new MouseAdapter() {
+            @Override public void mouseClicked(MouseEvent e) {
+                AchPins.toggle(ctx.store(), pinKey, name);
+                star.repaint();
+                ctx.changed();
+            }
+        });
+        return star;
     }
 
     /** The achievements still to unlock, without ones the developer has retired (nobody can earn them any more). */
@@ -464,13 +475,13 @@ final class GameInfo {
         return p;
     }
 
-    private static String date(long sec) {
+    static String date(long sec) {
         return sec <= 0 ? "-" : DAY.format(Instant.ofEpochSecond(sec).atZone(ZoneId.systemDefault()));
     }
 
     private static String esc(String s) { return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"); }
 
-    private static void open(String url) {
+    static void open(String url) {
         try { Desktop.getDesktop().browse(new java.net.URI(url)); } catch (Exception e) { /* no browser available */ }
     }
 }

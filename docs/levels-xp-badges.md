@@ -39,7 +39,7 @@ On the Profile page, **Challenges** has Daily, Weekly and Monthly tabs.
 
 ## Goals
 
-The **Goals** card on Profile (and Highlights) shows each goal with a progress bar. **Add a goal** opens a window:
+Goals have a page of their own, **Goals** in the menu, and a card on Profile. Each goal shows with a progress bar. **Add a goal** opens a window:
 
 - **Game:** a text box with suggestions as you type. Leave it empty to count everything together, or pick one game.
 - **What to count, for all games:** total achievements, games finished, hours played, achievements in a week, achievements in the last 30 days, Steam games owned, average completion, reach a level, challenge streak, retro achievements, retro points, retro games mastered.

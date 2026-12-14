@@ -159,6 +159,8 @@ public final class Tracker {
             store.deleteGame(g.appid);
             Rarity.forget(store, g.appid);
             Earned.forget(store, g.appid);
+            HiddenReveal.forget(store, g.appid);
+            TradingCards.forget(store, g.appid);
             store.setPref("sets_" + g.appid, "");
             have.remove(g.appid);
         }

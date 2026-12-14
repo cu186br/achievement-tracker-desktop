@@ -38,6 +38,7 @@ public class CoreTests {
         retro();
         alerts();
         grid();
+        notesAndCards();
         features();
         extras();
         storeInfo();
@@ -263,6 +264,53 @@ public class CoreTests {
         check(Prices.tag("JPY", "\u00a5 1,980").equals("JPY 1,980"), "price label yen");
         check(Prices.tag("BRL", "R$ 1.299,00").equals("BRL 1.299,00"), "price label real");
         check(Prices.tag("USD", "Free").equals("Free") && Prices.tag("", "$5.00").equals("$5.00"), "price label free or no code");
+    }
+
+    static void notesAndCards() throws Exception {
+        MemoryStore st = new MemoryStore();
+        check(!HiddenReveal.has(st, 7, "Secret"), "nothing revealed at first");
+        HiddenReveal.set(st, 7, "Secret", true);
+        check(HiddenReveal.has(st, 7, "Secret") && !HiddenReveal.has(st, 8, "Secret"), "reveal is per game");
+        HiddenReveal.set(st, 7, "Odd|name \"x\"", true);
+        check(HiddenReveal.has(st, 7, "Odd|name \"x\""), "reveal keeps odd names");
+        HiddenReveal.set(st, 7, "Secret", false);
+        check(!HiddenReveal.has(st, 7, "Secret"), "hide again");
+        HiddenReveal.forget(st, 7);
+        check(!HiddenReveal.has(st, 7, "Odd|name \"x\""), "forget a game's reveals");
+
+        check(MarkdownLite.toHtml("**a** and _b_ and ~~c~~ and <u>d</u>").equals("<p><b>a</b> and <i>b</i> and <s>c</s> and <u>d</u></p>"), "markdown inline marks");
+        check(MarkdownLite.toHtml("<script>x</script>").contains("&lt;script&gt;"), "markdown escapes tags");
+        check(MarkdownLite.toHtml("- a\n- b\n1. c").equals("<ul><li>a</li><li>b</li></ul><p>&nbsp;&nbsp;&nbsp;1. c</p>"), "markdown lists");
+        check(MarkdownLite.toHtml("- [ ] x\n- [x] y").contains("[ ] x") && MarkdownLite.toHtml("- [x] y").contains("[x] <s>y</s>"), "markdown checkboxes");
+        check(MarkdownLite.toHtml("# Title").equals("<h2>Title</h2>"), "markdown heading");
+        check(MarkdownLite.toHtml("[site](https://example.com)").contains("<a href=\"https://example.com\">site</a>"), "markdown link");
+        check(!MarkdownLite.toHtml("[x](javascript:alert(1))").contains("<a "), "markdown refuses odd links");
+        check("- ".equals(MarkdownLite.continueList("- item")) && "3. ".equals(MarkdownLite.continueList("2. item")) && "- [ ] ".equals(MarkdownLite.continueList("- [x] done")), "list continues");
+        check("".equals(MarkdownLite.continueList("- ")) && MarkdownLite.continueList("plain") == null, "empty list line ends the list");
+
+        String page = "<div class=\"badge_card_set_cards\">"
+            + "<div class=\"badge_card_set_card owned\"><div class=\"badge_card_set_card_container\"><img class=\"gamecard\" src=\"https://community.fastly.steamstatic.com/economy/image/AAA/330x430\"></div>"
+            + "<div class=\"badge_card_set_text ellipsis\"><span class=\"badge_card_set_text_qty\">(2)</span>The Janitor</div><div class=\"badge_card_set_text ellipsis\">1 of 3, Series 1</div></div>"
+            + "<div class=\"badge_card_set_card unowned\"><img class=\"gamecard\" src=\"//community.fastly.steamstatic.com/economy/image/BBB/330x430\">"
+            + "<div class=\"badge_card_set_text ellipsis\">Space Mop</div><div class=\"badge_card_set_text ellipsis\">2 of 3, Series 1</div></div>"
+            + "<div class=\"badge_card_set_card owned\"><img src=\"https://x/economy/image/CCC\"><div class=\"badge_card_set_text\">Bucket &amp; Dispensor</div><div>3 of 3, Series 1</div></div>"
+            + "</div><span class=\"progress_info_bold\">1 card drops remaining</span>";
+        TradingCards.Info ci = TradingCards.parse(page, 100);
+        check(ci.cards.size() == 3 && ci.owned() == 2 && ci.drops == 1, "cards page: counts");
+        check(ci.cards.get(0).name.equals("The Janitor") && ci.cards.get(0).copies == 2 && ci.cards.get(0).index == 1, "cards page: name, copies, place");
+        check(!ci.cards.get(1).owned() && ci.cards.get(1).image.startsWith("https://community"), "cards page: missing card, address fixed");
+        check(ci.cards.get(2).name.equals("Bucket & Dispensor"), "cards page: names unescaped");
+        check(TradingCards.parse("<html>Nothing here</html>", 1).cards.isEmpty() && TradingCards.parse(null, 1).cards.isEmpty(), "cards page: no cards");
+        check(TradingCards.parse("No card drops remaining", 1).drops == 0, "cards page: no drops left");
+        TradingCards.save(st, 9, ci);
+        TradingCards.Info back = TradingCards.load(st, 9);
+        check(back != null && back.cards.size() == 3 && back.drops == 1 && back.cards.get(0).copies == 2, "cards kept and read back");
+        check(TradingCards.fresh(back, 100 + 3600) && !TradingCards.fresh(back, 100 + 3 * 24 * 3600) && TradingCards.load(st, 10) == null, "cards stay fresh for a day");
+
+        Fake f = new Fake();
+        f.routes.put("GetSchemaForGame", new Http.Response(200, "{\"game\":{\"availableGameStats\":{\"achievements\":[{\"name\":\"A1\",\"displayName\":\"First\",\"hidden\":0,\"description\":\"Do it\",\"icon\":\"x.jpg\"},{\"name\":\"A2\",\"displayName\":\"Secret\",\"hidden\":1,\"description\":\"\"}]}}}"));
+        List<SteamClient.SchemaAch> sc = new SteamClient(f, "k", "1").schema(5);
+        check(sc.size() == 2 && !sc.get(0).hidden && sc.get(1).hidden && sc.get(0).desc.equals("Do it") && sc.get(0).icon.endsWith("/5/x.jpg"), "schema: hidden flag, details and picture");
     }
 
     static void priceHook() {

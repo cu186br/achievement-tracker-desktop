@@ -37,7 +37,7 @@ public final class DesktopApp implements Ctx {
     private static final String[] STATUSES = {"Auto", "Backlog", "Active", "Idle", "Completed"};
     private static final String[] FILTERS = {"All", "Active", "Idle", "Backlog", "Completed"};
     /** The sidebar: Library and Social each hold several pages, switched by buttons at the top of the page. */
-    private static final String[][] NAV = {{"profile", "Profile"}, {"extras", "Highlights"}, {"levels", "Levels"}, {"stats", "Statistics"}, {"library", "Library"}, {"other", "Other games"}, {"social", "Social"}, {"settings", "Settings"}};
+    private static final String[][] NAV = {{"profile", "Profile"}, {"extras", "Highlights"}, {"goals", "Goals"}, {"levels", "Levels"}, {"stats", "Statistics"}, {"library", "Library"}, {"other", "Other games"}, {"social", "Social"}, {"settings", "Settings"}};
     private static final String[][] GROUPS = {{"library", "steam", "Steam", "retro", "RetroAchievements", "buy", "To buy", "favs", "Favourites"}, {"social", "friends", "Friends", "chat", "Chat"}};
 
     /** The sidebar button a page belongs under (the page itself when it is not in a group). */
@@ -56,7 +56,7 @@ public final class DesktopApp implements Ctx {
         return navId;
     }
 
-    private static final String[][] PAGES = {{"profile", "Profile"}, {"extras", "Highlights"}, {"levels", "Levels"}, {"stats", "Statistics"}, {"steam", "Steam"}, {"retro", "RetroAchievements"}, {"other", "Other games"}, {"favs", "Favourites"}, {"buy", "To buy"}, {"friends", "Friends"}, {"chat", "Chat"}, {"settings", "Settings"}};
+    private static final String[][] PAGES = {{"profile", "Profile"}, {"extras", "Highlights"}, {"goals", "Goals"}, {"levels", "Levels"}, {"stats", "Statistics"}, {"steam", "Steam"}, {"retro", "RetroAchievements"}, {"other", "Other games"}, {"favs", "Favourites"}, {"buy", "To buy"}, {"friends", "Friends"}, {"chat", "Chat"}, {"settings", "Settings"}};
 
     private FileStore store;
     private JFrame frame;
@@ -74,6 +74,7 @@ public final class DesktopApp implements Ctx {
     private ChatPanel chat;
     private Hub hub;
     private HighlightsPanel highlights;
+    private GoalsPanel goals;
     private SettingsPanel settingsPage;
     private Look.Nav[] navs;
     private JLabel title, statusBar;
@@ -134,6 +135,7 @@ public final class DesktopApp implements Ctx {
         if (levels != null) levels.rebuild();
         if (other != null) other.rebuild();
         if (highlights != null) highlights.rebuild();
+        if (goals != null) goals.rebuild();
         refresh();
         showTotals();                                           // the totals along the bottom (hours, games...) follow every change
         if (Look.skin != null && Look.skin.background != null && content != null) SwingUtilities.invokeLater(() -> Look.seeThrough(content));
@@ -335,7 +337,7 @@ public final class DesktopApp implements Ctx {
         st.add(new Tour.Step("Manage cards", "Switch cards on and off here. A card you turn back on appears below the others. You can also add empty spacer cards to leave gaps wherever you want them.", profile, () -> buttonNamed("Manage cards"), "Try it: open Manage cards, switch a card off and on again."));
         st.add(new Tour.Step("Layouts", "Pick Standard, Stacked or Showcase on top to arrange all the cards in one go. Reset layout returns to the standard arrangement.", profile, () -> comboStarting("Layout"), "Try it: open the list to see the layouts. Picking one rearranges your cards, so you can leave it alone."));
         st.add(new Tour.Step("Highlights", "This week at a glance, what to finish next, the rarest achievements to chase and a timeline of your latest unlocks.", extras, () -> content));
-        st.add(new Tour.Step("Setting a goal", "Goals are targets such as 5,000 achievements or 20 games finished. Each one gets a progress bar and counts toward your challenges.", extras, () -> buttonNamed("Add a goal"), "Try it: click Add a goal, pick a target and save it."));
+        st.add(new Tour.Step("Setting a goal", "Goals are targets such as 5,000 achievements or 20 games finished. Each one gets a progress bar and counts toward your challenges. They have a page of their own in the menu.", () -> show(resolve("goals"), false), () -> buttonNamed("Add a goal"), "Try it: click Add a goal, pick a target and save it."));
         st.add(new Tour.Step("Levels", "How XP is earned, the road from level 1 to 100 with titles and emblems, every badge, and Prestige for when you reach the top.", () -> show(resolve("levels"), false), () -> content));
         st.add(new Tour.Step("Statistics", "Totals, a daily activity heat map, backlog bars and charts that grow from daily snapshots. Click a chart for a detailed graph.", () -> show(resolve("stats"), false), () -> content));
         st.add(new Tour.Step("Library", "Every game from your Steam account as a banner card (or a list row). Open a game for its achievements, sets, guides and notes. Right-click a game for more.", lib, () -> content));
@@ -898,6 +900,8 @@ public final class DesktopApp implements Ctx {
         highlights = new HighlightsPanel(this);
         content.add(profile, "profile");
         content.add(highlights, "extras");
+        goals = new GoalsPanel(this);
+        content.add(goals, "goals");
         content.add((Component) panels[0], "steam");
         content.add((Component) panels[1], "retro");
         content.add(buyWrap((CardPage) panels[2]), "buy");
@@ -1252,7 +1256,11 @@ public final class DesktopApp implements Ctx {
         navList.clear();                                   // the sidebar is rebuilt when the look changes
         // saved order first, anything new appended
         for (String id : store.pref("nav_order", "").split(",")) for (Look.Nav nv : navs) if (nv.id.equals(navOf(id.trim())) && !navList.contains(nv)) navList.add(nv);      // an old saved order still names the pages that are now grouped
-        for (Look.Nav nv : navs) if (!navList.contains(nv)) navList.add(nv);
+        for (Look.Nav nv : navs) if (!navList.contains(nv)) {
+            int after = -1;                                        // the Goals page is new: for an order saved earlier it goes right after Highlights
+            if (nv.id.equals("goals")) for (int i = 0; i < navList.size(); i++) if (navList.get(i).id.equals("extras")) after = i;
+            if (after >= 0) navList.add(after + 1, nv); else navList.add(nv);
+        }
         layoutNavs();
         if (!(sk != null && sk.navInStart && sk.brandStyle.equals("button"))) el.put("nav", navBox);
     }
@@ -1634,7 +1642,7 @@ public final class DesktopApp implements Ctx {
             setOpaque(false);
             cards = new CardList(kind, store, kind.equals("buy") ? key -> buyOverview(key) : key -> detail(key, kind));
             cards.setOnChange(DesktopApp.this::changed);
-            cards.setOnPin(() -> { if (profile != null) profile.rebuild(); if (highlights != null) highlights.rebuild(); });
+            cards.setOnPin(() -> { if (profile != null) profile.rebuild(); if (highlights != null) highlights.rebuild(); if (goals != null) goals.rebuild(); });
             asc = !"desc".equals(store.pref("sortdir:" + kind, "asc"));
             JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
             left.setOpaque(false);

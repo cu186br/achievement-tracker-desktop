@@ -135,7 +135,7 @@ Drawn over the whole window, clicks go straight through: `scanlines` 0 to 1 (dar
 - `cardFallback`: shown on a game card that has no picture yet, instead of the colour and first letter.
 - `cardFrame` + `cardFrameSlice`: a picture drawn over every game card, stretched in nine parts so the corners stay sharp. The slice is the width in pixels of the picture's edges that must not stretch: one number, or `[top, right, bottom, left]`. Keep the middle transparent.
 - `logo`: replaces the program name at the top of the sidebar (about 190 x 46 px at normal size; scaled to fit).
-- `navIcons`: a small picture before each menu item name: `profile`, `extras` (Highlights), `levels`, `stats`, `library`, `other`, `social`, `settings`. Square pictures of about 64 px, light coloured, work best.
+- `navIcons`: a small picture before each menu item name: `profile`, `extras` (Highlights), `goals`, `levels`, `stats`, `library`, `other`, `social`, `settings`. Square pictures of about 64 px, light coloured, work best.
 
 - `titleIcons`: replaces the drawn emblem of a level title (shown in Levels, Profile and the sidebar level box). Keys are the title numbers `0` (first title, Newcomer) to `9` (last, Immortal); any you leave out keep the built-in emblem. Square pictures (about 96 px) work best; titles not yet reached are shown faded.
 

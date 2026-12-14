@@ -1135,3 +1135,11 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.72.3
 - Internal changes only: leftover code the program no longer uses was removed and a few comments were tidied.
+
+### 1.73.0
+- **The game window has tabs.** Overview (the banner, numbers, quick facts and the play buttons), Achievements, Notes and, for Steam games, Cards. Click a quick fact on the Overview to jump to its tab.
+- **Achievements tab.** Every achievement in the game, collected or not, with a search box, sorting (game order, rarest, easiest, recently unlocked, name) and filters for All, Collected, Uncollected and Hidden. Achievement pictures show, and the star still pins one to your Goals.
+- **Hidden achievements stay hidden until you ask.** An achievement you have not earned shows only its name and rarity, with a note that it is hidden. Click it to be asked "Reveal its secrets?"; Reveal shows the details and remembers it, Hide again puts it back.
+- **Notes with formatting.** A toolbar for bold, italic, underline, strikethrough, bullet, numbered and checkbox lists, headings and links, a live preview beside the box, lists that continue when you press Enter, and saving as you type. Old notes open unchanged.
+- **Trading cards.** The Cards tab shows a Steam game's cards as pictures, the ones you own in colour and the missing ones dimmed, how many copies you hold and how many drops are left, with buttons for your Steam inventory and the market. Read from your public profile's card page and kept for a day.
+- **A Goals page.** Goals have their own page in the menu (and a card on Profile), with filters for running, done and pinned achievements, drag to reorder, and Add a goal, Edit and Remove. The Goals card is gone from Highlights. For a menu order you saved earlier, Goals appears right after Highlights, and Ctrl+9 reaches the last page.

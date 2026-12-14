@@ -265,6 +265,11 @@ final class Radial extends JComponent {
             }
             cog.subtract(new Area(new Ellipse2D.Double(cx - rh, cy - rh, 2 * rh, 2 * rh)));
             g.fill(cog);
+        } else if (id.equals("goals")) {                                                   // a target: a ring around a dot
+            double cx = x + s / 2.0, cy = y + s / 2.0;
+            g.setStroke(new BasicStroke(Math.max(1.6f, s / 9f)));
+            g.draw(new Ellipse2D.Double(cx - s * 0.42, cy - s * 0.42, s * 0.84, s * 0.84));
+            g.fill(new Ellipse2D.Double(cx - s * 0.17, cy - s * 0.17, s * 0.34, s * 0.34));
         } else if (id.equals("extras")) {                                                  // a star
             Path2D.Float p = new Path2D.Float();
             for (int i = 0; i < 10; i++) {

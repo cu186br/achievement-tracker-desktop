@@ -30,7 +30,7 @@ final class Arrange {
         {"status", "bottom-center", "10"}, {"chips", "bottom-right", "10"}, {"app-update", "bottom-right", "20"}};
 
     /** The menu items (for navIcons). */
-    static final String[] NAV_IDS = {"profile", "extras", "levels", "stats", "library", "other", "social", "settings"};
+    static final String[] NAV_IDS = {"profile", "extras", "goals", "levels", "stats", "library", "other", "social", "settings"};
     static boolean isNavId(String s) { for (String e : NAV_IDS) if (e.equals(s)) return true; return false; }
 
     static boolean isElement(String s) { for (String e : ELEMENTS) if (e.equals(s)) return true; return false; }
