@@ -290,7 +290,7 @@ final class PrestigeAnim extends JComponent {
                 }
             } else {
                 g.setColor(gold);
-                g.setFont(font(D * .6, true));
+                g.setFont(Look.safe(font(D * .6, true), "★"));
                 centred(g, "★", 0, D * .2);
             }
             g.setComposite(oc);
@@ -350,6 +350,7 @@ final class PrestigeAnim extends JComponent {
             if (reset > 0) {
                 g.setColor(al(gold, reset));
                 String chip = "★ " + app.achievementtracker.core.Xp.prestigeName(tier) + " " + tier;
+                g.setFont(Look.safe(g.getFont(), chip));
                 g.drawString(chip, (float) (bx + bw - g.getFontMetrics().stringWidth(chip)), (float) (by - 12));
             }
         }

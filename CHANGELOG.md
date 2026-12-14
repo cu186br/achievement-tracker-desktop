@@ -1173,3 +1173,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.74.1
 - **The Playing now line names the emulator's system.** An emulator game now reads, for example, "Sly Cooper and the Thievius Raccoonus (PlayStation 2 emulator)" instead of just "(emulator)".
+
+### 1.74.2
+- **Missing-symbol boxes fixed** on the RetroAchievements game card ("Playing now" showed a box instead of the play arrow), on a Steam card's "Playing now" / "Shared" line, and on the Prestige animation (the star before "Bronze 1" and the fallback star). These were drawn with the program's own font, which lacks those symbols; they now fall back to a font that has them, as the rest of the program already did.

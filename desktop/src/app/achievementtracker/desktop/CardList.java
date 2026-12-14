@@ -523,9 +523,9 @@ final class CardList extends JPanel {
             g.drawString(rg.console, tx, iy + isz - 2);
         }
         if (Emu.running(row.key)) {
-            g.setFont(Look.f(11, true));
-            FontMetrics pf = g.getFontMetrics();
             String pn = "\u25B6 Playing now";
+            g.setFont(Look.safe(Look.f(11, true), pn));
+            FontMetrics pf = g.getFontMetrics();
             g.setColor(new Color(0, 0, 0, 160));
             g.fill(new Look.RR(10, 10, pf.stringWidth(pn) + 16, pf.getHeight() + 4, 16, 16));
             g.setColor(Look.c(Look.acc));
@@ -547,9 +547,10 @@ final class CardList extends JPanel {
         if (kind.equals("steam")) {
             boolean np = app.achievementtracker.core.NowPlaying.app(store) == row.key, sh = app.achievementtracker.core.Shared.is(store, row.key);
             if (np || sh) {
-                g.setFont(Look.f(11, true));
+                String tag = (np ? "\u25B6 Playing now" : "") + (np && sh ? "  \u00b7  " : "") + (sh ? "Shared" : "");
+                g.setFont(Look.safe(Look.f(11, true), tag));
                 g.setColor(Look.c(Look.acc));
-                g.drawString((np ? "\u25B6 Playing now" : "") + (np && sh ? "  \u00b7  " : "") + (sh ? "Shared" : ""), 14, h - 34);
+                g.drawString(tag, 14, h - 34);
             }
         }
         if (!kind.equals("retro")) {
