@@ -38,8 +38,13 @@ public final class TradingCards {
     private static final Pattern DROPS = Pattern.compile("(\\d+)\\s+card\\s+drops?\\s+remaining", Pattern.CASE_INSENSITIVE);
     private static final Pattern TAGS = Pattern.compile("<[^>]*>");
 
-    public static String pageUrl(String steamId, int appid) { return "https://steamcommunity.com/profiles/" + steamId + "/gamecards/" + appid + "/?l=english"; }
-    public static String inventoryUrl(String steamId, int appid) { return "https://steamcommunity.com/profiles/" + steamId + "/inventory/#753_6"; }
+    /** Your profile's address from what is saved in Settings: a 17-digit ID or a profile name. */
+    public static String profileBase(String idOrName) {
+        String v = idOrName == null ? "" : idOrName.trim();
+        return "https://steamcommunity.com/" + (v.matches("\\d{17}") ? "profiles/" : "id/") + v;
+    }
+    public static String pageUrl(String steamId, int appid) { return profileBase(steamId) + "/gamecards/" + appid + "/?l=english"; }
+    public static String inventoryUrl(String steamId, int appid) { return profileBase(steamId) + "/inventory/#753_6"; }
     public static String marketUrl(int appid) { return "https://steamcommunity.com/market/search?appid=753&category_753_Game%5B0%5D=tag_app_" + appid + "&category_753_cardborder%5B0%5D=tag_cardborder_0"; }
 
     private static String text(String html) {

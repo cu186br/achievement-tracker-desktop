@@ -149,7 +149,7 @@ final class AchTab {
         // ---- data: what is saved shows at once, then the full list is read from Steam
         rows.addAll(saved(store, steam, key));
         redraw[0].run();
-        final boolean canAsk = steam && !store.pref("key", "").isEmpty() && SteamClient.isSteamId(store.pref("steam", ""));
+        final boolean canAsk = steam && !store.pref("key", "").trim().isEmpty() && !store.pref("steam", "").trim().isEmpty();
         Object[] hit;
         synchronized (CACHE) { hit = CACHE.get(key); }
         if (steam && hit != null && System.currentTimeMillis() - (Long) hit[0] < KEEP_MS) {
@@ -162,7 +162,7 @@ final class AchTab {
             new Thread(() -> {
                 final List<Row> fresh = fetch(store, key);
                 SwingUtilities.invokeLater(() -> {
-                    if (fresh == null) { note.setText(rows.isEmpty() ? "Steam could not be reached." : "Steam could not be reached, so this is the saved list: the achievements you still need and your rarest unlocks."); return; }
+                    if (fresh == null) { note.setText(rows.isEmpty() ? "Steam could not be reached." : "Steam could not be reached (check your key and ID in Settings), so this is the saved list: the achievements you still need and your rarest unlocks."); return; }
                     synchronized (CACHE) { CACHE.put(key, new Object[]{System.currentTimeMillis(), fresh}); }
                     rows.clear();
                     rows.addAll(fresh);
@@ -209,8 +209,7 @@ final class AchTab {
     private static List<Row> fetch(Store store, int appid) {
         try {
             SteamClient sc = new SteamClient(new DesktopHttp(), store.pref("key", ""), store.pref("steam", ""));
-            String id = store.pref("steam", "");
-            AchData d = sc.achievements(id, appid);
+            AchData d = sc.achievements(sc.resolveId(), appid);
             if (d == null) return null;
             List<SteamClient.SchemaAch> schema = new ArrayList<>();
             Map<String, Double> pct = new HashMap<>();

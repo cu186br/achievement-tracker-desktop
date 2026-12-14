@@ -302,6 +302,7 @@ public class CoreTests {
         check(ci.cards.get(2).name.equals("Bucket & Dispensor"), "cards page: names unescaped");
         check(TradingCards.parse("<html>Nothing here</html>", 1).cards.isEmpty() && TradingCards.parse(null, 1).cards.isEmpty(), "cards page: no cards");
         check(TradingCards.parse("No card drops remaining", 1).drops == 0, "cards page: no drops left");
+        check(TradingCards.pageUrl("SwiftPawn", 5).equals("https://steamcommunity.com/id/SwiftPawn/gamecards/5/?l=english") && TradingCards.pageUrl("76561198000000000", 5).contains("/profiles/76561198000000000/gamecards/5/"), "cards page address for a name or an ID");
         TradingCards.save(st, 9, ci);
         TradingCards.Info back = TradingCards.load(st, 9);
         check(back != null && back.cards.size() == 3 && back.drops == 1 && back.cards.get(0).copies == 2, "cards kept and read back");

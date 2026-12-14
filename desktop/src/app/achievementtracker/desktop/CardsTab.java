@@ -66,7 +66,7 @@ final class CardsTab {
         show[0].run();
 
         final long now = System.currentTimeMillis() / 1000;
-        if (!TradingCards.fresh(have[0], now) && SteamIdOk.ok(id)) {
+        if (!TradingCards.fresh(have[0], now) && !id.trim().isEmpty()) {
             new Thread(() -> {
                 TradingCards.Info fresh = null;
                 try {
@@ -141,5 +141,4 @@ final class CardsTab {
         } catch (Exception e) { /* only a help for fixing the reader */ }
     }
 
-    private static final class SteamIdOk { static boolean ok(String id) { return app.achievementtracker.core.SteamClient.isSteamId(id); } }
 }

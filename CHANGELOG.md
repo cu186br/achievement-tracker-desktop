@@ -1143,3 +1143,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Notes with formatting.** A toolbar for bold, italic, underline, strikethrough, bullet, numbered and checkbox lists, headings and links, a live preview beside the box, lists that continue when you press Enter, and saving as you type. Old notes open unchanged.
 - **Trading cards.** The Cards tab shows a Steam game's cards as pictures, the ones you own in colour and the missing ones dimmed, how many copies you hold and how many drops are left, with buttons for your Steam inventory and the market. Read from your public profile's card page and kept for a day.
 - **A Goals page.** Goals have their own page in the menu (and a card on Profile), with filters for running, done and pinned achievements, drag to reorder, and Add a goal, Edit and Remove. The Goals card is gone from Highlights. For a menu order you saved earlier, Goals appears right after Highlights, and Ctrl+9 reaches the last page.
+
+### 1.73.1
+- **The Achievements tab now reads the whole list.** It only worked when Settings held the 17-digit Steam ID; a profile name (like the one most people type) left it showing just the saved list, without descriptions for achievements you had earned. Both now work, and the Cards tab and its buttons accept a profile name too.
+- **Notes show as they look.** The Notes tab opens on your formatted notes. **Edit** opens the text box and toolbar on the right, and **Done** closes it again. An empty note says how to start one.

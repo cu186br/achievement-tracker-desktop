@@ -52,7 +52,7 @@ final class NotesTab {
         kit.setStyleSheet(css);
         view.setEditorKit(kit);
         view.addHyperlinkListener(e -> { if (e.getEventType() == javax.swing.event.HyperlinkEvent.EventType.ACTIVATED && e.getURL() != null) GameInfo.open(e.getURL().toString()); });
-        final Runnable draw = () -> { view.setText("<html><body>" + MarkdownLite.toHtml(note.getText()) + "</body></html>"); view.setCaretPosition(0); };
+        final Runnable draw = () -> { view.setText("<html><body>" + (note.getText().trim().isEmpty() ? "<p><i>No notes yet. Press Edit to write one.</i></p>" : MarkdownLite.toHtml(note.getText())) + "</body></html>"); view.setCaretPosition(0); };
         draw.run();
 
         final Runnable saveNow = () -> { if (!note.getText().equals(store.pref(noteKey, ""))) { store.setPref(noteKey, note.getText()); ctx.changed(); } };
@@ -74,34 +74,71 @@ final class NotesTab {
         bind(note, KeyEvent.VK_I, "_", "_");
         bind(note, KeyEvent.VK_U, "<u>", "</u>");
 
-        // ---- toolbar
+        // ---- toolbar (shown only while editing)
         JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
         bar.setOpaque(false);
         bar.add(tool("B", "Bold (Ctrl+B)", true, e -> wrap(note, "**", "**")));
         bar.add(tool("I", "Italic (Ctrl+I)", false, e -> wrap(note, "_", "_")));
         bar.add(tool("U", "Underline (Ctrl+U)", false, e -> wrap(note, "<u>", "</u>")));
         bar.add(tool("S", "Strikethrough", false, e -> wrap(note, "~~", "~~")));
-        bar.add(tool("• List", "Bulleted list", false, e -> prefix(note, "- ", false)));
+        bar.add(tool("\u2022 List", "Bulleted list", false, e -> prefix(note, "- ", false)));
         bar.add(tool("1. List", "Numbered list", false, e -> prefix(note, "1. ", true)));
-        bar.add(tool("☐ To-do", "Checkbox list", false, e -> prefix(note, "- [ ] ", false)));
+        bar.add(tool("[ ] To-do", "Checkbox list", false, e -> prefix(note, "- [ ] ", false)));
         bar.add(tool("Heading", "Heading", false, e -> prefix(note, "# ", false)));
         bar.add(tool("Link", "Link", false, e -> wrap(note, "[", "](https://)")));
-        card.add(bar, BorderLayout.NORTH);
 
-        JPanel both = new JPanel(new GridLayout(1, 2, 12, 0));
-        both.setOpaque(false);
-        JScrollPane nsp = Look.scroll(note);
-        nsp.getViewport().setBackground(note.getBackground());
-        JScrollPane vsp = Look.scroll(view);
+        // ---- the notes as they look fill the tab; Edit opens the text box on the right
+        final JScrollPane vsp = Look.scroll(view);
         vsp.getViewport().setBackground(view.getBackground());
-        both.add(nsp);
-        both.add(vsp);
-        card.add(both, BorderLayout.CENTER);
+        final JScrollPane nsp = Look.scroll(note);
+        nsp.getViewport().setBackground(note.getBackground());
+        final JPanel editor = new JPanel(new BorderLayout(0, 8));
+        editor.setOpaque(false);
+        editor.add(bar, BorderLayout.NORTH);
+        editor.add(nsp, BorderLayout.CENTER);
+        final JPanel center = new JPanel(new BorderLayout());
+        center.setOpaque(false);
+        center.add(vsp, BorderLayout.CENTER);
+        card.add(center, BorderLayout.CENTER);
 
-        JPanel south = new JPanel(new BorderLayout(10, 0));
+        final JPanel head = new JPanel(new BorderLayout(10, 0));
+        head.setOpaque(false);
+        head.add(Look.label("Notes", 16, Look.text, true), BorderLayout.CENTER);
+        final JPanel south = new JPanel(new BorderLayout(10, 0));
         south.setOpaque(false);
-        south.add(Look.label("Type - or 1. to start a list, **bold**, _italic_ or use the buttons. The right side shows how it will look. It saves as you type.", 11, Look.muted, false), BorderLayout.CENTER);
+        south.add(Look.label("Type - or 1. to start a list, **bold** or _italic_, or use the buttons. It saves as you type.", 11, Look.muted, false), BorderLayout.CENTER);
+        final JButton[] edit = new JButton[1];
+        final boolean[] editing = {false};
+        final Runnable[] flip = new Runnable[1];
+        flip[0] = () -> {
+            editing[0] = !editing[0];
+            center.removeAll();
+            if (editing[0]) {
+                JPanel both = new JPanel(new GridLayout(1, 2, 12, 0));
+                both.setOpaque(false);
+                both.add(vsp);
+                both.add(editor);
+                center.add(both, BorderLayout.CENTER);
+                south.setVisible(true);
+            } else {
+                saveNow.run();
+                center.add(vsp, BorderLayout.CENTER);
+                south.setVisible(false);
+            }
+            head.remove(edit[0]);
+            edit[0] = Look.button(editing[0] ? "Done" : "Edit", !editing[0], e -> flip[0].run());
+            head.add(edit[0], BorderLayout.EAST);
+            head.revalidate();
+            head.repaint();
+            center.revalidate();
+            center.repaint();
+            if (editing[0]) SwingUtilities.invokeLater(() -> note.requestFocusInWindow());
+        };
+        edit[0] = Look.button("Edit", true, e -> flip[0].run());
+        head.add(edit[0], BorderLayout.EAST);
+        card.add(head, BorderLayout.NORTH);
         south.add(Look.button("Save", true, e -> { saveNow.run(); ctx.say("Saved"); }), BorderLayout.EAST);
+        south.setVisible(false);
         card.add(south, BorderLayout.SOUTH);
         saveOut[0] = saveNow;
         return card;
