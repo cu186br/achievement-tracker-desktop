@@ -7,6 +7,7 @@ import app.achievementtracker.core.RaClient;
 import app.achievementtracker.core.SteamClient;
 import app.achievementtracker.core.AchPins;
 import app.achievementtracker.core.Store;
+import app.achievementtracker.core.StoreInfo;
 import app.achievementtracker.core.ThemeMath;
 
 import javax.swing.*;
@@ -60,8 +61,12 @@ final class GameInfo {
         root.setBorder(BorderFactory.createEmptyBorder(14, 20, 18, 20));
 
         // ---- the four tabs: Overview, Achievements, Notes and (Steam only) Cards. Each is built the first time it is opened.
-        final String[][] tabs = steam ? new String[][]{{"overview", "Overview"}, {"ach", "Achievements"}, {"notes", "Notes"}, {"cards", "Cards"}}
-                                      : new String[][]{{"overview", "Overview"}, {"ach", "Achievements"}, {"notes", "Notes"}};
+        final java.util.List<String[]> tabs = new java.util.ArrayList<>();
+        tabs.add(new String[]{"overview", "Overview"});
+        tabs.add(new String[]{"ach", "Achievements"});
+        tabs.add(new String[]{"notes", "Notes"});
+        final String[] current = {"overview"};
+        if (steam && !noCards(store, key)) tabs.add(new String[]{"cards", "Cards"});     // a game without cards has no Cards tab
         final CardLayout cl = new CardLayout();
         final JPanel pages = new JPanel(cl);
         pages.setOpaque(false);
@@ -73,7 +78,12 @@ final class GameInfo {
         final String[][] fStats = stats;
         final List<Missing> fMiss = miss;
         final java.util.function.Consumer<String> open = new java.util.function.Consumer<String>() {
-            @Override public void accept(String id) {
+            @Override public void accept(String id0) {
+                String id = id0;
+                boolean have = false;
+                for (String[] t : tabs) if (t[0].equals(id)) have = true;
+                if (!have) id = "overview";
+                current[0] = id;
                 if (built.add(id)) {
                     JComponent c;
                     if (id.equals("overview")) c = overviewTab(ctx, store, steam, sg, key, fTitle, fBanner, fStatus, fStats, fMiss, this);
@@ -85,12 +95,26 @@ final class GameInfo {
                 }
                 cl.show(pages, id);
                 bar.removeAll();
-                for (int i = 0; i < tabs.length; i++) bar.add(tabButton(tabs[i][1], tabs[i][0].equals(id), tabs[i][0], this));
+                for (String[] t : tabs) bar.add(tabButton(t[1], t[0].equals(id), t[0], this));
                 bar.revalidate();
                 bar.repaint();
             }
         };
         open.accept("overview");
+        StoreInfo known = StoreInfo.cached(store, key);
+        if (steam && tabs.size() == 4 && (known == null || (!known.cardsKnown && !known.fresh(System.currentTimeMillis())))) {      // not known yet: ask the store, and drop the tab if the game has no cards
+            new SwingWorker<StoreInfo, Void>() {
+                @Override protected StoreInfo doInBackground() {
+                    try { return StoreInfo.fetch(new DesktopHttp(), store, key, System.currentTimeMillis()); } catch (Exception e) { return null; }
+                }
+                @Override protected void done() {
+                    try {
+                        StoreInfo i = get();
+                        if (i != null && i.cardsKnown && !i.cards) { tabs.removeIf(t -> t[0].equals("cards")); open.accept(current[0]); }
+                    } catch (Exception e) { /* keep the tab */ }
+                }
+            }.execute();
+        }
         root.add(bar, BorderLayout.NORTH);
         root.add(pages, BorderLayout.CENTER);
 
@@ -103,6 +127,14 @@ final class GameInfo {
     }
 
     /** One tab button; the open tab is drawn as the primary button. */
+    /** True when we already know the game has no trading cards: the store says so, or a look at its card page found none. */
+    private static boolean noCards(Store store, int appid) {
+        StoreInfo si = StoreInfo.cached(store, appid);
+        if (si != null && si.cardsKnown) return !si.cards;
+        app.achievementtracker.core.TradingCards.Info ci = app.achievementtracker.core.TradingCards.load(store, appid);
+        return ci != null && !ci.has();
+    }
+
     private static JButton tabButton(String label, boolean on, final String id, final java.util.function.Consumer<String> open) {
         return Look.button(label, on, e -> open.accept(id));
     }
@@ -163,7 +195,7 @@ final class GameInfo {
         if (!mine.isEmpty()) col.add(fact("Your rarest unlock", mine.get(0).name + (mine.get(0).pct >= 0 ? "  \u00B7  " + String.format(java.util.Locale.US, "%.1f%%", mine.get(0).pct) : ""), "ach", open));
         if (steam) {
             app.achievementtracker.core.TradingCards.Info ci = app.achievementtracker.core.TradingCards.load(store, key);
-            col.add(fact("Trading cards", ci == null ? "Open to see them" : !ci.has() ? "None for this game" : ci.owned() + " of " + ci.cards.size() + " collected" + (ci.drops > 0 ? "  \u00B7  " + ci.drops + (ci.drops == 1 ? " drop left" : " drops left") : ""), "cards", open));
+            col.add(fact("Trading cards", ci == null ? (noCards(store, key) ? "None for this game" : "Open to see them") : !ci.has() ? "None for this game" : ci.owned() + " of " + ci.cards.size() + " collected" + (ci.drops > 0 ? "  \u00B7  " + ci.drops + (ci.drops == 1 ? " drop left" : " drops left") : ""), "cards", open));
         }
         String note = store.pref(steam ? "note:" + key : "rnote:" + key, "");
         col.add(fact("Notes", note.trim().isEmpty() ? "Nothing written yet" : firstLine(note), "notes", open));

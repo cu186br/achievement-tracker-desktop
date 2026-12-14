@@ -411,6 +411,13 @@ public class CoreTests {
         check(f.urls.get(0).contains("cc=ca"), "store info uses the store country");
         StoreInfo c = StoreInfo.cached(st, 620);
         check(c != null && c.shots.size() == 2 && c.genres.size() == 2 && c.fresh(2000) && !c.fresh(1000 + 4L * 86400000L), "store info kept and ages");
+        check(i.cardsKnown && !i.cards && !c.cards && c.cardsKnown, "store info: categories without cards means no cards");
+        f.routes.clear();
+        f.routes.put("appdetails?appids=9", new Http.Response(200, "{\"9\":{\"success\":true,\"data\":{\"name\":\"Cardy\",\"categories\":[{\"id\":2,\"description\":\"Single-player\"},{\"id\":29,\"description\":\"Steam Trading Cards\"}]}}}"));
+        StoreInfo cy = StoreInfo.fetch(f, st, 9, 1);
+        check(cy.cards && cy.cardsKnown && StoreInfo.cached(st, 9).cards, "store info: trading cards category found and kept");
+        f.routes.put("appdetails?appids=8", new Http.Response(200, "{\"8\":{\"success\":true,\"data\":{\"name\":\"Bare\"}}}"));
+        check(!StoreInfo.fetch(f, st, 8, 1).cardsKnown, "store info: no categories means unknown");
         f.routes.clear();
         f.routes.put("appdetails?appids=7", new Http.Response(200, "{\"7\":{\"success\":false}}"));
         check(StoreInfo.fetch(f, st, 7, 1) == null, "no store page gives null");

@@ -943,6 +943,7 @@ final class Look {
         private final boolean centre;
         private java.util.List<String> lines = new java.util.ArrayList<>();
         private int laidFor = -1;
+        private int reported = -1;      // how many lines the layout was last told this text needs
 
         WrapText(String text, float size, int colour, boolean centre) { this(text, size, colour, centre, false); }
 
@@ -955,9 +956,8 @@ final class Look {
             setOpaque(false);
             addComponentListener(new java.awt.event.ComponentAdapter() {
                 @Override public void componentResized(java.awt.event.ComponentEvent e) {
-                    int before = lines.size();
                     wrap(getWidth());
-                    if (lines.size() != before) revalidate();
+                    if (lines.size() != reported) revalidate();       // the height the layout last asked for is out of date
                     repaint();
                 }
             });
@@ -984,6 +984,7 @@ final class Look {
 
         @Override public Dimension getPreferredSize() {
             wrap(getWidth() > 0 ? getWidth() : 400);
+            reported = lines.size();
             return new Dimension(getWidth() > 0 ? getWidth() : 400, lines.size() * lineH());
         }
         @Override public Dimension getMinimumSize() { return new Dimension(40, getPreferredSize().height); }
@@ -991,6 +992,7 @@ final class Look {
 
         @Override protected void paintComponent(Graphics g0) {
             wrap(getWidth());
+            if (reported >= 0 && lines.size() != reported) SwingUtilities.invokeLater(this::revalidate);
             Graphics2D g = (Graphics2D) g0.create();
             aa(g);
             g.setFont(safe(font, text));

@@ -45,7 +45,7 @@ final class AchTab {
     private static final Map<Integer, Object[]> CACHE = new HashMap<>();       // appid -> {time, rows}
 
     /** What a hidden achievement says until you look. */
-    static final String HIDDEN_NOTE = "This is a hidden achievement. Its details will be shown once you have collected it.";
+    static final String HIDDEN_NOTE = "This achievement's details are hidden. To see them, look at the achievement info in Steam.";
 
     static JComponent build(final Ctx ctx, final boolean steam, final int key, final String title) {
         final Store store = ctx.store();

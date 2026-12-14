@@ -11,6 +11,8 @@ public final class StoreInfo {
     public int appid;
     public String name = "", desc = "", header = "", release = "", website = "", platforms = "", price = "", priceWas = "", ageText = "";
     public boolean comingSoon, free;
+    /** Whether the game has Steam trading cards (the store's "Steam Trading Cards" category); only meaningful when cardsKnown. */
+    public boolean cards, cardsKnown;
     public int discount, metascore = -1;
     public long fetchedMs;
     /** The store country the details were read for (prices and names differ per country). */
@@ -52,6 +54,9 @@ public final class StoreInfo {
         i.developers.addAll(strings(d.get("developers")));
         i.publishers.addAll(strings(d.get("publishers")));
         i.genres.addAll(descriptions(d.get("genres")));
+        List<Object> rawCats = Json.list(d.get("categories"));
+        i.cardsKnown = !rawCats.isEmpty();
+        for (Object o : rawCats) if (Json.lng(Json.map(o).get("id"), 0) == 29) i.cards = true;
         List<String> cats = descriptions(d.get("categories"));
         for (int k = 0; k < cats.size() && k < 8; k++) i.categories.add(cats.get(k));
         Map<String, Object> rd = Json.map(d.get("release_date"));
@@ -84,7 +89,7 @@ public final class StoreInfo {
     private Map<String, Object> toMap() {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("a", appid); m.put("n", name); m.put("d", desc); m.put("h", header); m.put("r", release); m.put("w", website); m.put("p", platforms);
-        m.put("pr", price); m.put("pw", priceWas); m.put("cs", comingSoon); m.put("f", free); m.put("di", discount); m.put("ms", metascore); m.put("t", fetchedMs); m.put("k", country);
+        m.put("pr", price); m.put("pw", priceWas); m.put("cs", comingSoon); m.put("f", free); m.put("di", discount); m.put("ms", metascore); m.put("t", fetchedMs); m.put("k", country); m.put("tc", cards); m.put("tk", cardsKnown);
         m.put("dv", new ArrayList<Object>(developers)); m.put("pb", new ArrayList<Object>(publishers)); m.put("g", new ArrayList<Object>(genres)); m.put("c", new ArrayList<Object>(categories));
         List<Object> s = new ArrayList<>();
         for (String[] x : shots) { List<Object> pr = new ArrayList<>(); pr.add(x[0]); pr.add(x[1]); s.add(pr); }
@@ -97,7 +102,7 @@ public final class StoreInfo {
         i.appid = (int) Json.lng(m.get("a"), 0); i.name = Json.str(m.get("n"), ""); i.desc = Json.str(m.get("d"), ""); i.header = Json.str(m.get("h"), "");
         i.release = Json.str(m.get("r"), ""); i.website = Json.str(m.get("w"), ""); i.platforms = Json.str(m.get("p"), "");
         i.price = Json.str(m.get("pr"), ""); i.priceWas = Json.str(m.get("pw"), ""); i.comingSoon = Json.bool(m.get("cs"), false); i.free = Json.bool(m.get("f"), false);
-        i.discount = (int) Json.lng(m.get("di"), 0); i.metascore = (int) Json.lng(m.get("ms"), -1); i.fetchedMs = Json.lng(m.get("t"), 0); i.country = Json.str(m.get("k"), "");
+        i.discount = (int) Json.lng(m.get("di"), 0); i.metascore = (int) Json.lng(m.get("ms"), -1); i.fetchedMs = Json.lng(m.get("t"), 0); i.country = Json.str(m.get("k"), ""); i.cards = Json.bool(m.get("tc"), false); i.cardsKnown = Json.bool(m.get("tk"), false);
         i.developers.addAll(strings(m.get("dv"))); i.publishers.addAll(strings(m.get("pb"))); i.genres.addAll(strings(m.get("g"))); i.categories.addAll(strings(m.get("c")));
         for (Object o : Json.list(m.get("s"))) { List<Object> p = Json.list(o); if (p.size() == 2) i.shots.add(new String[]{Json.str(p.get(0), ""), Json.str(p.get(1), "")}); }
         return i;

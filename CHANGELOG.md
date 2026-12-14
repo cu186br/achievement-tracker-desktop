@@ -1158,3 +1158,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.73.4
 - **Hidden achievements show their own picture.** The padlock placeholder is gone: an achievement you have not earned shows its real icon (dimmed, like the others). The padlock only appears when Steam gave no picture at all.
 - **Removed the "Reveal its secrets?" step.** It could not show the real details for most games, so a hidden achievement now simply says it is hidden until you collect it.
+
+### 1.73.5
+- **No Cards tab for games without trading cards.** The app checks the game's Steam store page (the "Steam Trading Cards" category) and leaves the tab out when there are none. If the store has not answered yet the tab shows first and disappears once it does.
+- **New wording for hidden achievements:** "This achievement's details are hidden. To see them, look at the achievement info in Steam."
+- **Uneven achievement rows fixed.** When the Achievements tab was opened fresh, some rows could be taller than the rest until you scrolled and switched tabs. Wrapped text now asks the layout to measure again whenever its line count changes.

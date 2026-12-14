@@ -1,1 +1,1 @@
-{"version":"1.73.4","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"65de06d5cb2a7b8e1ee5713fe2d5a0cab27b9246bc96bdec5cf6b21ba6399873","notes":"Hidden achievements show their own icon; reveal step removed"}
+{"version":"1.73.5","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"77598601160e3e4d281fcce5e8b89c79027d75aad952390355eb87a4949a2810","notes":"No Cards tab for games without cards; hidden wording; row height fix"}
