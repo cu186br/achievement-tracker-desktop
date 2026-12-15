@@ -1233,3 +1233,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Trading cards has three ways to view your cards**, chosen from a **View** drop-down like the Library's (remembered between runs): **Binder** (the two-page book), **List** (a row per game with its counts, a progress bar, missing, spare and drops-left tags; click a row to open that game's set in the binder) and **Array** (every card of every game in one scrolling grid, the game's name under each card).
 - **Spare copies only** in the binder now shows only the cards you hold more than once (a game's page holds just its spare cards), rather than the whole set. The List and Array views follow it too.
 - Search works in all three views.
+
+### 1.82.0
+- **Collected only** checkbox on the Trading cards page: hides the cards you do not have yet (a game's page then holds just the cards you own, and a game you own none of is left out). It works in the Binder, List and Array views, and together with Spare copies only. The two checkboxes now sit on their own row under the buttons.

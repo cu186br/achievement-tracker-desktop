@@ -22,10 +22,11 @@ final class CardsHubPanel extends JPanel {
     private static final int PER_PAGE = 8, COLS = 4;
     private final Ctx ctx;
     private String view = "all";
-    private boolean spareOnly;
+    private boolean spareOnly, collectedOnly;
     private int spread, spreads = 1;
     private final JTextField search = Look.field("", 18, false);
     private final JCheckBox spareBox = new JCheckBox("Spare copies only");
+    private final JCheckBox collectedBox = new JCheckBox("Collected only");
     private final JComboBox<String> viewBox = new JComboBox<>(new String[]{"Binder", "List", "Array"});
     private String mode = "binder";                       // binder, list or array
     private boolean setting;
@@ -68,6 +69,12 @@ final class CardsHubPanel extends JPanel {
         spareBox.setForeground(Look.c(Look.text));
         spareBox.setToolTipText("Only the cards you hold more than once");
         spareBox.addActionListener(e -> { spareOnly = spareBox.isSelected(); spread = 0; rebuild(); });
+        collectedBox.setOpaque(false);
+        collectedBox.setFocusPainted(false);
+        collectedBox.setFont(Look.f(13, false));
+        collectedBox.setForeground(Look.c(Look.text));
+        collectedBox.setToolTipText("Hide the cards you do not have yet");
+        collectedBox.addActionListener(e -> { collectedOnly = collectedBox.isSelected(); spread = 0; rebuild(); });
         for (int cond : new int[]{JComponent.WHEN_IN_FOCUSED_WINDOW, JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT}) {   // Left and Right turn the page
             getInputMap(cond).put(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_LEFT, 0), "bookBack");
             getInputMap(cond).put(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_RIGHT, 0), "bookNext");
@@ -95,6 +102,7 @@ final class CardsHubPanel extends JPanel {
             boolean byName = q.isEmpty() || r.name.toLowerCase().contains(q);   // a card was searched for: only the cards that match are kept
             for (TradingCards.Card c : r.info.cards) {
                 if (spareOnly && c.copies < 2) continue;
+                if (collectedOnly && c.copies < 1) continue;
                 if (!byName && !c.name.toLowerCase().contains(q)) continue;
                 cards.add(c);
             }
@@ -144,7 +152,10 @@ final class CardsHubPanel extends JPanel {
         chips.setOpaque(false);
         String[][] defs = {{"all", "All sets"}, {"close", "Close to done"}};
         for (final String[] d : defs) chips.add(Look.button(d[1], view.equals(d[0]), e -> { view = d[0]; spread = 0; rebuild(); }));
-        chips.add(spareBox);
+        JPanel checks = new JPanel(new FlowLayout(FlowLayout.LEFT, 14, 0));
+        checks.setOpaque(false);
+        checks.add(collectedBox);
+        checks.add(spareBox);
         JPanel find = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         find.setOpaque(false);
         find.add(Look.label("View", 12, Look.muted, false));
@@ -158,7 +169,11 @@ final class CardsHubPanel extends JPanel {
         JPanel top = new JPanel(new BorderLayout(0, 10));
         top.setOpaque(false);
         top.add(head, BorderLayout.NORTH);
-        top.add(row2, BorderLayout.CENTER);
+        JPanel lower = new JPanel(new BorderLayout(0, 6));
+        lower.setOpaque(false);
+        lower.add(row2, BorderLayout.NORTH);
+        lower.add(checks, BorderLayout.CENTER);
+        top.add(lower, BorderLayout.CENTER);
 
         JComponent book;
         if (mode.equals("list")) book = listView(s, pages, rows.isEmpty());
@@ -213,7 +228,7 @@ final class CardsHubPanel extends JPanel {
             pg.add(ProfilePanel.wrapClear(grid), BorderLayout.CENTER);
         } else {
             String msg = nothingRead ? "Nothing read yet. Use Read my games: it goes through your Steam games one by one."
-                : !search.getText().trim().isEmpty() ? "Nothing matches your search." : spareOnly ? "No more spare copies." : view.equals("close") ? "No more sets close to done." : "No more sets.";
+                : !search.getText().trim().isEmpty() ? "Nothing matches your search." : spareOnly ? "No more spare copies." : collectedOnly ? "No more collected cards." : view.equals("close") ? "No more sets close to done." : "No more sets.";
             pg.add(Look.wrapped(msg, 13, Look.muted), BorderLayout.CENTER);
         }
         JPanel foot = new JPanel(new BorderLayout());
