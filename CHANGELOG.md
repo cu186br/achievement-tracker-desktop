@@ -1236,3 +1236,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.82.0
 - **Collected only** checkbox on the Trading cards page: hides the cards you do not have yet (a game's page then holds just the cards you own, and a game you own none of is left out). It works in the Binder, List and Array views, and together with Spare copies only. The two checkboxes now sit on their own row under the buttons.
+
+### 1.83.0
+- **Sort drop-down on the Trading cards page**: **Most played** (the old order), **A to Z** and **Z to A** by game name. It works in the Binder, List and Array views (in the Array view the games are in that order, with each game's cards together) and is remembered between runs.

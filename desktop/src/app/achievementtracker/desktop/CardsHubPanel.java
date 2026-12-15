@@ -28,6 +28,7 @@ final class CardsHubPanel extends JPanel {
     private final JCheckBox spareBox = new JCheckBox("Spare copies only");
     private final JCheckBox collectedBox = new JCheckBox("Collected only");
     private final JComboBox<String> viewBox = new JComboBox<>(new String[]{"Binder", "List", "Array"});
+    private final JComboBox<String> sortBox = new JComboBox<>(new String[]{"Most played", "A to Z", "Z to A"});
     private String mode = "binder";                       // binder, list or array
     private boolean setting;
     private volatile boolean reading;
@@ -63,6 +64,10 @@ final class CardsHubPanel extends JPanel {
             spread = 0;
             rebuild();
         });
+        Look.style(sortBox);
+        sortBox.setToolTipText("The order of the games");
+        try { sortBox.setSelectedIndex(Math.max(0, Math.min(2, Integer.parseInt(ctx.store().pref("cards_sort", "0"))))); } catch (NumberFormatException e) { sortBox.setSelectedIndex(0); }
+        sortBox.addActionListener(e -> { ctx.store().setPref("cards_sort", String.valueOf(sortBox.getSelectedIndex())); spread = 0; rebuild(); });
         spareBox.setOpaque(false);
         spareBox.setFocusPainted(false);
         spareBox.setFont(Look.f(13, false));
@@ -95,7 +100,12 @@ final class CardsHubPanel extends JPanel {
     private List<Leaf> leaves(List<CardStats.Row> rows) {
         List<Leaf> out = new ArrayList<>();
         String q = search.getText().trim().toLowerCase();
-        for (CardStats.Row r : rows) {
+        List<CardStats.Row> ordered = new ArrayList<>(rows);                  // the rows come most played first
+        if (sortBox.getSelectedIndex() > 0) {
+            final int dir = sortBox.getSelectedIndex() == 1 ? 1 : -1;
+            ordered.sort((x, y) -> dir * x.name.compareToIgnoreCase(y.name));
+        }
+        for (CardStats.Row r : ordered) {
             if (view.equals("close") && r.missing > 2) continue;
             if (spareOnly && r.spares == 0) continue;
             List<TradingCards.Card> cards = new ArrayList<>();
@@ -172,7 +182,15 @@ final class CardsHubPanel extends JPanel {
         JPanel lower = new JPanel(new BorderLayout(0, 6));
         lower.setOpaque(false);
         lower.add(row2, BorderLayout.NORTH);
-        lower.add(checks, BorderLayout.CENTER);
+        JPanel sortRow = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        sortRow.setOpaque(false);
+        sortRow.add(Look.label("Sort", 12, Look.muted, false));
+        sortRow.add(sortBox);
+        JPanel under = new JPanel(new BorderLayout(10, 0));
+        under.setOpaque(false);
+        under.add(checks, BorderLayout.CENTER);
+        under.add(sortRow, BorderLayout.EAST);
+        lower.add(under, BorderLayout.CENTER);
         top.add(lower, BorderLayout.CENTER);
 
         JComponent book;
