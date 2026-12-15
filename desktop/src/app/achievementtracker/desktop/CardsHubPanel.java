@@ -26,6 +26,9 @@ final class CardsHubPanel extends JPanel {
     private int spread, spreads = 1;
     private final JTextField search = Look.field("", 18, false);
     private final JCheckBox spareBox = new JCheckBox("Spare copies only");
+    private final JComboBox<String> viewBox = new JComboBox<>(new String[]{"Binder", "List", "Array"});
+    private String mode = "binder";                       // binder, list or array
+    private boolean setting;
     private volatile boolean reading;
     private volatile String progress = "";
 
@@ -47,11 +50,23 @@ final class CardsHubPanel extends JPanel {
             @Override public void removeUpdate(javax.swing.event.DocumentEvent e) { go(); }
             @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { go(); }
         });
+        mode = ctx.store().pref("cards_mode", "binder");
+        if (!mode.equals("list") && !mode.equals("array")) mode = "binder";
+        Look.style(viewBox);
+        viewBox.setToolTipText("How the cards are shown");
+        viewBox.setSelectedIndex(mode.equals("list") ? 1 : mode.equals("array") ? 2 : 0);
+        viewBox.addActionListener(e -> {
+            if (setting) return;
+            mode = viewBox.getSelectedIndex() == 1 ? "list" : viewBox.getSelectedIndex() == 2 ? "array" : "binder";
+            ctx.store().setPref("cards_mode", mode);
+            spread = 0;
+            rebuild();
+        });
         spareBox.setOpaque(false);
         spareBox.setFocusPainted(false);
         spareBox.setFont(Look.f(13, false));
         spareBox.setForeground(Look.c(Look.text));
-        spareBox.setToolTipText("Only games where you hold a card more than once, and dim the cards you hold just once");
+        spareBox.setToolTipText("Only the cards you hold more than once");
         spareBox.addActionListener(e -> { spareOnly = spareBox.isSelected(); spread = 0; rebuild(); });
         for (int cond : new int[]{JComponent.WHEN_IN_FOCUSED_WINDOW, JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT}) {   // Left and Right turn the page
             getInputMap(cond).put(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_LEFT, 0), "bookBack");
@@ -65,6 +80,7 @@ final class CardsHubPanel extends JPanel {
     /** Turns the page from the keyboard, unless the arrow was meant for a text box. */
     private void turnKey(int d) {
         if (KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner() instanceof javax.swing.text.JTextComponent) return;
+        if (!mode.equals("binder")) return;
         int to = Math.max(0, Math.min(spreads - 1, spread + d));
         if (to != spread) { spread = to; rebuild(); }
     }
@@ -75,12 +91,14 @@ final class CardsHubPanel extends JPanel {
         for (CardStats.Row r : rows) {
             if (view.equals("close") && r.missing > 2) continue;
             if (spareOnly && r.spares == 0) continue;
-            List<TradingCards.Card> cards = r.info.cards;
-            if (!q.isEmpty() && !r.name.toLowerCase().contains(q)) {      // a card was searched for: the page keeps only the cards that match
-                cards = new ArrayList<>();
-                for (TradingCards.Card c : r.info.cards) if (c.name.toLowerCase().contains(q)) cards.add(c);
-                if (cards.isEmpty()) continue;
+            List<TradingCards.Card> cards = new ArrayList<>();
+            boolean byName = q.isEmpty() || r.name.toLowerCase().contains(q);   // a card was searched for: only the cards that match are kept
+            for (TradingCards.Card c : r.info.cards) {
+                if (spareOnly && c.copies < 2) continue;
+                if (!byName && !c.name.toLowerCase().contains(q)) continue;
+                cards.add(c);
             }
+            if (cards.isEmpty()) continue;
             int parts = Math.max(1, (cards.size() + PER_PAGE - 1) / PER_PAGE);
             for (int p = 0; p < parts; p++) {
                 Leaf l = new Leaf();
@@ -127,10 +145,12 @@ final class CardsHubPanel extends JPanel {
         String[][] defs = {{"all", "All sets"}, {"close", "Close to done"}};
         for (final String[] d : defs) chips.add(Look.button(d[1], view.equals(d[0]), e -> { view = d[0]; spread = 0; rebuild(); }));
         chips.add(spareBox);
-        JPanel find = new JPanel(new BorderLayout(6, 0));
+        JPanel find = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         find.setOpaque(false);
-        find.add(Look.label("Search", 12, Look.muted, false), BorderLayout.WEST);
-        find.add(search, BorderLayout.CENTER);
+        find.add(Look.label("View", 12, Look.muted, false));
+        find.add(viewBox);
+        find.add(Look.label("Search", 12, Look.muted, false));
+        find.add(search);
         JPanel row2 = new JPanel(new BorderLayout(10, 0));
         row2.setOpaque(false);
         row2.add(chips, BorderLayout.CENTER);
@@ -140,11 +160,17 @@ final class CardsHubPanel extends JPanel {
         top.add(head, BorderLayout.NORTH);
         top.add(row2, BorderLayout.CENTER);
 
-        JPanel book = new JPanel(new GridLayout(1, 2, 0, 0));
-        book.setOpaque(false);
-        final int a = spread * 2;
-        book.add(page(s, a < pages.size() ? pages.get(a) : null, a + 1, spread > 0 ? -1 : 0, rows.isEmpty()));
-        book.add(page(s, a + 1 < pages.size() ? pages.get(a + 1) : null, a + 2, spread < spreads - 1 ? 1 : 0, false));
+        JComponent book;
+        if (mode.equals("list")) book = listView(s, pages, rows.isEmpty());
+        else if (mode.equals("array")) book = arrayView(s, pages, rows.isEmpty());
+        else {
+            JPanel two = new JPanel(new GridLayout(1, 2, 0, 0));
+            two.setOpaque(false);
+            final int a = spread * 2;
+            two.add(page(s, a < pages.size() ? pages.get(a) : null, a + 1, spread > 0 ? -1 : 0, rows.isEmpty()));
+            two.add(page(s, a + 1 < pages.size() ? pages.get(a + 1) : null, a + 2, spread < spreads - 1 ? 1 : 0, false));
+            book = two;
+        }
 
         JPanel col = new JPanel(new BorderLayout(0, 12));
         col.setBackground(Look.c(Look.bg));
@@ -180,9 +206,9 @@ final class CardsHubPanel extends JPanel {
             top.add(Look.label(sub, 12, Look.muted, false), BorderLayout.CENTER);
             pg.add(top, BorderLayout.NORTH);
             java.util.Map<String, String> names = TradingCards.loadMarketNames(s, r.appid);
-            JPanel grid = new BookGrid(l.cards.size());
+            JPanel grid = new BookGrid(l.cards.size(), COLS, 0);
             grid.setOpaque(false);
-            for (TradingCards.Card c : l.cards) grid.add(CardsTab.cell(c, r.appid, names, spareOnly));
+            for (TradingCards.Card c : l.cards) grid.add(CardsTab.cell(c, r.appid, names, false));
             while (grid.getComponentCount() % COLS != 0) { JPanel pad = new JPanel(); pad.setOpaque(false); grid.add(pad); }
             pg.add(ProfilePanel.wrapClear(grid), BorderLayout.CENTER);
         } else {
@@ -210,22 +236,114 @@ final class CardsHubPanel extends JPanel {
 
     /** The cards of one page: COLS to a row, each row as tall as a card needs at the width the page has. */
     private static final class BookGrid extends JPanel {
-        private final int rows;
+        private final int rows, cols, extra;
         private int lastW;
-        BookGrid(int cards) {
-            super(new GridLayout(0, COLS, 8, 8));
-            rows = Math.max(1, (cards + COLS - 1) / COLS);
+        BookGrid(int cards, int cols, int extra) {
+            super(new GridLayout(0, cols, 8, 8));
+            this.cols = cols;
+            this.extra = extra;
+            rows = Math.max(1, (cards + cols - 1) / cols);
             addComponentListener(new java.awt.event.ComponentAdapter() {
                 @Override public void componentResized(java.awt.event.ComponentEvent e) { if (getWidth() != lastW) { lastW = getWidth(); revalidate(); } }
             });
         }
         @Override public Dimension getPreferredSize() {
             int w = getWidth() > 0 ? getWidth() : Math.round(520 * Look.scale);
-            int col = (w - 8 * (COLS - 1)) / COLS, cw = Math.min(col - 8, Math.round(120 * Look.scale));
-            int cell = Math.round(cw * 1.3f) + Math.round(34 * Look.scale) + Math.round(28 * Look.scale);
+            int col = (w - 8 * (cols - 1)) / cols, cw = Math.min(col - 8, Math.round(120 * Look.scale));
+            int cell = Math.round(cw * 1.3f) + Math.round(34 * Look.scale) + Math.round(28 * Look.scale) + extra;
             return new Dimension(w, rows * cell + (rows - 1) * 8);
         }
         @Override public Dimension getMaximumSize() { return new Dimension(Short.MAX_VALUE, getPreferredSize().height); }
+    }
+
+    /** The List view: a row for each game with its counts, a progress bar and tags. A click on a row opens the game's set in the binder. */
+    private JComponent listView(final Store s, List<Leaf> pages, boolean nothingRead) {
+        JPanel list = new JPanel();
+        list.setOpaque(false);
+        list.setLayout(new BoxLayout(list, BoxLayout.Y_AXIS));
+        java.util.Set<Integer> seen = new java.util.HashSet<>();
+        for (int i = 0; i < pages.size(); i++) {
+            final Leaf l = pages.get(i);
+            if (!seen.add(l.row.appid)) continue;
+            final int at = i;
+            final CardStats.Row r = l.row;
+            Look.Card tile = new Look.Card(new BorderLayout(14, 0), 12);
+            tile.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
+            JLabel name = (JLabel) Look.label(r.name.isEmpty() ? "Game " + r.appid : r.name, 14, Look.text, true);
+            name.setPreferredSize(new Dimension(Math.round(260 * Look.scale), name.getPreferredSize().height));
+            tile.add(name, BorderLayout.WEST);
+            final double done = r.total == 0 ? 0 : r.owned / (double) r.total;
+            JComponent bar = new JComponent() {
+                @Override public Dimension getPreferredSize() { return new Dimension(Math.round(160 * Look.scale), Math.round(10 * Look.scale)); }
+                @Override protected void paintComponent(Graphics g0) {
+                    Graphics2D g = (Graphics2D) g0.create();
+                    Look.aa(g);
+                    int h = Math.round(8 * Look.scale), y = (getHeight() - h) / 2;
+                    g.setColor(Look.c(ThemeMath.mix(Look.card, Look.line, 0.6)));
+                    g.fill(new Look.RR(0, y, getWidth(), h, h, h));
+                    g.setColor(Look.c(Look.acc));
+                    if (done > 0) g.fill(new Look.RR(0, y, Math.max(h, (int) Math.round(getWidth() * done)), h, h, h));
+                    g.dispose();
+                }
+            };
+            JPanel mid = new JPanel(new BorderLayout(12, 0));
+            mid.setOpaque(false);
+            mid.add(Look.label(r.owned + " of " + r.total + " cards", 12, Look.muted, false), BorderLayout.WEST);
+            mid.add(bar, BorderLayout.CENTER);
+            tile.add(mid, BorderLayout.CENTER);
+            JPanel tags = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+            tags.setOpaque(false);
+            tags.add(Look.label(r.missing > 0 ? r.missing + " missing" : "complete", 12, Look.muted, false));
+            if (r.spares > 0) tags.add(Look.label("+" + r.spares + " spare", 12, Look.acc, true));
+            if (r.info.drops > 0) tags.add(Look.label(r.info.drops + (r.info.drops == 1 ? " drop left" : " drops left"), 12, Look.muted, false));
+            tile.add(tags, BorderLayout.EAST);
+            tile.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            java.awt.event.MouseAdapter open = new java.awt.event.MouseAdapter() {
+                @Override public void mouseClicked(java.awt.event.MouseEvent e) {
+                    spread = at / 2;
+                    setting = true;
+                    viewBox.setSelectedIndex(0);
+                    setting = false;
+                    mode = "binder";
+                    ctx.store().setPref("cards_mode", mode);
+                    rebuild();
+                }
+            };
+            for (Component c : new Component[]{tile, name, mid, tags}) c.addMouseListener(open);
+            JPanel row = new JPanel(new BorderLayout());
+            row.setOpaque(false);
+            row.setAlignmentX(LEFT_ALIGNMENT);
+            row.setBorder(BorderFactory.createEmptyBorder(0, 0, 6, 0));
+            row.add(tile, BorderLayout.CENTER);
+            list.add(row);
+        }
+        if (pages.isEmpty()) list.add(Look.wrapped(nothingRead ? "Nothing read yet. Use Read my games: it goes through your Steam games one by one." : !search.getText().trim().isEmpty() ? "Nothing matches your search." : spareOnly ? "No spare copies." : "No sets here.", 13, Look.muted));
+        return list;
+    }
+
+    /** The Array view: every card of every game in one grid, the game's name under each card. */
+    private JComponent arrayView(final Store s, List<Leaf> pages, boolean nothingRead) {
+        final int cols = 6;
+        int n = 0;
+        for (Leaf l : pages) n += l.cards.size();
+        if (n == 0) return Look.wrapped(nothingRead ? "Nothing read yet. Use Read my games: it goes through your Steam games one by one." : !search.getText().trim().isEmpty() ? "Nothing matches your search." : spareOnly ? "No spare copies." : "No cards here.", 13, Look.muted);
+        JPanel grid = new BookGrid(n, cols, Math.round(20 * Look.scale));
+        grid.setOpaque(false);
+        for (Leaf l : pages) {
+            java.util.Map<String, String> names = TradingCards.loadMarketNames(s, l.row.appid);
+            for (TradingCards.Card c : l.cards) {
+                JPanel cell = new JPanel(new BorderLayout(0, 0));
+                cell.setOpaque(false);
+                cell.add(CardsTab.cell(c, l.row.appid, names, false), BorderLayout.CENTER);
+                JLabel gl = (JLabel) Look.label(l.row.name, 11, Look.muted, false);
+                gl.setHorizontalAlignment(SwingConstants.CENTER);
+                gl.setToolTipText(l.row.name);
+                cell.add(gl, BorderLayout.SOUTH);
+                grid.add(cell);
+            }
+        }
+        while (grid.getComponentCount() % cols != 0) { JPanel pad = new JPanel(); pad.setOpaque(false); grid.add(pad); }
+        return grid;
     }
 
     /** The round page-turn button in a bottom corner. */

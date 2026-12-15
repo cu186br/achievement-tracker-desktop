@@ -1228,3 +1228,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Spare copies is now a checkbox** ("Spare copies only") instead of a tab. Ticked, the book holds only games where you have spares and the cards you hold once are dimmed.
 - **Left and Right arrow keys turn the page** (they still move the cursor when you are typing in the search box).
 - **Search box** on the Trading cards page: find a game or a card by name. A game's name shows its whole set; a card's name shows just the matching cards on that game's page.
+
+### 1.81.0
+- **Trading cards has three ways to view your cards**, chosen from a **View** drop-down like the Library's (remembered between runs): **Binder** (the two-page book), **List** (a row per game with its counts, a progress bar, missing, spare and drops-left tags; click a row to open that game's set in the binder) and **Array** (every card of every game in one scrolling grid, the game's name under each card).
+- **Spare copies only** in the binder now shows only the cards you hold more than once (a game's page holds just its spare cards), rather than the whole set. The List and Array views follow it too.
+- Search works in all three views.
