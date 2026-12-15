@@ -6,6 +6,7 @@ This page covers the Steam, RetroAchievements, To buy and Favourites tabs, which
 
 - **Search** accepts part of a name and ignores accents. **Ctrl+F** jumps to the box.
 - **Sort by** any column, in either direction (the ▲/▼ button). Ties are put in alphabetical order. Sorting by **Collected** orders games by how much of each is done.
+- **Console** (RetroAchievements list only): a box next to Count that shows the games for one console. It lists only the consoles you have games for, so you are never offered one that would be empty. Pick **All consoles** to see everything again. The list is not sorted by console any more; use this filter.
 - **Grid / List** toggle. Grid shows banner cards; List shows compact rows with the columns you choose.
 - **Card size** slider (remembered). **Compact mode** in Settings makes cards narrower, shorter and tighter so more fit on screen (press Apply).
 - **Hide games with no achievements** and **Show only hidden games** tick boxes.

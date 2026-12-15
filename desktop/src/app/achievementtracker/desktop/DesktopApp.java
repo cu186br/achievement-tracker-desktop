@@ -1621,6 +1621,8 @@ public final class DesktopApp implements Ctx {
         final CardList cards;
         GridData base, view;
         private final JComboBox<String> sortBox = new JComboBox<>();
+        private final JComboBox<String> consoleBox = new JComboBox<>();      // RetroAchievements: only the consoles you have games for
+        private String consoleSig = "";
         private JButton dirBtn;
         private int sortCol = -1, nameCol = -1;
         private final java.util.List<Integer> otherCols = new java.util.ArrayList<>();
@@ -1719,6 +1721,18 @@ public final class DesktopApp implements Ctx {
                     ((JButton) e.getSource()).setText(on ? "Hardcore" : "Regular");
                     refresh();
                 }));
+                left.add(Box.createHorizontalStrut(10));
+                left.add(Look.label("Console", 13, Look.muted, false));
+                Look.style(consoleBox);
+                consoleBox.setPreferredSize(new Dimension(Math.round(200 * Look.scale), Math.round(36 * Look.scale)));
+                consoleBox.setToolTipText("Show only the games for one console. The list holds just the consoles you have games for.");
+                consoleBox.addActionListener(e -> {
+                    if (filling) return;
+                    int i = consoleBox.getSelectedIndex();
+                    store.setPref("retro_console", i <= 0 ? "" : String.valueOf(consoleBox.getSelectedItem()));
+                    refresh();
+                });
+                left.add(consoleBox);
             }
             JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
             right.setOpaque(false);
@@ -1762,6 +1776,21 @@ public final class DesktopApp implements Ctx {
         }
 
         @Override public void load(GridData data, String query, String status) {
+            if (kind.equals("retro")) {
+                java.util.List<String> have = data.distinct("console");
+                String sig = String.join("|", have);
+                String want = store.pref("retro_console", "");
+                if (!sig.equals(consoleSig) || have.indexOf(want) + 1 != consoleBox.getSelectedIndex()) {
+                    consoleSig = sig;
+                    filling = true;
+                    consoleBox.removeAllItems();
+                    consoleBox.addItem("All consoles");
+                    for (String c : have) consoleBox.addItem(c);
+                    consoleBox.setSelectedIndex(have.indexOf(want) + 1);      // a console you no longer have games for falls back to All
+                    filling = false;
+                }
+                data = data.withValue("console", have.contains(want) ? want : "");
+            }
             if (kind.equals("steam") && "1".equals(store.pref("hide_noach", "0"))) data = data.withAchievements();
             if (!kind.equals("buy") && "1".equals(store.pref("hide_done", "0"))) data = data.withoutCompleted();
             if (kind.equals("steam") && !favOnly) data = data.withoutHidden(app.achievementtracker.core.ListHidden.get(store, "steam_hidden"), "1".equals(store.pref("steam_show_hidden", "0")));
@@ -1780,7 +1809,7 @@ public final class DesktopApp implements Ctx {
                 nameCol = nm;
                 sortCol = nm;
                 for (int i = 0; i < data.cols.size(); i++) {
-                    if (i == nm) continue;
+                    if (i == nm || kind.equals("retro") && data.cols.get(i).id.equals("console")) continue;      // RetroAchievements filters by console instead of sorting by it
                     otherCols.add(i);
                     sortBox.addItem(data.cols.get(i).title);
                     if (data.cols.get(i).id.equals(want)) sortCol = i;

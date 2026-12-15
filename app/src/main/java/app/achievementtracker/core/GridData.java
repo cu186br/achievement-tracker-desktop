@@ -215,6 +215,26 @@ public final class GridData {
         return new GridData(kind, cols, out);
     }
 
+    /** The different non-blank text values in a column, in alphabetical order (for example every console you have games on). */
+    public List<String> distinct(String colId) {
+        int c = -1;
+        for (int i = 0; i < cols.size(); i++) if (cols.get(i).id.equals(colId)) c = i;
+        java.util.TreeMap<String, String> seen = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        if (c >= 0) for (Row r : rows) if (r.v[c] instanceof String && !((String) r.v[c]).trim().isEmpty()) seen.putIfAbsent(((String) r.v[c]).trim(), ((String) r.v[c]).trim());
+        return new ArrayList<>(seen.values());
+    }
+
+    /** Only the rows whose text in this column is the given value; a blank value keeps every row. */
+    public GridData withValue(String colId, String value) {
+        if (value == null || value.isEmpty()) return this;
+        int c = -1;
+        for (int i = 0; i < cols.size(); i++) if (cols.get(i).id.equals(colId)) c = i;
+        if (c < 0) return this;
+        List<Row> out = new ArrayList<>();
+        for (Row r : rows) if (r.v[c] instanceof String && ((String) r.v[c]).trim().equalsIgnoreCase(value)) out.add(r);
+        return new GridData(kind, cols, out);
+    }
+
     public GridData onlyKeys(java.util.Set<Integer> keys) {
         List<Row> out = new ArrayList<>();
         for (Row r : rows) if (keys.contains(r.key)) out.add(r);

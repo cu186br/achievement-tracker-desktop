@@ -77,6 +77,14 @@ public class CoreTests {
         check(GridData.fold("Pok\u00e9mon Red").equals("pokemon red"), "fold accents");
         java.util.List<RetroGame> rs = new java.util.ArrayList<>();
         RetroGame g = new RetroGame(1); g.title = "Pok\u00e9mon Red"; g.total = 20; g.collected = 10; g.hardcore = 5; rs.add(g);
+        g.console = "Game Boy";
+        RetroGame g2 = new RetroGame(2); g2.title = "Sonic"; g2.console = "Mega Drive"; g2.total = 5; rs.add(g2);
+        RetroGame g3 = new RetroGame(3); g3.title = "Tetris"; g3.console = "game boy"; g3.total = 5; rs.add(g3);
+        RetroGame g4 = new RetroGame(4); g4.title = "Mystery"; g4.total = 5; rs.add(g4);
+        GridData cg = GridData.retro(rs);
+        check(cg.distinct("console").equals(java.util.Arrays.asList("Game Boy", "Mega Drive")), "console list: only consoles that have games, no duplicates, no blanks");
+        check(cg.withValue("console", "Game Boy").rows.size() == 2 && cg.withValue("console", "Mega Drive").rows.size() == 1 && cg.withValue("console", "").rows.size() == 4 && cg.withValue("console", "PlayStation").rows.isEmpty(), "console filter");
+        rs.remove(g4); rs.remove(g3); rs.remove(g2); g.console = "";
         check(GridData.retro(rs).filtered("pokemon", "").rows.size() == 1, "search ignores accents");
         check(GridData.retro(rs).filtered("POKEMON", "").rows.size() == 1, "search ignores case");
         int pct = -1;

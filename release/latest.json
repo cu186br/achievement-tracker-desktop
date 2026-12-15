@@ -1,1 +1,1 @@
-{"version":"1.74.2","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"1f96c3c5edf800cb90bae8856c7ca85adf6d0517c9b90b3e0bbcf6bf0506c7ba","notes":"Fix missing-symbol boxes on game cards and the prestige animation"}
+{"version":"1.75.0","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"c70fc68fc42b8bcf1476e1f2a3b61932bcc6d80f776c28d1cbd1352415352ec4","notes":"Console filter for the RetroAchievements list"}

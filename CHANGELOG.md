@@ -1176,3 +1176,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.74.2
 - **Missing-symbol boxes fixed** on the RetroAchievements game card ("Playing now" showed a box instead of the play arrow), on a Steam card's "Playing now" / "Shared" line, and on the Prestige animation (the star before "Bronze 1" and the fallback star). These were drawn with the program's own font, which lacks those symbols; they now fall back to a font that has them, as the rest of the program already did.
+
+### 1.75.0
+- **Filter the RetroAchievements list by console.** A new **Console** box sits next to Count. It lists only the consoles you actually have games for (it updates as your library changes), with **All consoles** at the top. Pick one to show just those games; the totals at the bottom follow the filter.
+- **"Console" is no longer a sort option** on the RetroAchievements list; the filter replaces it. The Sheet view's Console column is unchanged.
