@@ -1,1 +1,1 @@
-{"version":"1.76.4","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"f8ff1255a36e8ccb53cbc64bff0d21c3ed6dc0fb6de026be471ab7bbc29e7d78","notes":"Card large pictures: market search tried in three spellings"}
+{"version":"1.76.5","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"e6cfe83db5f523180d12c58f13525d90758b9f3c84363364efea07cb7f35e451","notes":"Removed the market picture lookup that Steam rejects"}

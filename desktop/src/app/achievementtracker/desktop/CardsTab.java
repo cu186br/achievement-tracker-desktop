@@ -73,19 +73,7 @@ final class CardsTab {
                     if (r.code == 200) {
                         fresh = TradingCards.parse(r.body, now);
                         if (!fresh.has()) dump(appid, r.body);
-                        else {                              // the large pictures come from the market's public search (the card page only links them when signed in)
-                            StringBuilder why = new StringBuilder();
-                            java.util.Map<String, String> art = new java.util.LinkedHashMap<>();
-                            for (String u : TradingCards.marketSearchUrls(appid)) {
-                                try {
-                                    app.achievementtracker.core.Http.Response m = new DesktopHttp().get(u);
-                                    if (m.code == 200) { art = TradingCards.largeArt(m.body, appid); if (!art.isEmpty()) break; }
-                                    why.append(u).append("\nHTTP ").append(m.code).append("\n").append(m.body == null ? "" : m.body.substring(0, Math.min(m.body.length(), 1500))).append("\n\n");
-                                } catch (Exception e) { why.append(u).append("\nERROR ").append(e).append("\n\n"); }
-                            }
-                            if (art.isEmpty()) dumpMarket(appid, why.toString());
-                            fresh = TradingCards.withArt(fresh, art);
-                        }
+
                     }
                 } catch (Exception e) { /* offline: the saved cards stay */ }
                 final TradingCards.Info got = fresh;
@@ -177,14 +165,6 @@ final class CardsTab {
     private static Rectangle marketRect(int w, int ph, int textH) {
         int bw = Math.min(w - 8, Math.round(96 * Look.scale)), bh = Math.round(20 * Look.scale);
         return new Rectangle((w - bw) / 2, ph + textH + Math.round(4 * Look.scale), bw, bh);
-    }
-
-    private static void dumpMarket(int appid, String body) {
-        try {
-            java.nio.file.Path dir = java.nio.file.Paths.get(System.getProperty("user.home"), ".achievement-tracker");
-            java.nio.file.Files.createDirectories(dir);
-            java.nio.file.Files.write(dir.resolve("cards-market-" + appid + ".json"), body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-        } catch (Exception e) { /* only a help for fixing the reader */ }
     }
 
     /** When the page loaded but no cards could be read, the raw page is saved so the reader can be adjusted to it. */

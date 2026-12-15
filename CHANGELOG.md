@@ -1199,3 +1199,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.76.4
 - **Card large pictures: the market search is now asked in three spellings.** The first version got "Page Not Found" from Steam. The app tries each spelling of the filter in turn and keeps the first that answers; if none does, `~/.achievement-tracker/cards-market-<appid>.json` lists every attempt with its status.
+
+### 1.76.5
+- **Removed the Community Market picture lookup added in 1.76.2 to 1.76.4.** Steam answers that search with "Page Not Found", so it never worked and only made extra requests. The closer look shows the card picture and the **Market page** button. The card page's own large picture (only given when you are signed in) is still used if the page offers it.
