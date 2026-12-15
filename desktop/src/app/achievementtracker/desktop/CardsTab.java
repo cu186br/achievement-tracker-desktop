@@ -235,9 +235,8 @@ final class CardsTab {
             float e = ease(t);
             g.setColor(new Color(0, 0, 0, Math.round(185 * e)));
             g.fillRect(0, 0, getWidth(), getHeight());
-            BufferedImage art = card.art.isEmpty() ? null : Images.get(card.art, () -> SwingUtilities.invokeLater(this::repaint));
-            BufferedImage img = art != null ? art : (card.image.isEmpty() ? null : Images.get(card.image, () -> SwingUtilities.invokeLater(this::repaint)));
-            float ratio = art != null && art.getWidth() > 0 ? art.getHeight() / (float) art.getWidth() : 1.3f;      // the large picture keeps its own shape
+            BufferedImage img = card.image.isEmpty() ? null : Images.get(card.image, () -> SwingUtilities.invokeLater(this::repaint));
+            float ratio = 1.3f;
             float boxH = Math.min(getHeight() * 0.62f, getWidth() * 0.8f * ratio), boxW = Math.min(getWidth() * 0.8f, boxH / ratio);
             int th = Math.round(boxW * ratio), tw = Math.round(boxW);
             int tx = (getWidth() - tw) / 2, ty = Math.round((getHeight() - th) / 2f - 46 * Look.scale);

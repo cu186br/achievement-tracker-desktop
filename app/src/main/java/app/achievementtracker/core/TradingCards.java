@@ -15,10 +15,9 @@ public final class TradingCards {
     public static final long KEEP_SECONDS = 24 * 3600;
 
     public static final class Card {
-        public final String name, image, art;      // image: the card as listed; art: the large picture Steam shows when you click the card ("" when the page did not give one)
+        public final String name, image;
         public final int index, copies;            // index: 1-based place in the set; copies: how many you own (0 = missing)
-        public Card(String name, String image, int index, int copies) { this(name, image, "", index, copies); }
-        public Card(String name, String image, String art, int index, int copies) { this.name = name; this.image = image; this.art = art == null ? "" : art; this.index = index; this.copies = copies; }
+        public Card(String name, String image, int index, int copies) { this.name = name; this.image = image; this.index = index; this.copies = copies; }
         public boolean owned() { return copies > 0; }
     }
 
@@ -34,8 +33,6 @@ public final class TradingCards {
     private static final Pattern BLOCK = Pattern.compile("<div[^>]*class=\"[^\"]*badge_card_set_card[ \"][^\"]*\"[^>]*>");
     private static final Pattern CLASS = Pattern.compile("class=\"([^\"]*)\"");
     private static final Pattern IMG = Pattern.compile("<img[^>]+?src=\"([^\"]+)\"");
-    private static final Pattern ENLARGE = Pattern.compile("ShowEnlargedImagePreview\\(\\s*(?:'|\"|&#39;|&quot;)([^'\"&]+?)(?:'|\"|&#39;|&quot;)");
-    private static final Pattern FULLSIZE = Pattern.compile("^((?:https?:)?//[^/]+/economy/image/[^/?#]+)");
     private static final Pattern QTY = Pattern.compile("\\((\\d+)\\)");
     private static final Pattern OF = Pattern.compile("(\\d+)\\s+of\\s+(\\d+),\\s*Series\\s*(\\d+)");
     private static final Pattern DROPS = Pattern.compile("(\\d+)\\s+card\\s+drops?\\s+remaining", Pattern.CASE_INSENSITIVE);
@@ -82,12 +79,6 @@ public final class TradingCards {
             Matcher im = IMG.matcher(block);
             String img = "";
             while (im.find()) { String s = im.group(1); if (s.contains("economy/image") || s.contains("steamstatic") || s.contains("/image/")) { img = s; break; } if (img.isEmpty()) img = s; }
-            Matcher en = ENLARGE.matcher(block);
-            String art = en.find() ? en.group(1).trim() : "";
-            if (art.isEmpty()) {                 // signed out, the page has no enlarge link: Steam serves the full-size file at the same picture address without the size on the end
-                Matcher fi = FULLSIZE.matcher(img);
-                if (fi.find()) art = fi.group(1);
-            }
             String body = text(block);
             Matcher of = OF.matcher(body);
             int idx = i + 1;
@@ -100,7 +91,7 @@ public final class TradingCards {
             name = QTY.matcher(name).replaceAll("").trim();
             if (name.isEmpty()) name = "Card " + idx;
             if (name.length() > 80) name = name.substring(0, 80);
-            info.cards.add(new Card(name, img.startsWith("//") ? "https:" + img : img, art.startsWith("//") ? "https:" + art : art, idx, copies));
+            info.cards.add(new Card(name, img.startsWith("//") ? "https:" + img : img, idx, copies));
         }
         return info;
     }
@@ -111,7 +102,7 @@ public final class TradingCards {
 
     public static void save(Store s, int appid, Info info) {
         List<Object> cards = new ArrayList<>();
-        for (Card c : info.cards) { List<Object> r = new ArrayList<>(); r.add(c.name); r.add(c.image); r.add((long) c.index); r.add((long) c.copies); r.add(c.art); cards.add(r); }
+        for (Card c : info.cards) { List<Object> r = new ArrayList<>(); r.add(c.name); r.add(c.image); r.add((long) c.index); r.add((long) c.copies); cards.add(r); }
         List<Object> all = new ArrayList<>();
         all.add(info.fetched); all.add((long) info.drops); all.add((long) info.series); all.add(cards);
         s.setPref(key(appid), Json.write(all));
@@ -128,7 +119,7 @@ public final class TradingCards {
             info.fetched = Json.lng(all.get(0), 0); info.drops = (int) Json.lng(all.get(1), -1); info.series = (int) Json.lng(all.get(2), 1);
             for (Object x : Json.list(all.get(3))) {
                 List<Object> r = Json.list(x);
-                if (r.size() >= 4) info.cards.add(new Card(Json.str(r.get(0), ""), Json.str(r.get(1), ""), r.size() >= 5 ? Json.str(r.get(4), "") : "", (int) Json.lng(r.get(2), 0), (int) Json.lng(r.get(3), 0)));
+                if (r.size() >= 4) info.cards.add(new Card(Json.str(r.get(0), ""), Json.str(r.get(1), ""), (int) Json.lng(r.get(2), 0), (int) Json.lng(r.get(3), 0)));
             }
             return info;
         } catch (RuntimeException e) { return null; }

@@ -1202,3 +1202,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.76.5
 - **Removed the Community Market picture lookup added in 1.76.2 to 1.76.4.** Steam answers that search with "Page Not Found", so it never worked and only made extra requests. The closer look shows the card picture and the **Market page** button. The card page's own large picture (only given when you are signed in) is still used if the page offers it.
+
+### 1.76.6
+- **Removed everything to do with a card's large picture.** The closer look shows the card picture (the large one needs a signed-in Steam page). The **Market page** button on each card stays.
