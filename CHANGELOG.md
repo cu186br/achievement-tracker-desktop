@@ -1247,3 +1247,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **The mouse wheel turns the pages of the binder** (scroll down for forward, up for back, one page per flick; a touchpad works too). It turns pages while the pointer is over the book; over the rest of the page it scrolls as before.
 - **The binder is a 3 x 3 grid per page** (nine cards a page; a set with more carries on over the next page). The cards on a binder page are a little smaller so three rows fit.
 - The Sort and View drop-downs are wide enough for their longest choice (they were clipping "Recently played" and "Descending").
+
+### 1.86.0
+- **Binder pages are always a full 3 x 3**: slots with no card (the end of a set, or a page of filtered cards) show a blank card silhouette instead of empty space.

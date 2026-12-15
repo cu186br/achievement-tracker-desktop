@@ -286,10 +286,10 @@ final class CardsHubPanel extends JPanel {
             top.add(Look.label(sub, 12, Look.muted, false), BorderLayout.CENTER);
             pg.add(top, BorderLayout.NORTH);
             java.util.Map<String, String> names = TradingCards.loadMarketNames(s, r.appid);
-            JPanel grid = new BookGrid(l.cards.size(), COLS, 0, CAP);
+            JPanel grid = new BookGrid(PER_PAGE, COLS, 0, CAP);
             grid.setOpaque(false);
             for (TradingCards.Card c : l.cards) grid.add(CardsTab.cell(c, r.appid, names, false, CAP));
-            while (grid.getComponentCount() % COLS != 0) { JPanel pad = new JPanel(); pad.setOpaque(false); grid.add(pad); }
+            while (grid.getComponentCount() < PER_PAGE) grid.add(new Silhouette());      // empty slots, so every page is a full 3 x 3
             pg.add(ProfilePanel.wrapClear(grid), BorderLayout.CENTER);
         } else {
             String msg = nothingRead ? "Nothing read yet. Use Read my games: it goes through your Steam games one by one."
@@ -312,6 +312,26 @@ final class CardsHubPanel extends JPanel {
         }
         pg.add(foot, BorderLayout.SOUTH);
         return pg;
+    }
+
+    /** An empty slot on a binder page: the outline of a card with nothing in it. */
+    private static final class Silhouette extends JComponent {
+        @Override protected void paintComponent(Graphics g0) {
+            Graphics2D g = (Graphics2D) g0.create();
+            Look.aa(g);
+            int w = getWidth(), cw = Math.min(w - 8, Math.round(CAP * Look.scale)), cx = (w - cw) / 2, ph = Math.round(cw * 1.3f);
+            Shape clip = new Look.RR(cx, 0, cw, ph, 8, 8);
+            g.setColor(Look.c(ThemeMath.mix(Look.card, Look.bg, 0.6)));
+            g.fill(clip);
+            g.setColor(Look.c(ThemeMath.mix(Look.card, Look.line, 0.35)));          // the card's picture and name bar, barely there
+            int in = Math.round(8 * Look.scale);
+            g.fill(new Look.RR(cx + in, in, cw - 2 * in, Math.round(ph * 0.62f), 4, 4));
+            g.fill(new Look.RR(cx + in, in + Math.round(ph * 0.62f) + in / 2, cw - 2 * in, Math.round(ph * 0.12f), 4, 4));
+            g.setColor(Look.c(ThemeMath.mix(Look.card, Look.line, 0.6)));
+            g.setStroke(new BasicStroke(1f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10f, new float[]{4f, 4f}, 0f));
+            g.draw(clip);
+            g.dispose();
+        }
     }
 
     /** The cards of one page: COLS to a row, each row as tall as a card needs at the width the page has. */
