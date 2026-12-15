@@ -1,0 +1,22 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Core tests
+        run: sh core-tests/run.sh
+      - name: Build the desktop app
+        run: sh desktop/build.sh
+      - name: Desktop tests
+        run: sh desktop/test.sh

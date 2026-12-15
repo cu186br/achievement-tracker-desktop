@@ -12,7 +12,7 @@ jpackage --type app-image --dest "$OUT" --name achievement-tracker --input "$OUT
   --main-jar achievement-tracker.jar --main-class app.achievementtracker.desktop.DesktopApp \
   --icon linux/achievement-tracker.png --app-version "$(cut -d. -f1-3 desktop/res/version.txt)" \
   --add-modules java.desktop,java.logging,java.naming,java.net.http,java.prefs,java.sql,java.management,jdk.crypto.ec,jdk.unsupported \
-  --java-options "-Dawt.useSystemAAFontSettings=on" --java-options "-Dswing.aatext=true"
+  --java-options "-Xmx2g" --java-options "-XX:G1PeriodicGCInterval=60000" --java-options "-XX:MaxHeapFreeRatio=30" --java-options "-XX:MinHeapFreeRatio=10" --java-options "-Dawt.useSystemAAFontSettings=on" --java-options "-Dswing.aatext=true"
 cp linux/achievement-tracker.desktop "$OUT/achievement-tracker/"
 tar -C "$OUT" -czf linux/achievement-tracker-linux-x64.tar.gz achievement-tracker
 echo "Built linux/achievement-tracker-linux-x64.tar.gz ($(du -h linux/achievement-tracker-linux-x64.tar.gz | cut -f1))"
