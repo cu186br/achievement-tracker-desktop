@@ -1,6 +1,6 @@
 # Maintainer: cu186br
 pkgname=achievement-tracker-bin
-pkgver=1.76.0
+pkgver=1.76.1
 pkgrel=1
 pkgdesc='Track Steam and RetroAchievements progress, levels, badges and friends (desktop app)'
 arch=('any')
@@ -11,12 +11,12 @@ optdepends=('libnotify: desktop notifications' 'steam: start games and see what 
 provides=('achievement-tracker')
 conflicts=('achievement-tracker')
 options=('!strip')
-source=("achievement-tracker-$pkgver.jar::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/4c2827f5e73a43627e9f518ba751ce479e431cc5/release/achievement-tracker.jar"
-        "achievement-tracker::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/4c2827f5e73a43627e9f518ba751ce479e431cc5/linux/achievement-tracker"
-        "achievement-tracker.desktop::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/4c2827f5e73a43627e9f518ba751ce479e431cc5/linux/achievement-tracker.desktop"
-        "achievement-tracker.png::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/4c2827f5e73a43627e9f518ba751ce479e431cc5/linux/achievement-tracker.png")
+source=("achievement-tracker-$pkgver.jar::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/cbb2b202d9c123522cab590b2ee1592fda1f4a56/release/achievement-tracker.jar"
+        "achievement-tracker::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/cbb2b202d9c123522cab590b2ee1592fda1f4a56/linux/achievement-tracker"
+        "achievement-tracker.desktop::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/cbb2b202d9c123522cab590b2ee1592fda1f4a56/linux/achievement-tracker.desktop"
+        "achievement-tracker.png::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/cbb2b202d9c123522cab590b2ee1592fda1f4a56/linux/achievement-tracker.png")
 noextract=("achievement-tracker-$pkgver.jar")
-sha256sums=('9a162b71d82be80cfe33ea5bfe314c9873ca644c41de90b5639682b00aeb780a'
+sha256sums=('3b5e4ef53c2cdcc8bb0b75578a8c31a1c8e50b0161d9d9355d40d72f30e35bb0'
             'a1ad0017e6c14c0054b6d0eaac298a0be9565eb9f1236fa766ebe23d6b32db7b'
             '7f8310fc2fd93fe479bc622ccee41cca69d4a2462dce816ee168ecd97e084074'
             '27004e7565ccdbf5bd642f394ac361e0ef47c8dc78d2e0befb4cd4cdfea3900c')
