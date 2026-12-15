@@ -1183,3 +1183,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.75.1
 - **Settings > Accounts > RetroAchievements emulators** has a new box, **Only show consoles I have games for**. Turn it on and the list shows just the consoles that have a game in your library, so the long list of consoles you never play is out of the way. It is off by default and the choice is remembered.
+
+### 1.76.0
+- **A Market page button on every trading card.** It opens that card's Steam Community Market listing (in the Steam app, or your browser when Steam is not installed). The same button is in the closer look.
+- **The closer look shows the card's large picture** (the full-size artwork Steam shows when you click a card on its badge page) when the card page offers one, in its own proportions; otherwise it shows the card as before. Cards you saved before this update get the large picture the next time the card list refreshes (once a day).

@@ -50,7 +50,7 @@ final class CardsTab {
                     @Override public Dimension getMaximumSize() { return new Dimension(Short.MAX_VALUE, getPreferredSize().height); }
                 };
                 grid.setOpaque(false);
-                for (TradingCards.Card c : info.cards) grid.add(cell(c));
+                for (TradingCards.Card c : info.cards) grid.add(cell(c, appid));
                 int n = info.cards.size();
                 while (grid.getComponentCount() % 5 != 0) { JPanel pad = new JPanel(); pad.setOpaque(false); grid.add(pad); }
                 JComponent top = ProfilePanel.wrapTop(grid);
@@ -87,10 +87,11 @@ final class CardsTab {
     }
 
     /** One card: its picture (dimmed when you do not own it), its name, its place in the set and how many copies you have. */
-    private static JComponent cell(final TradingCards.Card c) {
+    private static JComponent cell(final TradingCards.Card c, final int appid) {
         final JComponent[] self = new JComponent[1];
+        final boolean[] hover = new boolean[1];
         self[0] = new JComponent() {
-            @Override public Dimension getPreferredSize() { return new Dimension(Math.round(140 * Look.scale), Math.round(200 * Look.scale)); }
+            @Override public Dimension getPreferredSize() { return new Dimension(Math.round(140 * Look.scale), Math.round(226 * Look.scale)); }
             @Override protected void paintComponent(Graphics g0) {
                 Graphics2D g = (Graphics2D) g0.create();
                 Look.aa(g);
@@ -124,22 +125,45 @@ final class CardsTab {
                 g.setColor(Look.c(Look.muted));
                 String idx = c.owned() ? "Owned" : "Missing";
                 g.drawString(idx, (w - fm.stringWidth(idx)) / 2, ph + textH - 3);
+                Rectangle mb = marketRect(w, ph, textH);
+                boolean hot = hover[0];
+                g.setColor(Look.c(hot ? Look.acc : ThemeMath.mix(Look.card, Look.line, 0.5)));
+                g.fill(new Look.RR(mb.x, mb.y, mb.width, mb.height, mb.height, mb.height));
+                g.setFont(Look.f(11, true));
+                fm = g.getFontMetrics();
+                g.setColor(hot ? Color.WHITE : Look.c(Look.text));
+                String mt = "Market page";
+                g.drawString(mt, mb.x + (mb.width - fm.stringWidth(mt)) / 2, mb.y + (mb.height + fm.getAscent() - fm.getDescent()) / 2);
                 g.dispose();
             }
         };
-        self[0].setToolTipText(c.name + (c.copies > 0 ? " (you have " + c.copies + ")" : " (you do not have this one)") + " - click for a closer look");
+        self[0].setToolTipText(c.name + (c.copies > 0 ? " (you have " + c.copies + ")" : " (you do not have this one)") + " - click for a closer look, or use the Market page button");
         self[0].setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        self[0].addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+            @Override public void mouseMoved(java.awt.event.MouseEvent e) {
+                int w = self[0].getWidth(), cw = Math.min(w - 8, Math.round(120 * Look.scale)), ph = Math.round(cw * 1.3f);
+                boolean on = marketRect(w, ph, Math.round(34 * Look.scale)).contains(e.getPoint());
+                if (on != hover[0]) { hover[0] = on; self[0].repaint(); }
+            }
+        });
         self[0].addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseExited(java.awt.event.MouseEvent e) { if (hover[0]) { hover[0] = false; self[0].repaint(); } }
             @Override public void mouseClicked(java.awt.event.MouseEvent e) {
                 JRootPane rp = SwingUtilities.getRootPane(self[0]);
                 if (rp == null || !SwingUtilities.isLeftMouseButton(e)) return;
                 int w = self[0].getWidth();
                 int cw = Math.min(w - 8, Math.round(120 * Look.scale)), cx = (w - cw) / 2, ph = Math.round(cw * 1.3f);
+                if (marketRect(w, ph, Math.round(34 * Look.scale)).contains(e.getPoint())) { SteamLink.openPage(TradingCards.marketUrl(appid, c.name)); return; }
                 Point at = SwingUtilities.convertPoint(self[0], cx, 0, rp.getLayeredPane());
-                Zoom.open(rp.getLayeredPane(), new Rectangle(at.x, at.y, cw, ph), c);
+                Zoom.open(rp.getLayeredPane(), new Rectangle(at.x, at.y, cw, ph), c, appid);
             }
         });
         return self[0];
+    }
+
+    private static Rectangle marketRect(int w, int ph, int textH) {
+        int bw = Math.min(w - 8, Math.round(96 * Look.scale)), bh = Math.round(20 * Look.scale);
+        return new Rectangle((w - bw) / 2, ph + textH + Math.round(4 * Look.scale), bw, bh);
     }
 
     /** When the page loaded but no cards could be read, the raw page is saved so the reader can be adjusted to it. */
@@ -158,26 +182,31 @@ final class CardsTab {
         private final JLayeredPane lp;
         private final Rectangle from;
         private final TradingCards.Card card;
+        private final int appid;
+        private Rectangle marketBtn = new Rectangle();
         private final javax.swing.Timer timer;
         private long started;
         private boolean closing;
         private float t;                                   // 0 = at the card's place, 1 = fully enlarged
 
-        static void open(JLayeredPane lp, Rectangle from, TradingCards.Card card) {
+        static void open(JLayeredPane lp, Rectangle from, TradingCards.Card card, int appid) {
             for (Component k : lp.getComponentsInLayer(JLayeredPane.DRAG_LAYER)) if (k instanceof Zoom) return;      // one at a time
-            Zoom z = new Zoom(lp, from, card);
+            Zoom z = new Zoom(lp, from, card, appid);
             lp.add(z, JLayeredPane.DRAG_LAYER);
             z.setBounds(0, 0, lp.getWidth(), lp.getHeight());
             z.requestFocusInWindow();
             z.start(false);
         }
 
-        private Zoom(JLayeredPane lp, Rectangle from, TradingCards.Card card) {
-            this.lp = lp; this.from = from; this.card = card;
+        private Zoom(JLayeredPane lp, Rectangle from, TradingCards.Card card, int appid) {
+            this.lp = lp; this.from = from; this.card = card; this.appid = appid;
             setOpaque(false);
             setFocusable(true);
             setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-            addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mousePressed(java.awt.event.MouseEvent e) { start(true); } });
+            addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mousePressed(java.awt.event.MouseEvent e) {
+                if (t >= 1f && marketBtn.contains(e.getPoint())) { SteamLink.openPage(TradingCards.marketUrl(Zoom.this.appid, Zoom.this.card.name)); return; }
+                start(true);
+            } });
             getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_ESCAPE, 0), "close");
             getActionMap().put("close", new AbstractAction() { @Override public void actionPerformed(java.awt.event.ActionEvent e) { start(true); } });
             timer = new javax.swing.Timer(15, e -> step());
@@ -205,8 +234,12 @@ final class CardsTab {
             float e = ease(t);
             g.setColor(new Color(0, 0, 0, Math.round(185 * e)));
             g.fillRect(0, 0, getWidth(), getHeight());
-            int th = Math.round(Math.min(getHeight() * 0.68f, getWidth() / 1.3f * 0.8f)), tw = Math.round(th / 1.3f);
-            int tx = (getWidth() - tw) / 2, ty = Math.round((getHeight() - th) / 2f - 34 * Look.scale);
+            BufferedImage art = card.art.isEmpty() ? null : Images.get(card.art, () -> SwingUtilities.invokeLater(this::repaint));
+            BufferedImage img = art != null ? art : (card.image.isEmpty() ? null : Images.get(card.image, () -> SwingUtilities.invokeLater(this::repaint)));
+            float ratio = art != null && art.getWidth() > 0 ? art.getHeight() / (float) art.getWidth() : 1.3f;      // the large picture keeps its own shape
+            float boxH = Math.min(getHeight() * 0.62f, getWidth() * 0.8f * ratio), boxW = Math.min(getWidth() * 0.8f, boxH / ratio);
+            int th = Math.round(boxW * ratio), tw = Math.round(boxW);
+            int tx = (getWidth() - tw) / 2, ty = Math.round((getHeight() - th) / 2f - 46 * Look.scale);
             int x = Math.round(from.x + (tx - from.x) * e), y = Math.round(from.y + (ty - from.y) * e);
             int w = Math.round(from.width + (tw - from.width) * e), h = Math.round(from.height + (th - from.height) * e);
             Shape clip = new Look.RR(x, y, w, h, 8 + 10 * e, 8 + 10 * e);
@@ -216,7 +249,6 @@ final class CardsTab {
             }
             g.setColor(Look.c(ThemeMath.mix(Look.card, Look.bg, 0.6)));
             g.fill(clip);
-            BufferedImage img = card.image.isEmpty() ? null : Images.get(card.image, () -> SwingUtilities.invokeLater(this::repaint));
             if (img != null) {
                 Shape old = g.getClip();
                 g.clip(clip);
@@ -242,6 +274,15 @@ final class CardsTab {
                 String sub = (card.owned() ? "You have this card" : "You do not have this card yet") + "   \u00B7   Click anywhere to close";
                 g.setColor(new Color(255, 255, 255, 190));
                 g.drawString(sub, (getWidth() - fm.stringWidth(sub)) / 2, base + Math.round(26 * Look.scale));
+                int bw = Math.round(130 * Look.scale), bh = Math.round(28 * Look.scale);
+                marketBtn = new Rectangle((getWidth() - bw) / 2, base + Math.round(40 * Look.scale), bw, bh);
+                g.setColor(Look.c(Look.acc));
+                g.fill(new Look.RR(marketBtn.x, marketBtn.y, bw, bh, bh, bh));
+                g.setFont(Look.f(13, true));
+                fm = g.getFontMetrics();
+                g.setColor(Color.WHITE);
+                String mt = "Market page";
+                g.drawString(mt, marketBtn.x + (bw - fm.stringWidth(mt)) / 2, marketBtn.y + (bh + fm.getAscent() - fm.getDescent()) / 2);
             }
             g.dispose();
         }
