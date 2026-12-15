@@ -73,12 +73,19 @@ final class CardsTab {
                     if (r.code == 200) {
                         fresh = TradingCards.parse(r.body, now);
                         if (!fresh.has()) dump(appid, r.body);
-                        else try {                          // the large pictures come from the market's public search (the card page only links them when signed in)
-                            app.achievementtracker.core.Http.Response m = new DesktopHttp().get(TradingCards.marketSearchUrl(appid));
-                            java.util.Map<String, String> art = m.code == 200 ? TradingCards.largeArt(m.body, appid) : new java.util.LinkedHashMap<>();
-                            if (art.isEmpty()) dumpMarket(appid, "HTTP " + m.code + "\n" + (m.body == null ? "" : m.body));
+                        else {                              // the large pictures come from the market's public search (the card page only links them when signed in)
+                            StringBuilder why = new StringBuilder();
+                            java.util.Map<String, String> art = new java.util.LinkedHashMap<>();
+                            for (String u : TradingCards.marketSearchUrls(appid)) {
+                                try {
+                                    app.achievementtracker.core.Http.Response m = new DesktopHttp().get(u);
+                                    if (m.code == 200) { art = TradingCards.largeArt(m.body, appid); if (!art.isEmpty()) break; }
+                                    why.append(u).append("\nHTTP ").append(m.code).append("\n").append(m.body == null ? "" : m.body.substring(0, Math.min(m.body.length(), 1500))).append("\n\n");
+                                } catch (Exception e) { why.append(u).append("\nERROR ").append(e).append("\n\n"); }
+                            }
+                            if (art.isEmpty()) dumpMarket(appid, why.toString());
                             fresh = TradingCards.withArt(fresh, art);
-                        } catch (Exception e) { dumpMarket(appid, "ERROR " + e); }
+                        }
                     }
                 } catch (Exception e) { /* offline: the saved cards stay */ }
                 final TradingCards.Info got = fresh;

@@ -107,10 +107,16 @@ public final class TradingCards {
 
     // ---- the large pictures, from the Community Market's public search ---------------------------------
 
-    /** The market search that lists a game's trading cards (it works without signing in and each result carries the card's large picture). */
-    public static String marketSearchUrl(int appid) {
-        return "https://steamcommunity.com/market/search/render/?norender=1&appid=753&count=100&category_753_Game%5B%5D=tag_app_" + appid + "&category_753_item_class%5B%5D=tag_item_class_2";
+    /** The market search that lists a game's trading cards (it needs no sign-in and each result carries the card's large picture). Steam has answered the filter in different spellings, so more than one is offered, in the order to try. */
+    public static List<String> marketSearchUrls(int appid) {
+        String base = "https://steamcommunity.com/market/search/render/?norender=1&appid=753&count=100&start=0&query=&";
+        List<String> u = new ArrayList<>();
+        u.add(base + "category_753_Game%5B0%5D=tag_app_" + appid + "&category_753_item_class%5B0%5D=tag_item_class_2");
+        u.add(base + "category_753_Game[]=tag_app_" + appid + "&category_753_item_class[]=tag_item_class_2");
+        u.add(base + "category_753_Game%5B%5D=tag_app_" + appid + "&category_753_item_class%5B%5D=tag_item_class_2");
+        return u;
     }
+    public static String marketSearchUrl(int appid) { return marketSearchUrls(appid).get(0); }
 
     /** Card name -> address of its large picture, read from that search's answer. Empty when the answer is not what was expected. */
     public static java.util.Map<String, String> largeArt(String json, int appid) {

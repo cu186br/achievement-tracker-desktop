@@ -1196,3 +1196,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.76.3
 - **The card pictures report why they failed.** When the market search does not give a card's large picture (no answer, an error, or an unexpected reply), `~/.achievement-tracker/cards-market-<appid>.json` now says what happened, including the HTTP status.
+
+### 1.76.4
+- **Card large pictures: the market search is now asked in three spellings.** The first version got "Page Not Found" from Steam. The app tries each spelling of the filter in turn and keeps the first that answers; if none does, `~/.achievement-tracker/cards-market-<appid>.json` lists every attempt with its status.

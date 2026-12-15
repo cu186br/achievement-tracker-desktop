@@ -311,7 +311,7 @@ public class CoreTests {
         check(la.size() == 2 && la.get("Chell").endsWith("/economy/image/LARGE1") && la.get("Finale").endsWith("/economy/image/SMALL3") && TradingCards.largeArt("nope", 620).isEmpty() && TradingCards.largeArt(null, 1).isEmpty(), "market search: large pictures by card name");
         TradingCards.Info wa = TradingCards.withArt(ai, java.util.Collections.singletonMap("Finale", "https://x/BIG"));
         check(wa.cards.get(0).art.equals("https://x/BIG") && wa.cards.get(0).copies == 1 && wa.cards.get(1).art.endsWith("CARD2"), "large picture filled in by name");
-        check(TradingCards.marketSearchUrl(620).contains("tag_app_620") && TradingCards.marketSearchUrl(620).contains("norender=1"), "market search address");
+        check(TradingCards.marketSearchUrls(620).size() == 3 && TradingCards.marketSearchUrl(620).contains("tag_app_620") && TradingCards.marketSearchUrl(620).contains("norender=1"), "market search address");
         check(TradingCards.marketUrl(620, "Destruction").equals("https://steamcommunity.com/market/listings/753/620-Destruction") && TradingCards.marketUrl(620, "Bucket & Dispensor (Foil)").equals("https://steamcommunity.com/market/listings/753/620-Bucket%20%26%20Dispensor%20%28Foil%29"), "card market page address");
         check(TradingCards.parse("<html>Nothing here</html>", 1).cards.isEmpty() && TradingCards.parse(null, 1).cards.isEmpty(), "cards page: no cards");
         check(TradingCards.parse("No card drops remaining", 1).drops == 0, "cards page: no drops left");
