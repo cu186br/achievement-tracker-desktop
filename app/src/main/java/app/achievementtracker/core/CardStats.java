@@ -18,6 +18,7 @@ public final class CardStats {
         public int appid;
         public String name = "";
         public double hours;
+        public long lastPlayed;                                            // unix seconds, 0 = never
         public TradingCards.Info info;
         public int owned, total, missing, spares;                         // spares: copies beyond the first of each card
         public final List<TradingCards.Card> missingCards = new ArrayList<>();
@@ -32,7 +33,7 @@ public final class CardStats {
             TradingCards.Info info = TradingCards.load(s, g.appid);
             if (info == null || !info.has()) continue;
             Row r = new Row();
-            r.appid = g.appid; r.name = g.name; r.hours = g.hours; r.info = info;
+            r.appid = g.appid; r.name = g.name; r.hours = g.hours; r.lastPlayed = g.lastPlayed; r.info = info;
             r.total = info.cards.size();
             for (TradingCards.Card c : info.cards) {
                 if (c.owned()) { r.owned++; if (c.copies > 1) { r.spares += c.copies - 1; r.spareCards.add(c); } }

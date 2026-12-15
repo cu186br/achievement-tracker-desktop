@@ -28,7 +28,8 @@ final class CardsHubPanel extends JPanel {
     private final JCheckBox spareBox = new JCheckBox("Spare copies only");
     private final JCheckBox collectedBox = new JCheckBox("Collected only");
     private final JComboBox<String> viewBox = new JComboBox<>(new String[]{"Binder", "List", "Array"});
-    private final JComboBox<String> sortBox = new JComboBox<>(new String[]{"Most played", "A to Z", "Z to A"});
+    private final JComboBox<String> sortBox = new JComboBox<>(new String[]{"Recently played", "Name", "Hours played"});
+    private final JComboBox<String> dirBox = new JComboBox<>(new String[]{"Descending", "Ascending"});
     private String mode = "binder";                       // binder, list or array
     private boolean setting;
     private volatile boolean reading;
@@ -65,9 +66,29 @@ final class CardsHubPanel extends JPanel {
             rebuild();
         });
         Look.style(sortBox);
-        sortBox.setToolTipText("The order of the games");
-        try { sortBox.setSelectedIndex(Math.max(0, Math.min(2, Integer.parseInt(ctx.store().pref("cards_sort", "0"))))); } catch (NumberFormatException e) { sortBox.setSelectedIndex(0); }
-        sortBox.addActionListener(e -> { ctx.store().setPref("cards_sort", String.valueOf(sortBox.getSelectedIndex())); spread = 0; rebuild(); });
+        Look.style(dirBox);
+        sortBox.setToolTipText("What the games are ordered by");
+        dirBox.setToolTipText("Descending: the most recent, the most hours or Z to A first. Ascending: the other way round.");
+        try {
+            sortBox.setSelectedIndex(Math.max(0, Math.min(2, Integer.parseInt(ctx.store().pref("cards_sortkey", "0")))));
+            dirBox.setSelectedIndex("1".equals(ctx.store().pref("cards_sortdir", "0")) ? 1 : 0);
+        } catch (NumberFormatException e) { sortBox.setSelectedIndex(0); }
+        sortBox.addActionListener(e -> {
+            if (setting) return;
+            setting = true;
+            dirBox.setSelectedIndex(sortBox.getSelectedIndex() == 1 ? 1 : 0);      // a name reads best A to Z; dates and hours most first
+            setting = false;
+            ctx.store().setPref("cards_sortkey", String.valueOf(sortBox.getSelectedIndex()));
+            ctx.store().setPref("cards_sortdir", String.valueOf(dirBox.getSelectedIndex()));
+            spread = 0;
+            rebuild();
+        });
+        dirBox.addActionListener(e -> {
+            if (setting) return;
+            ctx.store().setPref("cards_sortdir", String.valueOf(dirBox.getSelectedIndex()));
+            spread = 0;
+            rebuild();
+        });
         spareBox.setOpaque(false);
         spareBox.setFocusPainted(false);
         spareBox.setFont(Look.f(13, false));
@@ -100,11 +121,13 @@ final class CardsHubPanel extends JPanel {
     private List<Leaf> leaves(List<CardStats.Row> rows) {
         List<Leaf> out = new ArrayList<>();
         String q = search.getText().trim().toLowerCase();
-        List<CardStats.Row> ordered = new ArrayList<>(rows);                  // the rows come most played first
-        if (sortBox.getSelectedIndex() > 0) {
-            final int dir = sortBox.getSelectedIndex() == 1 ? 1 : -1;
-            ordered.sort((x, y) -> dir * x.name.compareToIgnoreCase(y.name));
-        }
+        List<CardStats.Row> ordered = new ArrayList<>(rows);
+        final int key = sortBox.getSelectedIndex(), dir = dirBox.getSelectedIndex() == 1 ? 1 : -1;     // 1 = ascending
+        ordered.sort((x, y) -> {
+            int c = key == 1 ? x.name.compareToIgnoreCase(y.name) : key == 2 ? Double.compare(x.hours, y.hours) : Long.compare(x.lastPlayed, y.lastPlayed);
+            if (c == 0) return x.name.compareToIgnoreCase(y.name) * (key == 1 ? 1 : dir);
+            return c * dir;
+        });
         for (CardStats.Row r : ordered) {
             if (view.equals("close") && r.missing > 2) continue;
             if (spareOnly && r.spares == 0) continue;
@@ -186,6 +209,7 @@ final class CardsHubPanel extends JPanel {
         sortRow.setOpaque(false);
         sortRow.add(Look.label("Sort", 12, Look.muted, false));
         sortRow.add(sortBox);
+        sortRow.add(dirBox);
         JPanel under = new JPanel(new BorderLayout(10, 0));
         under.setOpaque(false);
         under.add(checks, BorderLayout.CENTER);

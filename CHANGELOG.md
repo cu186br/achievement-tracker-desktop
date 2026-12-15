@@ -1239,3 +1239,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.83.0
 - **Sort drop-down on the Trading cards page**: **Most played** (the old order), **A to Z** and **Z to A** by game name. It works in the Binder, List and Array views (in the Array view the games are in that order, with each game's cards together) and is remembered between runs.
+
+### 1.84.0
+- **Trading cards sorting reworked.** Two drop-downs: what to sort by (**Recently played**, **Name** or **Hours played**) and the direction (**Descending** or **Ascending**). The default is recently played, most recent first. Choosing Name switches the direction to Ascending (A to Z), and the other two to Descending; change the direction afterwards if you want it the other way. Both are remembered between runs.
