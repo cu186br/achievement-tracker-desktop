@@ -64,7 +64,7 @@ Retro cards use the first in-game screenshot as the background and show the cons
 Tick **Hide completed games** under the toolbar on the Steam and RetroAchievements pages to leave out everything at 100%. The Card size slider only shows in Grid view.
 
 ## Playing RetroAchievements games from the app
-1. In **Settings > Accounts > RetroAchievements emulators**, pick the emulator for each console you play (RetroArch, RALibretro, DuckStation, PCSX2 and others; it must have RetroAchievements support).
+1. In **Settings > Accounts > RetroAchievements emulators**, pick the emulator for each console you play (RetroArch, RALibretro, DuckStation, PCSX2 and others; it must have RetroAchievements support). The box **Only show consoles I have games for** above the list hides every console that has no game in your RetroAchievements library.
 2. Right-click a game (or open its details) and press **Play in emulator**. The first time, the program asks for the game's ROM file and remembers it. If no emulator is set for that console yet, it asks for that too and saves it as the console's default.
 3. While the emulator is open the card shows **Playing now**, and the time is added to the game's details ("Played in the emulator from this program"). Only games started from the program are counted.
 

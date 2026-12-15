@@ -1180,3 +1180,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.75.0
 - **Filter the RetroAchievements list by console.** A new **Console** box sits next to Count. It lists only the consoles you actually have games for (it updates as your library changes), with **All consoles** at the top. Pick one to show just those games; the totals at the bottom follow the filter.
 - **"Console" is no longer a sort option** on the RetroAchievements list; the filter replaces it. The Sheet view's Console column is unchanged.
+
+### 1.75.1
+- **Settings > Accounts > RetroAchievements emulators** has a new box, **Only show consoles I have games for**. Turn it on and the list shows just the consoles that have a game in your library, so the long list of consoles you never play is out of the way. It is off by default and the choice is remembered.

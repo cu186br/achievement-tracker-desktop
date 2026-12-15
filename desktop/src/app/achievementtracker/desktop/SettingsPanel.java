@@ -229,6 +229,9 @@ final class SettingsPanel extends JPanel {
         JPanel emRows = new JPanel();
         emRows.setOpaque(false);
         emRows.setLayout(new BoxLayout(emRows, BoxLayout.Y_AXIS));
+        final java.util.Set<String> haveConsoles = new java.util.HashSet<>();            // the consoles you have RetroAchievements games for
+        for (app.achievementtracker.core.Models.RetroGame rg : s.retroGames()) if (rg.console != null && !rg.console.trim().isEmpty()) haveConsoles.add(rg.console.trim().toLowerCase(java.util.Locale.ROOT));
+        final java.util.Map<String, JPanel> emLines = new java.util.LinkedHashMap<>();
         for (final String con : app.achievementtracker.core.Emulators.CONSOLES) {
             final JLabel where = Look.label(shortPath(app.achievementtracker.core.Emulators.exeFor(s, con)), 12, Look.muted, false);
             JPanel line = new JPanel(new BorderLayout(10, 0));
@@ -253,7 +256,26 @@ final class SettingsPanel extends JPanel {
             line.add(where, BorderLayout.CENTER);
             line.add(right, BorderLayout.EAST);
             emRows.add(line);
+            emLines.put(con, line);
         }
+        final Runnable emShow = () -> {
+            boolean only = "1".equals(s.pref("emu_only_have", "0"));
+            for (java.util.Map.Entry<String, JPanel> en : emLines.entrySet()) en.getValue().setVisible(!only || haveConsoles.contains(en.getKey().toLowerCase(java.util.Locale.ROOT)));
+            emRows.revalidate();
+            emRows.repaint();
+        };
+        final JCheckBox onlyHave = new JCheckBox("Only show consoles I have games for", "1".equals(s.pref("emu_only_have", "0")));
+        onlyHave.setOpaque(false);
+        onlyHave.setFocusPainted(false);
+        onlyHave.setFont(Look.f(13, false));
+        onlyHave.setForeground(Look.c(Look.muted));
+        onlyHave.setToolTipText("Hides the consoles that have no game in your RetroAchievements library");
+        onlyHave.addActionListener(e -> { s.setPref("emu_only_have", onlyHave.isSelected() ? "1" : "0"); emShow.run(); });
+        JPanel onlyRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        onlyRow.setOpaque(false);
+        onlyRow.add(onlyHave);
+        em.add(onlyRow);
+        emShow.run();
         JPanel emHold = new JPanel(new BorderLayout());
         emHold.setOpaque(false);
         emHold.add(emRows, BorderLayout.NORTH);
