@@ -37,7 +37,7 @@ public final class DesktopApp implements Ctx {
     private static final String[] STATUSES = {"Auto", "Backlog", "Active", "Idle", "Completed"};
     private static final String[] FILTERS = {"All", "Active", "Idle", "Backlog", "Completed"};
     /** The sidebar: Library and Social each hold several pages, switched by buttons at the top of the page. */
-    private static final String[][] NAV = {{"profile", "Profile"}, {"extras", "Highlights"}, {"goals", "Goals"}, {"levels", "Levels"}, {"stats", "Statistics"}, {"library", "Library"}, {"other", "Other games"}, {"cards", "Trading cards"}, {"social", "Social"}, {"settings", "Settings"}};
+    static final String[][] NAV = {{"profile", "Profile"}, {"extras", "Highlights"}, {"goals", "Goals"}, {"levels", "Levels"}, {"stats", "Statistics"}, {"library", "Library"}, {"other", "Other games"}, {"cards", "Trading cards"}, {"social", "Social"}, {"settings", "Settings"}};
     private static final String[][] GROUPS = {{"library", "steam", "Steam", "retro", "RetroAchievements", "buy", "To buy", "favs", "Favourites"}, {"social", "friends", "Friends", "chat", "Chat"}};
 
     /** The sidebar button a page belongs under (the page itself when it is not in a group). */
@@ -1223,7 +1223,7 @@ public final class DesktopApp implements Ctx {
             start.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             start.addActionListener(e -> {
                 JPopupMenu m = Look.popup();
-                for (String[] n : NAV) Look.menuItem(m, n[1], sk.navIcons.get(n[0]), sk.navInStart, ev -> show(resolve(n[0])));
+                for (String[] n : NAV) if (!pageHidden(n[0])) Look.menuItem(m, n[1], sk.navIcons.get(n[0]), sk.navInStart, ev -> show(resolve(n[0])));
                 Dimension pd = m.getPreferredSize();
                 m.show(start, 0, -pd.height);
             });
@@ -1261,11 +1261,15 @@ public final class DesktopApp implements Ctx {
             if (nv.id.equals("goals")) for (int i = 0; i < navList.size(); i++) if (navList.get(i).id.equals("extras")) after = i;
             if (after >= 0) navList.add(after + 1, nv); else navList.add(nv);
         }
+        navList.removeIf(nv -> pageHidden(nv.id));          // pages switched off under Settings > Appearance > Menu pages
         layoutNavs();
         if (!(sk != null && sk.navInStart && sk.brandStyle.equals("button"))) el.put("nav", navBox);
     }
 
     private final java.util.List<Look.Nav> navList = new java.util.ArrayList<>();
+
+    /** A menu page the person has switched off (Settings is always there). */
+    private boolean pageHidden(String id) { return !id.equals("settings") && "0".equals(store.pref("nav_show_" + id, "1")); }
     private JPanel navBox;
     private Radial radial;
     private JComponent radialHost;
@@ -1308,6 +1312,7 @@ public final class DesktopApp implements Ctx {
     private String navOrderString() {
         StringBuilder sb = new StringBuilder();
         for (Look.Nav nv : navList) sb.append(sb.length() == 0 ? "" : ",").append(nv.id);
+        for (String[] n : NAV) if (pageHidden(n[0])) sb.append(sb.length() == 0 ? "" : ",").append(n[0]);      // a switched-off page keeps its place at the end
         return sb.toString();
     }
 

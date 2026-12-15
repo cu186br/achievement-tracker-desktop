@@ -125,7 +125,7 @@ final class Radial extends JComponent {
 
     private int btn() { return Math.round(34 * Look.scale); }
     private int dockR() { return Math.round(74 * Look.scale); }
-    private double rx() { return 165 * Look.scale; }
+    private double rx() { return 195 * Look.scale; }
 
     /** The size the overlay wants: wide enough for the arc and the grown chips at its ends, tall enough for the arc. */
     @Override public Dimension getPreferredSize() { return new Dimension((int) Math.round(2 * rx() + 220 * Look.scale), Math.round(dockR() + btn() + 22 * Look.scale)); }
@@ -165,7 +165,23 @@ final class Radial extends JComponent {
         for (int i = 0; i < n; i++) eff[i] = Math.max(grow[i], lift[i]);
         // a grown chip is wider than its round button: the buttons on either side slide along the arc, one after the other, until nothing touches
         double[] ang = new double[n];
-        for (int i = 0; i < n; i++) ang[i] = a0 + (a1 - a0) * slot[i] / (m - 1);
+        final int steps = 240;                                       // the buttons are spaced evenly along the curve itself (not by angle, which crowds the ends), and a few of them sit close together in the middle rather than spreading out
+        double[] tl = new double[steps + 1];
+        double ppx = cx + rx, ppy = bottomY - (bottomY - top) * Math.sin(a0);
+        ppx = cx + rx * Math.cos(a0);
+        for (int k = 1; k <= steps; k++) {
+            double ak = a0 + (a1 - a0) * k / steps, qx = cx + rx * Math.cos(ak), qy = bottomY - (bottomY - top) * Math.sin(ak);
+            tl[k] = tl[k - 1] + Math.hypot(qx - ppx, qy - ppy);
+            ppx = qx; ppy = qy;
+        }
+        double span = Math.min(1.0, (m - 1) * (bs + 26 * sc) / tl[steps]);
+        for (int i = 0; i < n; i++) {
+            double fr = 0.5 + (slot[i] / (m - 1) - 0.5) * span, want = Math.max(0, Math.min(1, fr)) * tl[steps];
+            int k = 1;
+            while (k < steps && tl[k] < want) k++;
+            double seg = tl[k] - tl[k - 1], u = seg <= 0 ? 0 : (want - tl[k - 1]) / seg;
+            ang[i] = a0 + (a1 - a0) * (k - 1 + u) / steps;
+        }
         int hj = -1;
         for (int j = 0; j < n; j++) if (lift[j] < 0.5f && grow[j] > 0 && (hj < 0 || grow[j] > grow[hj])) hj = j;
         if (hj >= 0) {

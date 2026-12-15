@@ -520,7 +520,17 @@ final class SettingsPanel extends JPanel {
             if (k.equals("boot")) BootScreen.preview(ctx.frame(), ctx.store()); else Overture.preview(ctx.frame(), k, ctx.store());
         }));
         su2.add(pvBox);
+        JPanel mp = card("Menu pages", "Switch pages off to take them out of the menu (and the round menu). Settings always stays. A page you switch off is still there: Ctrl+K finds it, and switching it back on puts it back.");
+        for (final String[] pg : DesktopApp.NAV) {
+            if (pg[0].equals("settings")) continue;
+            final JCheckBox on = new JCheckBox(pg[1], !"0".equals(s.pref("nav_show_" + pg[0], "1")));
+            Glyphs.switchStyle(on);
+            on.setOpaque(false);
+            on.addActionListener(e -> { ctx.store().setPref("nav_show_" + pg[0], on.isSelected() ? "1" : "0"); resume = "look"; ctx.restyle(); });
+            mp.add(row(pg[1], on));
+        }
         sec("look").add(lk);
+        sec("look").add(mp);
         sec("look").add(su2);
         sec("look").add(profileLookCard());
     }

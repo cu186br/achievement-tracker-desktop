@@ -8,7 +8,7 @@
 |---|---|---|
 | Connect | [Accounts](#accounts) | Steam, RetroAchievements, RetroAchievements emulators, Store prices |
 | Connect | [Discord](#discord) | Discord Rich Presence, Discord, Role mentions, Discord look, Discord posts one by one |
-| Customise | [Appearance](#appearance) | Themes, Theme and colours, Cards and animations, Profile look, Backlog status colours |
+| Customise | [Appearance](#appearance) | Themes, Theme and colours, Cards and animations, Menu pages, Profile look, Backlog status colours |
 | Customise | [Accessibility](#accessibility) | Accessibility |
 | Customise | [Sound and notifications](#sound-and-notifications) | Desktop notifications, Friends and chat, Sound and confetti |
 | Look after it | [Updating](#updating) | Updating (automatic updates, idle games, the tray) |
@@ -81,6 +81,8 @@ A copy of your data is saved by itself once a day. **Only the newest 5 are kept*
 - Steps that say **Try it** let you click the highlighted part. The tour covers card arranging, the library tabs, the wishlist, favourites, goals, friends (with a button to the friends server guide) and a look at every group of settings.
 
 ## Start-up animation
+
+Settings > Appearance > **Menu pages** has a switch for every page in the menu. Switch a page off and it leaves the menu and the round menu (Settings always stays); Ctrl+K still finds it, and switching it back on puts it back where it was.
 
 Settings > Appearance > Cards and animations > **Start-up animation** lets any theme (or the built-in look) play a start-up animation: the theme's own, none, Boot log, Summit, Card table, Title screen or Glitch. **Preview** plays the one you picked. The "Turn off all animations" switch still wins.
 

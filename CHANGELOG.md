@@ -1250,3 +1250,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.86.0
 - **Binder pages are always a full 3 x 3**: slots with no card (the end of a set, or a page of filtered cards) show a blank card silhouette instead of empty space.
+
+### 1.87.0
+- **Switch pages off**: Settings > Appearance > **Menu pages** has a switch for every page in the menu. A page you switch off leaves the menu and the round menu (Settings always stays; Ctrl+K still finds a hidden page, and switching it back on returns it to its place).
+- **Round menu tidied**: the buttons are now spaced evenly along the arc instead of by angle (which squashed and overlapped the ones at the two ends), the arc is wider, and a few buttons (when pages are switched off) sit close together in the middle rather than spreading out.
+- **The binder's page arrows follow the theme**: they are drawn like the theme's buttons (round or square corners, flat, bevelled, outlined) with the theme's button colour and a square arrow tip.
+- **Page turning is animated**: turning a page (arrows, Left and Right keys or the mouse wheel) slides the old pages out and the new ones in. It is off with "Turn off all animations".

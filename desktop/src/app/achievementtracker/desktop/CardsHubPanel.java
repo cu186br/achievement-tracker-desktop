@@ -9,6 +9,7 @@ import app.achievementtracker.core.TradingCards;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,6 +31,9 @@ final class CardsHubPanel extends JPanel {
     private final JComboBox<String> viewBox = new JComboBox<>(new String[]{"Binder", "List", "Array"});
     private final JComboBox<String> sortBox = new JComboBox<>(new String[]{"Recently played", "Name", "Hours played"});
     private final JComboBox<String> dirBox = new JComboBox<>(new String[]{"Descending", "Ascending"});
+    private BufferedImage flipFrom;                     // the book as it was before a page was turned, for the slide
+    private int flipDir;
+    private JComponent lastBook;
     private String mode = "binder";                       // binder, list or array
     private boolean setting;
     private volatile boolean reading;
@@ -128,16 +132,30 @@ final class CardsHubPanel extends JPanel {
         int d = wheelSum > 0 ? 1 : -1;
         wheelSum = 0;
         lastWheel = now;
-        int to = Math.max(0, Math.min(spreads - 1, spread + d));
-        if (to != spread) { spread = to; rebuild(); }
+        turnTo(spread + d);
+    }
+
+    /** Opens the book at another pair of pages, sliding from the old pages to the new ones. */
+    private void turnTo(int to) {
+        to = Math.max(0, Math.min(spreads - 1, to));
+        if (to == spread) return;
+        flipFrom = null;
+        if (!Look.animOff() && lastBook != null && lastBook.getWidth() > 0 && lastBook.getHeight() > 0 && lastBook.isShowing()) {
+            flipFrom = new BufferedImage(lastBook.getWidth(), lastBook.getHeight(), BufferedImage.TYPE_INT_ARGB);
+            Graphics2D g = flipFrom.createGraphics();
+            lastBook.paint(g);
+            g.dispose();
+        }
+        flipDir = to > spread ? 1 : -1;
+        spread = to;
+        rebuild();
     }
 
     /** Turns the page from the keyboard, unless the arrow was meant for a text box. */
     private void turnKey(int d) {
         if (KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner() instanceof javax.swing.text.JTextComponent) return;
         if (!mode.equals("binder")) return;
-        int to = Math.max(0, Math.min(spreads - 1, spread + d));
-        if (to != spread) { spread = to; rebuild(); }
+        turnTo(spread + d);
     }
 
     private List<Leaf> leaves(List<CardStats.Row> rows) {
@@ -249,8 +267,12 @@ final class CardsHubPanel extends JPanel {
             two.add(page(s, a < pages.size() ? pages.get(a) : null, a + 1, spread > 0 ? -1 : 0, rows.isEmpty()));
             two.add(page(s, a + 1 < pages.size() ? pages.get(a + 1) : null, a + 2, spread < spreads - 1 ? 1 : 0, false));
             two.addMouseWheelListener(e -> wheel(two, e));
-            book = two;
+            Flip fl = new Flip(two, flipFrom, flipDir);
+            flipFrom = null;
+            lastBook = fl;
+            book = fl;
         }
+        if (!mode.equals("binder")) { lastBook = null; flipFrom = null; }
 
         JPanel col = new JPanel(new BorderLayout(0, 12));
         col.setBackground(Look.c(Look.bg));
@@ -302,7 +324,7 @@ final class CardsHubPanel extends JPanel {
         num.setHorizontalAlignment(SwingConstants.CENTER);
         foot.add(num, BorderLayout.CENTER);
         if (turn != 0) {
-            JComponent arrow = new Arrow(turn < 0, () -> { spread += turn; rebuild(); });
+            JComponent arrow = new Arrow(turn < 0, () -> turnTo(spread + turn));
             foot.add(arrow, turn < 0 ? BorderLayout.WEST : BorderLayout.EAST);
         } else {
             JPanel gap = new JPanel();
@@ -447,32 +469,77 @@ final class CardsHubPanel extends JPanel {
         return grid;
     }
 
-    /** The round page-turn button in a bottom corner. */
+    /** The page-turn button in a bottom corner. It is drawn like the theme's buttons (round or square, flat, bevelled, outlined...), with an arrow in the theme's button colour. */
     private static final class Arrow extends JComponent {
         private final boolean back;
-        private boolean hover;
+        private boolean hover, down;
         Arrow(boolean back, final Runnable go) {
             this.back = back;
             setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             setToolTipText(back ? "Previous page" : "Next page");
             addMouseListener(new java.awt.event.MouseAdapter() {
-                @Override public void mouseClicked(java.awt.event.MouseEvent e) { go.run(); }
+                @Override public void mouseClicked(java.awt.event.MouseEvent e) { if (SwingUtilities.isLeftMouseButton(e)) go.run(); }
+                @Override public void mousePressed(java.awt.event.MouseEvent e) { down = true; repaint(); }
+                @Override public void mouseReleased(java.awt.event.MouseEvent e) { down = false; repaint(); }
                 @Override public void mouseEntered(java.awt.event.MouseEvent e) { hover = true; repaint(); }
-                @Override public void mouseExited(java.awt.event.MouseEvent e) { hover = false; repaint(); }
+                @Override public void mouseExited(java.awt.event.MouseEvent e) { hover = false; down = false; repaint(); }
             });
         }
-        @Override public Dimension getPreferredSize() { int d = Math.round(34 * Look.scale); return new Dimension(d, d); }
+        @Override public Dimension getPreferredSize() { int d = Math.round(36 * Look.scale); return new Dimension(d + 8, d); }
         @Override protected void paintComponent(Graphics g0) {
             Graphics2D g = (Graphics2D) g0.create();
             Look.aa(g);
-            int d = Math.min(getWidth(), getHeight()) - 2, x = (getWidth() - d) / 2, y = (getHeight() - d) / 2;
-            g.setColor(Look.c(hover ? Look.acc : ThemeMath.mix(Look.card, Look.line, 0.5)));
-            g.fillOval(x, y, d, d);
-            g.setColor(hover ? Color.WHITE : Look.c(Look.text));
-            g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-            float cx = x + d / 2f, cy = y + d / 2f, h = d * 0.2f, w = d * 0.12f;
-            float dir = back ? -1 : 1;
+            int bw = Math.round(36 * Look.scale), bh = Math.min(bw, getHeight()), bx = (getWidth() - bw) / 2, by = (getHeight() - bh) / 2;
+            Graphics2D b = (Graphics2D) g.create(bx, by, bw, bh);
+            Look.buttonBody(b, bw, bh, Look.chip, down, hover && Look.motionOn("hover"), true);
+            b.dispose();
+            String st = Look.skin == null ? "flat" : Look.skin.buttons;
+            boolean inverted = ("text".equals(st) || "outline".equals(st)) && (hover || down);
+            int fg = ("text".equals(st) || "outline".equals(st)) ? (inverted ? Look.bg : (Look.onChip >= 0 ? Look.onChip : Look.text)) : (Look.onChip >= 0 ? Look.onChip : Look.text);
+            if ("outline".equals(st) && inverted) fg = Look.text;
+            g.setColor(Look.c(fg));
+            g.setStroke(new BasicStroke(Math.max(2f, 2f * Look.scale), BasicStroke.CAP_SQUARE, BasicStroke.JOIN_MITER));
+            float cx = bx + bw / 2f, cy = by + bh / 2f, h = bh * 0.2f, w = bh * 0.12f, dir = back ? -1 : 1;
             g.draw(new java.awt.geom.Path2D.Float() {{ moveTo(cx - dir * w, cy - h); lineTo(cx + dir * w, cy); lineTo(cx - dir * w, cy + h); }});
+            g.dispose();
+        }
+    }
+
+    /** The two open pages. When the page has just been turned it slides the old pages out and the new ones in. */
+    private static final class Flip extends JPanel {
+        private final BufferedImage from;
+        private final int dir;
+        private float t;
+        private boolean running;
+        Flip(JComponent book, BufferedImage from, int dir) {
+            super(new BorderLayout());
+            setOpaque(false);
+            add(book, BorderLayout.CENTER);
+            this.from = from;
+            this.dir = dir;
+            running = from != null;
+        }
+        @Override public void addNotify() {
+            super.addNotify();
+            if (!running) return;
+            final long t0 = System.currentTimeMillis();
+            new Timer(15, e -> {
+                float u = Math.min(1f, (System.currentTimeMillis() - t0) / 260f);
+                t = 1 - (1 - u) * (1 - u) * (1 - u);                                // eased out
+                if (u >= 1f) { running = false; ((Timer) e.getSource()).stop(); }
+                repaint();
+            }).start();
+        }
+        @Override public void paint(Graphics g0) {
+            if (!running || from == null) { super.paint(g0); return; }
+            Graphics2D g = (Graphics2D) g0.create();
+            int w = getWidth(), h = getHeight();
+            g.clipRect(0, 0, w, h);
+            g.setComposite(AlphaComposite.SrcOver.derive(Math.max(0f, 1f - t)));
+            g.drawImage(from, -dir * Math.round(w * t), 0, null);                 // the old pages leave
+            g.setComposite(AlphaComposite.SrcOver);
+            g.translate(dir * Math.round(w * (1 - t)), 0);                        // the new ones come in from the side the page was turned towards
+            super.paint(g);
             g.dispose();
         }
     }
