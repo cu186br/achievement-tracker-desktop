@@ -8,9 +8,7 @@ import app.achievementtracker.core.TradingCards;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 /**
  * The Trading cards page (under Library): your cards across every game. Games with drops still to come, sets that are close to done, spare copies to trade
@@ -20,7 +18,6 @@ import java.util.Set;
 final class CardsHubPanel extends JPanel {
     private final Ctx ctx;
     private String view = "drops";
-    private final Set<Integer> open = new HashSet<>();
     private volatile boolean reading;
     private volatile String progress = "";
 
@@ -96,28 +93,17 @@ final class CardsHubPanel extends JPanel {
         else facts = r.spares + (r.spares == 1 ? " spare copy" : " spare copies") + "  \u00B7  " + facts;
         top.add(Look.label(facts, 12, Look.muted, false), BorderLayout.EAST);
         tile.add(top, BorderLayout.NORTH);
-        JPanel body = new JPanel(new GridLayout(0, 3, 6, 6));
-        body.setOpaque(false);
-        boolean show = false;
-        if (view.equals("close") || (view.equals("missing") && open.contains(r.appid))) {
+        if (view.equals("close") || view.equals("missing")) {   // the missing cards, faded, laid out like the game's Cards tab
             java.util.Map<String, String> names = TradingCards.loadMarketNames(s, r.appid);
-            for (final TradingCards.Card c : r.missingCards) body.add(Look.button(c.name, false, e -> SteamLink.openPage(TradingCards.marketPage(r.appid, c.name, names))));
-            show = true;
+            JPanel grid = new JPanel(new GridLayout(0, 6, 10, 10));
+            grid.setOpaque(false);
+            for (TradingCards.Card c : r.missingCards) grid.add(CardsTab.cell(c, r.appid, names));
+            while (grid.getComponentCount() % 6 != 0) { JPanel pad = new JPanel(); pad.setOpaque(false); grid.add(pad); }
+            tile.add(grid, BorderLayout.CENTER);
         } else if (view.equals("spare")) {
             StringBuilder sb = new StringBuilder();
             for (TradingCards.Card c : r.spareCards) sb.append(sb.length() > 0 ? ",  " : "").append(c.name).append(" \u00D7").append(c.copies);
             tile.add(Look.wrapped(sb.toString(), 12, Look.muted), BorderLayout.CENTER);
-        } else if (view.equals("missing")) {
-            JPanel more = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
-            more.setOpaque(false);
-            more.add(Look.button("Show the missing cards", false, e -> { open.add(r.appid); rebuild(); }));
-            tile.add(more, BorderLayout.CENTER);
-        }
-        if (show) {
-            JPanel wrap = new JPanel(new BorderLayout(0, 6));
-            wrap.setOpaque(false);
-            wrap.add(body, BorderLayout.NORTH);
-            tile.add(wrap, BorderLayout.CENTER);
         }
         JPanel row = new JPanel(new BorderLayout());
         row.setOpaque(false);

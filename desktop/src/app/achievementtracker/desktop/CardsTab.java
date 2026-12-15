@@ -102,7 +102,7 @@ final class CardsTab {
     }
 
     /** One card: its picture (dimmed when you do not own it), its name, its place in the set and how many copies you have. */
-    private static JComponent cell(final TradingCards.Card c, final int appid, final java.util.Map<String, String> names) {
+    static JComponent cell(final TradingCards.Card c, final int appid, final java.util.Map<String, String> names) {
         final JComponent[] self = new JComponent[1];
         final boolean[] hover = new boolean[1];
         self[0] = new JComponent() {
