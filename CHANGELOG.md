@@ -1256,3 +1256,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - **Round menu tidied**: the buttons are now spaced evenly along the arc instead of by angle (which squashed and overlapped the ones at the two ends), the arc is wider, and a few buttons (when pages are switched off) sit close together in the middle rather than spreading out.
 - **The binder's page arrows follow the theme**: they are drawn like the theme's buttons (round or square corners, flat, bevelled, outlined) with the theme's button colour and a square arrow tip.
 - **Page turning is animated**: turning a page (arrows, Left and Right keys or the mouse wheel) slides the old pages out and the new ones in. It is off with "Turn off all animations".
+
+### 1.87.1
+- Fixed Settings running slow when the radial menu was on: the Appearance page (and other settings pages) kept laying itself out again and again without end, keeping the window busy all the time. It now lays out once and then rests.

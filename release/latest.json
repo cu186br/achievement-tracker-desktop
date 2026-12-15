@@ -1,1 +1,1 @@
-{"version":"1.87.0","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"88b732c96abf65d7d6b88d2d353b74c56af9ddf4c3bc025e14b86ac0463cd474","notes":"Menu pages switches, tidier round menu, themed page arrows, animated page turning"}
+{"version":"1.87.1","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"3a72b6253e17b5f6a8c5df726a25a11ae5d2438f924eca2a040a6c0129c61008","notes":"Fixed Settings running slow with the radial menu"}

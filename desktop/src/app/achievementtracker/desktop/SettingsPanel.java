@@ -1246,9 +1246,10 @@ final class SettingsPanel extends JPanel {
         private static boolean isPair(Component c) { return c instanceof JComponent && Boolean.TRUE.equals(((JComponent) c).getClientProperty("pair")); }
 
         private static int height(Component c, int width) {
-            c.setSize(width, 10);
-            c.invalidate();
-            if (c instanceof Container) c.validate();
+            // only touch the component when its width really changes: resizing and invalidating it on every
+            // pass made the window lay itself out again and again without end (the radial menu layout)
+            if (c.getWidth() != width) { c.setSize(width, Math.max(c.getHeight(), 10)); c.invalidate(); }
+            if (c instanceof Container && !c.isValid()) c.validate();
             return c.getPreferredSize().height;
         }
 
