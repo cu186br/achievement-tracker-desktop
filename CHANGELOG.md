@@ -1190,3 +1190,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.76.1
 - **The closer look's large picture no longer depends on being signed in.** Steam only puts the "enlarge" link on the card page when you are signed in, and the app reads that page without signing in. When there is no such link, the app now asks for the card's full-size picture directly (the same address as the card picture, without the size on the end).
+
+### 1.76.2
+- **The closer look's large picture now comes from the Community Market's public search**, which lists each card with its large picture and needs no sign-in (the card page only links it when you are signed in). Card lists are read again once after this update so the pictures are picked up. If the market does not answer as expected, the reply is saved to `~/.achievement-tracker/cards-market-<appid>.json` so the reader can be adjusted.

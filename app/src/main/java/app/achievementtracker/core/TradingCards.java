@@ -105,9 +105,44 @@ public final class TradingCards {
         return info;
     }
 
+    // ---- the large pictures, from the Community Market's public search ---------------------------------
+
+    /** The market search that lists a game's trading cards (it works without signing in and each result carries the card's large picture). */
+    public static String marketSearchUrl(int appid) {
+        return "https://steamcommunity.com/market/search/render/?norender=1&appid=753&count=100&category_753_Game%5B%5D=tag_app_" + appid + "&category_753_item_class%5B%5D=tag_item_class_2";
+    }
+
+    /** Card name -> address of its large picture, read from that search's answer. Empty when the answer is not what was expected. */
+    public static java.util.Map<String, String> largeArt(String json, int appid) {
+        java.util.Map<String, String> out = new java.util.LinkedHashMap<>();
+        if (json == null) return out;
+        try {
+            for (Object o : Json.list(Json.map(Json.parseShared(json)).get("results"))) {
+                java.util.Map<String, Object> r = Json.map(o);
+                java.util.Map<String, Object> d = Json.map(r.get("asset_description"));
+                String hash = Json.str(r.get("hash_name"), "");
+                String icon = Json.str(d.get("icon_url_large"), "");
+                if (icon.isEmpty()) icon = Json.str(d.get("icon_url"), "");
+                if (hash.isEmpty() || icon.isEmpty()) continue;
+                String pre = appid + "-";
+                out.put(hash.startsWith(pre) ? hash.substring(pre.length()) : hash, "https://community.fastly.steamstatic.com/economy/image/" + icon);
+            }
+        } catch (RuntimeException e) { out.clear(); }
+        return out;
+    }
+
+    /** The same cards with the large pictures filled in where the market knew them. */
+    public static Info withArt(Info info, java.util.Map<String, String> art) {
+        if (info == null || art == null || art.isEmpty()) return info;
+        Info n = new Info();
+        n.drops = info.drops; n.series = info.series; n.fetched = info.fetched;
+        for (Card c : info.cards) { String u = art.get(c.name); n.cards.add(u == null ? c : new Card(c.name, c.image, u, c.index, c.copies)); }
+        return n;
+    }
+
     // ---- remembered for a day ---------------------------------------------------------------------
 
-    private static String key(int appid) { return "cards_" + appid; }
+    private static String key(int appid) { return "cards2_" + appid; }
 
     public static void save(Store s, int appid, Info info) {
         List<Object> cards = new ArrayList<>();
