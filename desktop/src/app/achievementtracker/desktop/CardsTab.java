@@ -75,12 +75,10 @@ final class CardsTab {
                         if (!fresh.has()) dump(appid, r.body);
                         else try {                          // the large pictures come from the market's public search (the card page only links them when signed in)
                             app.achievementtracker.core.Http.Response m = new DesktopHttp().get(TradingCards.marketSearchUrl(appid));
-                            if (m.code == 200) {
-                                java.util.Map<String, String> art = TradingCards.largeArt(m.body, appid);
-                                if (art.isEmpty()) dumpMarket(appid, m.body);
-                                fresh = TradingCards.withArt(fresh, art);
-                            }
-                        } catch (Exception e) { /* the card pictures still work */ }
+                            java.util.Map<String, String> art = m.code == 200 ? TradingCards.largeArt(m.body, appid) : new java.util.LinkedHashMap<>();
+                            if (art.isEmpty()) dumpMarket(appid, "HTTP " + m.code + "\n" + (m.body == null ? "" : m.body));
+                            fresh = TradingCards.withArt(fresh, art);
+                        } catch (Exception e) { dumpMarket(appid, "ERROR " + e); }
                     }
                 } catch (Exception e) { /* offline: the saved cards stay */ }
                 final TradingCards.Info got = fresh;

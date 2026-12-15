@@ -1193,3 +1193,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.76.2
 - **The closer look's large picture now comes from the Community Market's public search**, which lists each card with its large picture and needs no sign-in (the card page only links it when you are signed in). Card lists are read again once after this update so the pictures are picked up. If the market does not answer as expected, the reply is saved to `~/.achievement-tracker/cards-market-<appid>.json` so the reader can be adjusted.
+
+### 1.76.3
+- **The card pictures report why they failed.** When the market search does not give a card's large picture (no answer, an error, or an unexpected reply), `~/.achievement-tracker/cards-market-<appid>.json` now says what happened, including the HTTP status.
