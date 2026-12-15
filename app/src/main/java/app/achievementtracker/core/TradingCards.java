@@ -68,13 +68,20 @@ public final class TradingCards {
 
     /** Card name (as the card page writes it) -> market name, for the normal cards of one game found in an inventory answer. Steam adds " (Trading Card)" to a card's market name when another item of the game has the same name. */
     public static java.util.Map<String, String> marketNames(String json, int appid) {
-        java.util.Map<String, String> out = new java.util.LinkedHashMap<>();
+        java.util.Map<String, String> out = marketNamesByGame(json).get(appid);
+        return out == null ? new java.util.LinkedHashMap<String, String>() : out;
+    }
+
+    /** The same for every game found in an inventory answer. */
+    public static java.util.Map<Integer, java.util.Map<String, String>> marketNamesByGame(String json) {
+        java.util.Map<Integer, java.util.Map<String, String>> out = new java.util.LinkedHashMap<>();
         if (json == null) return out;
         try {
             for (Object o : Json.list(Json.map(Json.parseShared(json)).get("descriptions"))) {
                 java.util.Map<String, Object> d = Json.map(o);
                 String hash = Json.str(d.get("market_hash_name"), ""), name = Json.str(d.get("name"), "");
-                if (hash.isEmpty() || name.isEmpty() || !hash.startsWith(appid + "-")) continue;
+                int dash = hash.indexOf('-');
+                if (hash.isEmpty() || name.isEmpty() || dash <= 0 || !hash.substring(0, dash).matches("\\d{1,9}")) continue;
                 boolean card = false, foil = false;
                 for (Object t : Json.list(d.get("tags"))) {
                     String in = Json.str(Json.map(t).get("internal_name"), "");
@@ -83,7 +90,10 @@ public final class TradingCards {
                 }
                 if (!card || foil) continue;
                 String plain = name.endsWith(" (Trading Card)") ? name.substring(0, name.length() - " (Trading Card)".length()) : name;
-                out.put(plain, hash);
+                int app = Integer.parseInt(hash.substring(0, dash));
+                java.util.Map<String, String> m = out.get(app);
+                if (m == null) { m = new java.util.LinkedHashMap<>(); out.put(app, m); }
+                m.put(plain, hash);
             }
         } catch (RuntimeException e) { out.clear(); }
         return out;

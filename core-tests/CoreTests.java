@@ -302,10 +302,35 @@ public class CoreTests {
         String inv = "{\"descriptions\":[{\"market_hash_name\":\"620-Intro (Trading Card)\",\"name\":\"Intro (Trading Card)\",\"tags\":[{\"internal_name\":\"cardborder_0\"},{\"internal_name\":\"item_class_2\"}]},{\"market_hash_name\":\"620-Chell\",\"name\":\"Chell\",\"tags\":[{\"internal_name\":\"item_class_2\"}]},{\"market_hash_name\":\"620-Chell (Foil)\",\"name\":\"Chell (Foil)\",\"tags\":[{\"internal_name\":\"cardborder_1\"},{\"internal_name\":\"item_class_2\"}]},{\"market_hash_name\":\"550-Tank\",\"name\":\"Tank\",\"tags\":[{\"internal_name\":\"item_class_2\"}]},{\"market_hash_name\":\"620-Some Emoticon\",\"name\":\"Some Emoticon\",\"tags\":[{\"internal_name\":\"item_class_4\"}]}],\"more_items\":1,\"last_assetid\":\"77\"}";
         java.util.Map<String, String> mn = TradingCards.marketNames(inv, 620);
         check(mn.size() == 2 && "620-Intro (Trading Card)".equals(mn.get("Intro")) && "620-Chell".equals(mn.get("Chell")), "market names: cards of the game, plain name to market name, no foil or other items");
+        check(TradingCards.marketNamesByGame(inv).size() == 2 && TradingCards.marketNamesByGame(inv).get(550).containsKey("Tank") && TradingCards.marketNamesByGame("x").isEmpty(), "market names: every game in one answer");
         check("77".equals(TradingCards.inventoryNext(inv)) && TradingCards.inventoryNext("{\"success\":1}").isEmpty() && TradingCards.inventoryJsonUrl("765", "77").endsWith("&start_assetid=77"), "inventory paging");
         check(TradingCards.marketPage(620, "Intro", mn).endsWith("/listings/753/620-Intro%20%28Trading%20Card%29") && TradingCards.marketPage(620, "GlaDOS", mn).contains("market/search?appid=753&q=GlaDOS") && TradingCards.marketPage(620, "GlaDOS", mn).contains("tag_app_620"), "market page: exact listing when known, search otherwise");
         TradingCards.saveMarketNames(st, 620, mn);
         check("620-Chell".equals(TradingCards.loadMarketNames(st, 620).get("Chell")) && TradingCards.loadMarketNames(st, 5).isEmpty(), "market names kept");
+        MemoryStore cs = new MemoryStore();
+        int[][] cd = {{1, 10, 3}, {2, 20, 8}, {3, 5, 0}, {4, 1, 2}};          // appid, hours, cards owned of 8 (the last has all but one)
+        for (int[] x : cd) { Models.Game g = new Models.Game(x[0]); g.name = "Game" + x[0]; g.hours = x[1]; cs.saveGame(g); }
+        for (int[] x : cd) {
+            TradingCards.Info ti = new TradingCards.Info(); ti.fetched = 100; ti.drops = x[0] == 1 ? 3 : x[0] == 2 ? 0 : -1;
+            for (int i = 0; i < 8; i++) ti.cards.add(new TradingCards.Card("c" + i, "", i + 1, x[0] == 2 ? 1 + (i == 0 ? 1 : 0) : (i < x[2] ? 1 : 0)));
+            if (x[0] == 3) { ti.cards.clear(); }
+            if (x[0] == 4) { ti.cards.clear(); for (int i = 0; i < 8; i++) ti.cards.add(new TradingCards.Card("d" + i, "", i + 1, i < 7 ? 1 : 0)); }
+            TradingCards.save(cs, x[0], ti);
+        }
+        List<CardStats.Row> cr = CardStats.rows(cs);
+        check(cr.size() == 3, "card stats: games without cards are left out");
+        check(CardStats.dropsLeft(cr).size() == 1 && CardStats.dropsLeft(cr).get(0).appid == 1, "card stats: drops left");
+        check(CardStats.closeToDone(cr, 2).size() == 1 && CardStats.closeToDone(cr, 2).get(0).appid == 4 && CardStats.closeToDone(cr, 6).get(0).appid == 4 && CardStats.closeToDone(cr, 6).size() == 2, "card stats: nearest to done first");
+        check(CardStats.withSpares(cr).size() == 1 && CardStats.withSpares(cr).get(0).appid == 2 && CardStats.withSpares(cr).get(0).spares == 1, "card stats: spare copies");
+        check(CardStats.withMissing(cr).get(0).appid == 4 && CardStats.withMissing(cr).get(0).missingCards.get(0).name.equals("d7"), "card stats: missing cards");
+        int[] sm = CardStats.summary(cr);
+        check(sm[0] == 3 && sm[1] == 3 + 8 + 7 && sm[2] == 24 && sm[3] == 1 && sm[4] == 1 && sm[5] == 3, "card stats: summary");
+        MemoryStore cs2 = new MemoryStore();
+        Models.Game ga = new Models.Game(7); ga.hours = 5; cs2.saveGame(ga);
+        Models.Game gb = new Models.Game(8); gb.hours = 50; cs2.saveGame(gb);
+        Models.Game gc = new Models.Game(9); gc.hours = 99; cs2.saveGame(gc);
+        TradingCards.Info none = new TradingCards.Info(); none.fetched = 100; TradingCards.save(cs2, 9, none);
+        check(CardStats.toRead(cs2, 100).equals(java.util.Arrays.asList(8, 7)), "card stats: games still to read, most played first, known-no-cards skipped");
         check(TradingCards.marketUrl(620, "Destruction").equals("https://steamcommunity.com/market/listings/753/620-Destruction") && TradingCards.marketUrl(620, "Bucket & Dispensor (Foil)").equals("https://steamcommunity.com/market/listings/753/620-Bucket%20%26%20Dispensor%20%28Foil%29"), "card market page address");
         check(TradingCards.parse("<html>Nothing here</html>", 1).cards.isEmpty() && TradingCards.parse(null, 1).cards.isEmpty(), "cards page: no cards");
         check(TradingCards.parse("No card drops remaining", 1).drops == 0, "cards page: no drops left");

@@ -83,3 +83,7 @@ Press **Add game by AppID** on the Steam page and type the game's AppID or paste
 ### Hours you played that cannot be counted
 Steam does not report play time for a game you only borrow, and RetroAchievements keeps no play time at all. To add the hours you already played, right-click the game and choose **Set played hours...** (or press **Set played hours** in the game's window). Type the time as `12`, `12.5`, `12h 30m` or `12:30`; type `0` to clear it. A shared game's hours are used in your totals like any other Steam game. A retro game's hours show in its window and are added to **Hours played** on the Stats page. Hours of retro games you play through this program's emulator buttons are still counted on their own, so only add the time from before.
 
+
+## Trading cards page
+
+Library has a **Trading cards** tab: your cards across every game, worked out from the card list of each game. The views are **Drops left**, **Close to done** (one or two cards short of a set), **Spare copies** and **Missing cards**; the missing cards each have a **Market page** button (no prices are looked up). **Read my games** reads the games not read yet, slowly, and can be stopped. Your Steam **Game details** (and, for exact market names, your inventory) must be public.

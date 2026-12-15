@@ -1208,3 +1208,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.77.0
 - **Market page buttons now use each card's real market name.** Some cards are listed under a longer name (for example "Intro (Trading Card)"), so a link built from the name on the card page gave an error. For cards you own, the app now reads the exact market name from your inventory (your inventory must be public) and links straight to the listing. For a card you do not own, the button opens a market search for it among the game's cards. Card lists are read again once after this update.
+
+### 1.78.0
+- **New Trading cards page** (Library, next to Favourites): your cards across every game. Four views: **Drops left** (games with card drops still to come, most first), **Close to done** (sets one or two cards short, with a Market page button for each missing card), **Spare copies** (every card you hold twice or more) and **Missing cards** (all missing cards per game, each with a Market page button). Tap a game's name to open it. No prices are requested.
+- **Read my games** reads the card pages of the games not read yet, slowly (one every second or two), and can be stopped at any time. It also reads your public inventory once for the exact market names. It stops with a message if Steam asks the app to slow down.
+- Badge levels are not included yet.

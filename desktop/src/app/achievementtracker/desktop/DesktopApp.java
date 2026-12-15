@@ -38,7 +38,7 @@ public final class DesktopApp implements Ctx {
     private static final String[] FILTERS = {"All", "Active", "Idle", "Backlog", "Completed"};
     /** The sidebar: Library and Social each hold several pages, switched by buttons at the top of the page. */
     private static final String[][] NAV = {{"profile", "Profile"}, {"extras", "Highlights"}, {"goals", "Goals"}, {"levels", "Levels"}, {"stats", "Statistics"}, {"library", "Library"}, {"other", "Other games"}, {"social", "Social"}, {"settings", "Settings"}};
-    private static final String[][] GROUPS = {{"library", "steam", "Steam", "retro", "RetroAchievements", "buy", "To buy", "favs", "Favourites"}, {"social", "friends", "Friends", "chat", "Chat"}};
+    private static final String[][] GROUPS = {{"library", "steam", "Steam", "retro", "RetroAchievements", "buy", "To buy", "favs", "Favourites", "cards", "Trading cards"}, {"social", "friends", "Friends", "chat", "Chat"}};
 
     /** The sidebar button a page belongs under (the page itself when it is not in a group). */
     private static String navOf(String pageId) {
@@ -56,7 +56,7 @@ public final class DesktopApp implements Ctx {
         return navId;
     }
 
-    private static final String[][] PAGES = {{"profile", "Profile"}, {"extras", "Highlights"}, {"goals", "Goals"}, {"levels", "Levels"}, {"stats", "Statistics"}, {"steam", "Steam"}, {"retro", "RetroAchievements"}, {"other", "Other games"}, {"favs", "Favourites"}, {"buy", "To buy"}, {"friends", "Friends"}, {"chat", "Chat"}, {"settings", "Settings"}};
+    private static final String[][] PAGES = {{"profile", "Profile"}, {"extras", "Highlights"}, {"goals", "Goals"}, {"levels", "Levels"}, {"stats", "Statistics"}, {"steam", "Steam"}, {"retro", "RetroAchievements"}, {"other", "Other games"}, {"favs", "Favourites"}, {"buy", "To buy"}, {"cards", "Trading cards"}, {"friends", "Friends"}, {"chat", "Chat"}, {"settings", "Settings"}};
 
     private FileStore store;
     private JFrame frame;
@@ -75,6 +75,7 @@ public final class DesktopApp implements Ctx {
     private Hub hub;
     private HighlightsPanel highlights;
     private GoalsPanel goals;
+    private CardsHubPanel cardsHub;
     private SettingsPanel settingsPage;
     private Look.Nav[] navs;
     private JLabel title, statusBar;
@@ -136,6 +137,7 @@ public final class DesktopApp implements Ctx {
         if (other != null) other.rebuild();
         if (highlights != null) highlights.rebuild();
         if (goals != null) goals.rebuild();
+        if (cardsHub != null) cardsHub.rebuild();
         refresh();
         showTotals();                                           // the totals along the bottom (hours, games...) follow every change
         if (Look.skin != null && Look.skin.background != null && content != null) SwingUtilities.invokeLater(() -> Look.seeThrough(content));
@@ -902,6 +904,8 @@ public final class DesktopApp implements Ctx {
         content.add(highlights, "extras");
         goals = new GoalsPanel(this);
         content.add(goals, "goals");
+        cardsHub = new CardsHubPanel(this);
+        content.add(cardsHub, "cards");
         content.add((Component) panels[0], "steam");
         content.add((Component) panels[1], "retro");
         content.add(buyWrap((CardPage) panels[2]), "buy");
