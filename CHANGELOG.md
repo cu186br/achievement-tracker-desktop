@@ -1205,3 +1205,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.76.6
 - **Removed everything to do with a card's large picture.** The closer look shows the card picture (the large one needs a signed-in Steam page). The **Market page** button on each card stays.
+
+### 1.77.0
+- **Market page buttons now use each card's real market name.** Some cards are listed under a longer name (for example "Intro (Trading Card)"), so a link built from the name on the card page gave an error. For cards you own, the app now reads the exact market name from your inventory (your inventory must be public) and links straight to the listing. For a card you do not own, the button opens a market search for it among the game's cards. Card lists are read again once after this update.

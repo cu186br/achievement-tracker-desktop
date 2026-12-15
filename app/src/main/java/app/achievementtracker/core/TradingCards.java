@@ -49,6 +49,67 @@ public final class TradingCards {
         try { return "https://steamcommunity.com/market/listings/753/" + java.net.URLEncoder.encode(appid + "-" + cardName, "UTF-8").replace("+", "%20"); }
         catch (java.io.UnsupportedEncodingException e) { return "https://steamcommunity.com/market/"; }
     }
+    /** Where to look for one card on the market: its exact listing when its market name is known, otherwise a search for it among the game's cards. */
+    public static String marketPage(int appid, String cardName, java.util.Map<String, String> marketNames) {
+        String hash = marketNames == null ? null : marketNames.get(cardName);
+        if (hash != null && !hash.isEmpty()) {
+            try { return "https://steamcommunity.com/market/listings/753/" + java.net.URLEncoder.encode(hash, "UTF-8").replace("+", "%20"); } catch (java.io.UnsupportedEncodingException e) { /* UTF-8 is always there */ }
+        }
+        try {
+            return "https://steamcommunity.com/market/search?appid=753&q=" + java.net.URLEncoder.encode(cardName, "UTF-8").replace("+", "%20")
+                + "&category_753_Game%5B0%5D=tag_app_" + appid + "&category_753_item_class%5B0%5D=tag_item_class_2";
+        } catch (java.io.UnsupportedEncodingException e) { return "https://steamcommunity.com/market/"; }
+    }
+
+    /** Inventory address (JSON) for the trading cards and other community items of a 17-digit Steam ID. */
+    public static String inventoryJsonUrl(String steamId64, String startAssetId) {
+        return "https://steamcommunity.com/inventory/" + steamId64 + "/753/6?l=english&count=2000" + (startAssetId == null || startAssetId.isEmpty() ? "" : "&start_assetid=" + startAssetId);
+    }
+
+    /** Card name (as the card page writes it) -> market name, for the normal cards of one game found in an inventory answer. Steam adds " (Trading Card)" to a card's market name when another item of the game has the same name. */
+    public static java.util.Map<String, String> marketNames(String json, int appid) {
+        java.util.Map<String, String> out = new java.util.LinkedHashMap<>();
+        if (json == null) return out;
+        try {
+            for (Object o : Json.list(Json.map(Json.parseShared(json)).get("descriptions"))) {
+                java.util.Map<String, Object> d = Json.map(o);
+                String hash = Json.str(d.get("market_hash_name"), ""), name = Json.str(d.get("name"), "");
+                if (hash.isEmpty() || name.isEmpty() || !hash.startsWith(appid + "-")) continue;
+                boolean card = false, foil = false;
+                for (Object t : Json.list(d.get("tags"))) {
+                    String in = Json.str(Json.map(t).get("internal_name"), "");
+                    if (in.equals("item_class_2")) card = true;
+                    if (in.equals("cardborder_1")) foil = true;
+                }
+                if (!card || foil) continue;
+                String plain = name.endsWith(" (Trading Card)") ? name.substring(0, name.length() - " (Trading Card)".length()) : name;
+                out.put(plain, hash);
+            }
+        } catch (RuntimeException e) { out.clear(); }
+        return out;
+    }
+
+    /** The last asset id of an inventory answer that says there is more, or "" when that was the last page. */
+    public static String inventoryNext(String json) {
+        try {
+            java.util.Map<String, Object> m = Json.map(Json.parseShared(json));
+            return Json.lng(m.get("more_items"), 0) == 1 ? Json.str(m.get("last_assetid"), "") : "";
+        } catch (RuntimeException e) { return ""; }
+    }
+
+    private static String namesKey(int appid) { return "cardmk_" + appid; }
+    public static void saveMarketNames(Store s, int appid, java.util.Map<String, String> m) {
+        java.util.Map<String, Object> o = new java.util.LinkedHashMap<>(m);
+        s.setPref(namesKey(appid), Json.write(o));
+    }
+    public static java.util.Map<String, String> loadMarketNames(Store s, int appid) {
+        java.util.Map<String, String> out = new java.util.LinkedHashMap<>();
+        String raw = s.pref(namesKey(appid), "");
+        if (raw.isEmpty()) return out;
+        try { for (java.util.Map.Entry<String, Object> e : Json.map(Json.parseShared(raw)).entrySet()) out.put(e.getKey(), Json.str(e.getValue(), "")); } catch (RuntimeException e) { out.clear(); }
+        return out;
+    }
+
     public static String inventoryUrl(String steamId, int appid) { return profileBase(steamId) + "/inventory/#753_6"; }
 
     private static String text(String html) {
@@ -98,7 +159,7 @@ public final class TradingCards {
 
     // ---- remembered for a day ---------------------------------------------------------------------
 
-    private static String key(int appid) { return "cards2_" + appid; }
+    private static String key(int appid) { return "cards3_" + appid; }
 
     public static void save(Store s, int appid, Info info) {
         List<Object> cards = new ArrayList<>();

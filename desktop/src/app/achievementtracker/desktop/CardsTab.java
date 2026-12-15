@@ -31,6 +31,7 @@ final class CardsTab {
         card.add(holder, BorderLayout.CENTER);
 
         final String id = store.pref("steam", "");
+        final java.util.Map<String, String> names = new java.util.concurrent.ConcurrentHashMap<>(TradingCards.loadMarketNames(store, appid));
         JPanel go = new JPanel(new GridLayout(1, 0, 8, 0));
         go.setOpaque(false);
         go.add(Look.button("View in inventory", false, e -> SteamLink.openPage(TradingCards.inventoryUrl(id, appid))));
@@ -50,7 +51,7 @@ final class CardsTab {
                     @Override public Dimension getMaximumSize() { return new Dimension(Short.MAX_VALUE, getPreferredSize().height); }
                 };
                 grid.setOpaque(false);
-                for (TradingCards.Card c : info.cards) grid.add(cell(c, appid));
+                for (TradingCards.Card c : info.cards) grid.add(cell(c, appid, names));
                 int n = info.cards.size();
                 while (grid.getComponentCount() % 5 != 0) { JPanel pad = new JPanel(); pad.setOpaque(false); grid.add(pad); }
                 JComponent top = ProfilePanel.wrapTop(grid);
@@ -73,6 +74,19 @@ final class CardsTab {
                     if (r.code == 200) {
                         fresh = TradingCards.parse(r.body, now);
                         if (!fresh.has()) dump(appid, r.body);
+                        else try {                          // your inventory knows the exact market name of each card you own
+                            app.achievementtracker.core.SteamClient sc = new app.achievementtracker.core.SteamClient(new DesktopHttp(), store.pref("key", ""), id);
+                            String sid = sc.resolveId(), next = "";
+                            java.util.Map<String, String> found = new java.util.LinkedHashMap<>();
+                            for (int page = 0; page < 6; page++) {
+                                app.achievementtracker.core.Http.Response inv = new DesktopHttp().get(TradingCards.inventoryJsonUrl(sid, next));
+                                if (inv.code != 200) break;
+                                found.putAll(TradingCards.marketNames(inv.body, appid));
+                                next = TradingCards.inventoryNext(inv.body);
+                                if (next.isEmpty()) break;
+                            }
+                            if (!found.isEmpty()) { names.putAll(found); TradingCards.saveMarketNames(store, appid, names); }
+                        } catch (Exception e) { /* the buttons then search instead */ }
 
                     }
                 } catch (Exception e) { /* offline: the saved cards stay */ }
@@ -88,7 +102,7 @@ final class CardsTab {
     }
 
     /** One card: its picture (dimmed when you do not own it), its name, its place in the set and how many copies you have. */
-    private static JComponent cell(final TradingCards.Card c, final int appid) {
+    private static JComponent cell(final TradingCards.Card c, final int appid, final java.util.Map<String, String> names) {
         final JComponent[] self = new JComponent[1];
         final boolean[] hover = new boolean[1];
         self[0] = new JComponent() {
@@ -154,9 +168,9 @@ final class CardsTab {
                 if (rp == null || !SwingUtilities.isLeftMouseButton(e)) return;
                 int w = self[0].getWidth();
                 int cw = Math.min(w - 8, Math.round(120 * Look.scale)), cx = (w - cw) / 2, ph = Math.round(cw * 1.3f);
-                if (marketRect(w, ph, Math.round(34 * Look.scale)).contains(e.getPoint())) { SteamLink.openPage(TradingCards.marketUrl(appid, c.name)); return; }
+                if (marketRect(w, ph, Math.round(34 * Look.scale)).contains(e.getPoint())) { SteamLink.openPage(TradingCards.marketPage(appid, c.name, names)); return; }
                 Point at = SwingUtilities.convertPoint(self[0], cx, 0, rp.getLayeredPane());
-                Zoom.open(rp.getLayeredPane(), new Rectangle(at.x, at.y, cw, ph), c, appid);
+                Zoom.open(rp.getLayeredPane(), new Rectangle(at.x, at.y, cw, ph), c, appid, names);
             }
         });
         return self[0];
@@ -184,28 +198,29 @@ final class CardsTab {
         private final Rectangle from;
         private final TradingCards.Card card;
         private final int appid;
+        private final java.util.Map<String, String> names;
         private Rectangle marketBtn = new Rectangle();
         private final javax.swing.Timer timer;
         private long started;
         private boolean closing;
         private float t;                                   // 0 = at the card's place, 1 = fully enlarged
 
-        static void open(JLayeredPane lp, Rectangle from, TradingCards.Card card, int appid) {
+        static void open(JLayeredPane lp, Rectangle from, TradingCards.Card card, int appid, java.util.Map<String, String> names) {
             for (Component k : lp.getComponentsInLayer(JLayeredPane.DRAG_LAYER)) if (k instanceof Zoom) return;      // one at a time
-            Zoom z = new Zoom(lp, from, card, appid);
+            Zoom z = new Zoom(lp, from, card, appid, names);
             lp.add(z, JLayeredPane.DRAG_LAYER);
             z.setBounds(0, 0, lp.getWidth(), lp.getHeight());
             z.requestFocusInWindow();
             z.start(false);
         }
 
-        private Zoom(JLayeredPane lp, Rectangle from, TradingCards.Card card, int appid) {
-            this.lp = lp; this.from = from; this.card = card; this.appid = appid;
+        private Zoom(JLayeredPane lp, Rectangle from, TradingCards.Card card, int appid, java.util.Map<String, String> names) {
+            this.lp = lp; this.from = from; this.card = card; this.appid = appid; this.names = names;
             setOpaque(false);
             setFocusable(true);
             setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mousePressed(java.awt.event.MouseEvent e) {
-                if (t >= 1f && marketBtn.contains(e.getPoint())) { SteamLink.openPage(TradingCards.marketUrl(Zoom.this.appid, Zoom.this.card.name)); return; }
+                if (t >= 1f && marketBtn.contains(e.getPoint())) { SteamLink.openPage(TradingCards.marketPage(Zoom.this.appid, Zoom.this.card.name, Zoom.this.names)); return; }
                 start(true);
             } });
             getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_ESCAPE, 0), "close");
