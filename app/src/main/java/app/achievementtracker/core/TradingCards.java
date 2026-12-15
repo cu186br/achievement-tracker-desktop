@@ -35,6 +35,7 @@ public final class TradingCards {
     private static final Pattern CLASS = Pattern.compile("class=\"([^\"]*)\"");
     private static final Pattern IMG = Pattern.compile("<img[^>]+?src=\"([^\"]+)\"");
     private static final Pattern ENLARGE = Pattern.compile("ShowEnlargedImagePreview\\(\\s*(?:'|\"|&#39;|&quot;)([^'\"&]+?)(?:'|\"|&#39;|&quot;)");
+    private static final Pattern FULLSIZE = Pattern.compile("^((?:https?:)?//[^/]+/economy/image/[^/?#]+)");
     private static final Pattern QTY = Pattern.compile("\\((\\d+)\\)");
     private static final Pattern OF = Pattern.compile("(\\d+)\\s+of\\s+(\\d+),\\s*Series\\s*(\\d+)");
     private static final Pattern DROPS = Pattern.compile("(\\d+)\\s+card\\s+drops?\\s+remaining", Pattern.CASE_INSENSITIVE);
@@ -83,6 +84,10 @@ public final class TradingCards {
             while (im.find()) { String s = im.group(1); if (s.contains("economy/image") || s.contains("steamstatic") || s.contains("/image/")) { img = s; break; } if (img.isEmpty()) img = s; }
             Matcher en = ENLARGE.matcher(block);
             String art = en.find() ? en.group(1).trim() : "";
+            if (art.isEmpty()) {                 // signed out, the page has no enlarge link: Steam serves the full-size file at the same picture address without the size on the end
+                Matcher fi = FULLSIZE.matcher(img);
+                if (fi.find()) art = fi.group(1);
+            }
             String body = text(block);
             Matcher of = OF.matcher(body);
             int idx = i + 1;

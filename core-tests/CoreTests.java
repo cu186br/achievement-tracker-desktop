@@ -302,9 +302,10 @@ public class CoreTests {
         String artPage = "<div class=\"badge_card_set_card owned\"><div class=\"badge_card_set_imgctn\"><a href=\"#\" onclick=\"ShowEnlargedImagePreview( 'https://cdn.example/economy/image/ART1/' ); return false;\"><img src=\"https://cdn.example/economy/image/CARD1/330x430\"></a></div><div class=\"badge_card_set_text\">Finale</div><div>3 of 8, Series 1</div></div>"
             + "<div class=\"badge_card_set_card unowned\"><img src=\"https://cdn.example/economy/image/CARD2\"><div class=\"badge_card_set_text\">Chell</div><div>1 of 8, Series 1</div></div>";
         TradingCards.Info ai = TradingCards.parse(artPage, 1);
-        check(ai.cards.size() == 2 && ai.cards.get(0).art.equals("https://cdn.example/economy/image/ART1/") && ai.cards.get(0).image.contains("CARD1") && ai.cards.get(1).art.isEmpty(), "cards page: the large picture is read when the page gives one");
+        check(ai.cards.size() == 2 && ai.cards.get(0).art.equals("https://cdn.example/economy/image/ART1/") && ai.cards.get(0).image.contains("CARD1") && ai.cards.get(1).art.equals("https://cdn.example/economy/image/CARD2"), "cards page: the large picture is read when the page gives one, or the full-size address is used");
+        check(ci.cards.get(1).art.equals("https://community.fastly.steamstatic.com/economy/image/BBB") && ci.cards.get(0).art.equals("https://community.fastly.steamstatic.com/economy/image/AAA"), "cards page: signed-out page falls back to the full-size picture address");
         TradingCards.save(st, 11, ai);
-        check(TradingCards.load(st, 11).cards.get(0).art.endsWith("ART1/") && TradingCards.load(st, 11).cards.get(1).art.isEmpty(), "large picture kept and read back");
+        check(TradingCards.load(st, 11).cards.get(0).art.endsWith("ART1/") && TradingCards.load(st, 11).cards.get(1).art.endsWith("CARD2"), "large picture kept and read back");
         check(TradingCards.marketUrl(620, "Destruction").equals("https://steamcommunity.com/market/listings/753/620-Destruction") && TradingCards.marketUrl(620, "Bucket & Dispensor (Foil)").equals("https://steamcommunity.com/market/listings/753/620-Bucket%20%26%20Dispensor%20%28Foil%29"), "card market page address");
         check(TradingCards.parse("<html>Nothing here</html>", 1).cards.isEmpty() && TradingCards.parse(null, 1).cards.isEmpty(), "cards page: no cards");
         check(TradingCards.parse("No card drops remaining", 1).drops == 0, "cards page: no drops left");

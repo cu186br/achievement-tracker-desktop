@@ -1,1 +1,1 @@
-{"version":"1.76.0","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"9a162b71d82be80cfe33ea5bfe314c9873ca644c41de90b5639682b00aeb780a","notes":"Market page button on each trading card, and the card's large picture in the closer look"}
+{"version":"1.76.1","jar":"https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/main/release/achievement-tracker.jar","sha256":"3b5e4ef53c2cdcc8bb0b75578a8c31a1c8e50b0161d9d9355d40d72f30e35bb0","notes":"Card large picture works without being signed in"}

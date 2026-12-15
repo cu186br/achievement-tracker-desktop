@@ -1187,3 +1187,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.76.0
 - **A Market page button on every trading card.** It opens that card's Steam Community Market listing (in the Steam app, or your browser when Steam is not installed). The same button is in the closer look.
 - **The closer look shows the card's large picture** (the full-size artwork Steam shows when you click a card on its badge page) when the card page offers one, in its own proportions; otherwise it shows the card as before. Cards you saved before this update get the large picture the next time the card list refreshes (once a day).
+
+### 1.76.1
+- **The closer look's large picture no longer depends on being signed in.** Steam only puts the "enlarge" link on the card page when you are signed in, and the app reads that page without signing in. When there is no such link, the app now asks for the card's full-size picture directly (the same address as the card picture, without the size on the end).
