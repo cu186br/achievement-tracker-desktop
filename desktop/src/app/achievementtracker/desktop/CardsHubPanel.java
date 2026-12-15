@@ -22,7 +22,10 @@ final class CardsHubPanel extends JPanel {
     private static final int PER_PAGE = 8, COLS = 4;
     private final Ctx ctx;
     private String view = "all";
-    private int spread;
+    private boolean spareOnly;
+    private int spread, spreads = 1;
+    private final JTextField search = Look.field("", 18, false);
+    private final JCheckBox spareBox = new JCheckBox("Spare copies only");
     private volatile boolean reading;
     private volatile String progress = "";
 
@@ -37,21 +40,54 @@ final class CardsHubPanel extends JPanel {
         super(new BorderLayout());
         this.ctx = ctx;
         setBackground(Look.c(Look.bg));
+        search.setToolTipText("Find a game or a card by name");
+        search.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            private void go() { spread = 0; rebuild(); }
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e) { go(); }
+            @Override public void removeUpdate(javax.swing.event.DocumentEvent e) { go(); }
+            @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { go(); }
+        });
+        spareBox.setOpaque(false);
+        spareBox.setFocusPainted(false);
+        spareBox.setFont(Look.f(13, false));
+        spareBox.setForeground(Look.c(Look.text));
+        spareBox.setToolTipText("Only games where you hold a card more than once, and dim the cards you hold just once");
+        spareBox.addActionListener(e -> { spareOnly = spareBox.isSelected(); spread = 0; rebuild(); });
+        for (int cond : new int[]{JComponent.WHEN_IN_FOCUSED_WINDOW, JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT}) {   // Left and Right turn the page
+            getInputMap(cond).put(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_LEFT, 0), "bookBack");
+            getInputMap(cond).put(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_RIGHT, 0), "bookNext");
+        }
+        getActionMap().put("bookBack", new AbstractAction() { @Override public void actionPerformed(java.awt.event.ActionEvent e) { turnKey(-1); } });
+        getActionMap().put("bookNext", new AbstractAction() { @Override public void actionPerformed(java.awt.event.ActionEvent e) { turnKey(1); } });
         rebuild();
+    }
+
+    /** Turns the page from the keyboard, unless the arrow was meant for a text box. */
+    private void turnKey(int d) {
+        if (KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner() instanceof javax.swing.text.JTextComponent) return;
+        int to = Math.max(0, Math.min(spreads - 1, spread + d));
+        if (to != spread) { spread = to; rebuild(); }
     }
 
     private List<Leaf> leaves(List<CardStats.Row> rows) {
         List<Leaf> out = new ArrayList<>();
+        String q = search.getText().trim().toLowerCase();
         for (CardStats.Row r : rows) {
             if (view.equals("close") && r.missing > 2) continue;
-            if (view.equals("spare") && r.spares == 0) continue;
-            int parts = Math.max(1, (r.info.cards.size() + PER_PAGE - 1) / PER_PAGE);
+            if (spareOnly && r.spares == 0) continue;
+            List<TradingCards.Card> cards = r.info.cards;
+            if (!q.isEmpty() && !r.name.toLowerCase().contains(q)) {      // a card was searched for: the page keeps only the cards that match
+                cards = new ArrayList<>();
+                for (TradingCards.Card c : r.info.cards) if (c.name.toLowerCase().contains(q)) cards.add(c);
+                if (cards.isEmpty()) continue;
+            }
+            int parts = Math.max(1, (cards.size() + PER_PAGE - 1) / PER_PAGE);
             for (int p = 0; p < parts; p++) {
                 Leaf l = new Leaf();
                 l.row = r;
                 l.part = p;
                 l.parts = parts;
-                l.cards = r.info.cards.subList(p * PER_PAGE, Math.min(r.info.cards.size(), (p + 1) * PER_PAGE));
+                l.cards = cards.subList(p * PER_PAGE, Math.min(cards.size(), (p + 1) * PER_PAGE));
                 out.add(l);
             }
         }
@@ -65,14 +101,16 @@ final class CardsHubPanel extends JPanel {
         int[] sm = CardStats.summary(rows);
         final int left = CardStats.toRead(s, ctx.now()).size();
         final List<Leaf> pages = leaves(rows);
-        int spreads = Math.max(1, (pages.size() + 1) / 2);
+        spreads = Math.max(1, (pages.size() + 1) / 2);
+        final boolean typing = search.hasFocus();
         if (spread >= spreads) spread = spreads - 1;
         if (spread < 0) spread = 0;
 
         JPanel head = new JPanel(new BorderLayout(10, 0));
         head.setOpaque(false);
-        int hidden = 0;
-        for (CardStats.Row r : rows) if (view.equals("close") ? r.missing > 2 : view.equals("spare") && r.spares == 0) hidden++;
+        java.util.Set<Integer> shown = new java.util.HashSet<>();
+        for (Leaf l : pages) shown.add(l.row.appid);
+        int hidden = rows.size() - shown.size();
         String line = rows.isEmpty() ? "Read your games to fill the book."
             : sm[1] + " of " + sm[2] + " cards  \u00B7  " + sm[3] + " sets done  \u00B7  " + sm[4] + " spare  \u00B7  " + sm[5] + " drops to come"
               + (hidden > 0 ? "  \u00B7  " + hidden + " hidden" : "");
@@ -86,12 +124,21 @@ final class CardsHubPanel extends JPanel {
 
         JPanel chips = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
         chips.setOpaque(false);
-        String[][] defs = {{"all", "All sets"}, {"close", "Close to done"}, {"spare", "Spare copies"}};
+        String[][] defs = {{"all", "All sets"}, {"close", "Close to done"}};
         for (final String[] d : defs) chips.add(Look.button(d[1], view.equals(d[0]), e -> { view = d[0]; spread = 0; rebuild(); }));
+        chips.add(spareBox);
+        JPanel find = new JPanel(new BorderLayout(6, 0));
+        find.setOpaque(false);
+        find.add(Look.label("Search", 12, Look.muted, false), BorderLayout.WEST);
+        find.add(search, BorderLayout.CENTER);
+        JPanel row2 = new JPanel(new BorderLayout(10, 0));
+        row2.setOpaque(false);
+        row2.add(chips, BorderLayout.CENTER);
+        row2.add(find, BorderLayout.EAST);
         JPanel top = new JPanel(new BorderLayout(0, 10));
         top.setOpaque(false);
         top.add(head, BorderLayout.NORTH);
-        top.add(chips, BorderLayout.CENTER);
+        top.add(row2, BorderLayout.CENTER);
 
         JPanel book = new JPanel(new GridLayout(1, 2, 0, 0));
         book.setOpaque(false);
@@ -110,6 +157,7 @@ final class CardsHubPanel extends JPanel {
         add(Look.scroll(ProfilePanel.wrapTop(hold)), BorderLayout.CENTER);
         revalidate();
         repaint();
+        if (typing) SwingUtilities.invokeLater(() -> search.requestFocusInWindow());
     }
 
     /** One page. turn is -1 for a back arrow (bottom left), 1 for a forward arrow (bottom right), 0 for none. */
@@ -125,7 +173,7 @@ final class CardsHubPanel extends JPanel {
             name.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             name.setToolTipText("Open the game");
             name.addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mouseClicked(java.awt.event.MouseEvent e) { GameInfo.show(ctx, r.appid, "steam"); } });
-            String sub = view.equals("spare") ? r.spares + (r.spares == 1 ? " spare copy" : " spare copies") + " to trade"
+            String sub = spareOnly ? r.spares + (r.spares == 1 ? " spare copy" : " spare copies") + " to trade"
                 : r.owned + " of " + r.total + " cards" + (r.missing > 0 ? "  \u00B7  " + r.missing + " missing" : "  \u00B7  complete")
                   + (r.info.drops > 0 ? "  \u00B7  " + r.info.drops + (r.info.drops == 1 ? " drop left" : " drops left") : "");
             top.add(name, BorderLayout.NORTH);
@@ -134,12 +182,12 @@ final class CardsHubPanel extends JPanel {
             java.util.Map<String, String> names = TradingCards.loadMarketNames(s, r.appid);
             JPanel grid = new BookGrid(l.cards.size());
             grid.setOpaque(false);
-            for (TradingCards.Card c : l.cards) grid.add(CardsTab.cell(c, r.appid, names, view.equals("spare")));
+            for (TradingCards.Card c : l.cards) grid.add(CardsTab.cell(c, r.appid, names, spareOnly));
             while (grid.getComponentCount() % COLS != 0) { JPanel pad = new JPanel(); pad.setOpaque(false); grid.add(pad); }
             pg.add(ProfilePanel.wrapClear(grid), BorderLayout.CENTER);
         } else {
             String msg = nothingRead ? "Nothing read yet. Use Read my games: it goes through your Steam games one by one."
-                : view.equals("close") ? "No more sets close to done." : view.equals("spare") ? "No more spare copies." : "No more sets.";
+                : !search.getText().trim().isEmpty() ? "Nothing matches your search." : spareOnly ? "No more spare copies." : view.equals("close") ? "No more sets close to done." : "No more sets.";
             pg.add(Look.wrapped(msg, 13, Look.muted), BorderLayout.CENTER);
         }
         JPanel foot = new JPanel(new BorderLayout());

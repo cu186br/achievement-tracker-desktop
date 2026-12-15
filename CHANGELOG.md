@@ -1222,3 +1222,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 - Buttons at the top: **All sets**, **Close to done** (hides every set missing 3 or more cards) and **Spare copies** (only games where you hold a card more than once, with a **+N** badge on each card that has spares; cards held once are dimmed).
 - The Ctrl+1 to Ctrl+9 page shortcuts are gone (there are ten pages now). The other shortcuts stay.
 - Other games has a new menu symbol so the two do not share one.
+
+### 1.80.0
+- **Spare copies show everywhere in the collection book.** A card you hold more than once now has a bigger **+N** badge and a ring round it on every page (and in a game's Cards tab), not only in a separate view.
+- **Spare copies is now a checkbox** ("Spare copies only") instead of a tab. Ticked, the book holds only games where you have spares and the cards you hold once are dimmed.
+- **Left and Right arrow keys turn the page** (they still move the cursor when you are typing in the search box).
+- **Search box** on the Trading cards page: find a game or a card by name. A game's name shows its whole set; a card's name shows just the matching cards on that game's page.
