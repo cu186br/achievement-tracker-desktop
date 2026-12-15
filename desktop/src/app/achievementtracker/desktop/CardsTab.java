@@ -102,7 +102,10 @@ final class CardsTab {
     }
 
     /** One card: its picture (dimmed when you do not own it), its name, its place in the set and how many copies you have. */
-    static JComponent cell(final TradingCards.Card c, final int appid, final java.util.Map<String, String> names) {
+    static JComponent cell(final TradingCards.Card c, final int appid, final java.util.Map<String, String> names) { return cell(c, appid, names, false); }
+
+    /** The same, with spare = true for the collection book's Spare copies view: cards held once are dimmed and cards held more than once carry a +N badge. */
+    static JComponent cell(final TradingCards.Card c, final int appid, final java.util.Map<String, String> names, final boolean spare) {
         final JComponent[] self = new JComponent[1];
         final boolean[] hover = new boolean[1];
         self[0] = new JComponent() {
@@ -120,6 +123,7 @@ final class CardsTab {
                     Shape old = g.getClip();
                     g.clip(clip);
                     if (!c.owned()) g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.28f));
+                    else if (spare && c.copies == 1) g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.5f));
                     Images.cover(g, img, cx, 0, cw, ph);
                     g.setClip(old);
                     g.setComposite(AlphaComposite.SrcOver);
@@ -127,6 +131,16 @@ final class CardsTab {
                 g.setColor(Look.c(c.owned() ? Look.acc : ThemeMath.mix(Look.card, Look.line, 0.6)));
                 g.setStroke(c.owned() ? new BasicStroke(1.5f) : new BasicStroke(1f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10f, new float[]{4f, 4f}, 0f));
                 g.draw(clip);
+                if (spare && c.copies > 1) {                       // how many more than one you hold
+                    g.setFont(Look.f(11, true));
+                    FontMetrics bf = g.getFontMetrics();
+                    String bt = "+" + (c.copies - 1);
+                    int bw = bf.stringWidth(bt) + 12, bh = bf.getHeight() + 2, bx = cx + cw - bw + 6, by = -2;
+                    g.setColor(Look.c(Look.acc));
+                    g.fill(new Look.RR(bx, by, bw, bh, bh, bh));
+                    g.setColor(Color.WHITE);
+                    g.drawString(bt, bx + 6, by + (bh + bf.getAscent() - bf.getDescent()) / 2);
+                }
                 g.setFont(Look.f(12, c.owned()));
                 FontMetrics fm = g.getFontMetrics();
                 g.setColor(Look.c(c.owned() ? Look.text : Look.muted));

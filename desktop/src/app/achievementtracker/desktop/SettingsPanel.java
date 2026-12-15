@@ -351,7 +351,7 @@ final class SettingsPanel extends JPanel {
     private void shortcutsCard() {
         JPanel kb = card("Keyboard shortcuts", "");
         kb.add(row("Jump and search", Look.wrapped("Ctrl+K quick jump to any game or page\nCtrl+F search this page", 13, Look.muted)));
-        kb.add(row("Pages", Look.wrapped("Ctrl+1 to Ctrl+8 switch pages\nCtrl+, Settings", 13, Look.muted)));
+        kb.add(row("Pages", Look.wrapped("Ctrl+, Settings", 13, Look.muted)));
         kb.add(row("Update", Look.wrapped("F5 or Ctrl+R update now", 13, Look.muted)));
         kb.add(row("More", Look.wrapped("Right-click a card or a card's title for more", 13, Look.muted)));
         sec("app").add(kb);

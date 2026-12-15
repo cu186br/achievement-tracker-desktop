@@ -250,7 +250,8 @@ final class Radial extends JComponent {
             case "profile": gl = "user"; break;
             case "levels": gl = "ring"; break;
             case "library": gl = "gamepad"; break;
-            case "other": gl = "cards"; break;
+            case "other": gl = "tag"; break;
+            case "cards": gl = "cards"; break;
             case "social": gl = "chat"; break;
             default: break;
         }

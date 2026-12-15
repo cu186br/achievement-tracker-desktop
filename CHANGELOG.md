@@ -1216,3 +1216,9 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.78.1
 - **Trading cards page: missing cards are shown as faded card pictures** laid out in a grid, like the game's Cards tab, in the Close to done and Missing cards views. Each has its Market page button, and a click gives the closer look.
+
+### 1.79.0
+- **Trading cards is now its own page in the menu, as a collection book.** Each page is one game's set (owned cards in colour, missing ones faded), two pages open at a time. The arrow in the bottom-right corner of the right page turns forward and the one on the left page turns back. A set of more than eight cards carries on over the next page.
+- Buttons at the top: **All sets**, **Close to done** (hides every set missing 3 or more cards) and **Spare copies** (only games where you hold a card more than once, with a **+N** badge on each card that has spares; cards held once are dimmed).
+- The Ctrl+1 to Ctrl+9 page shortcuts are gone (there are ten pages now). The other shortcuts stay.
+- Other games has a new menu symbol so the two do not share one.

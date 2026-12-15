@@ -4,22 +4,34 @@ import app.achievementtracker.core.CardStats;
 import app.achievementtracker.core.Http;
 import app.achievementtracker.core.Store;
 import app.achievementtracker.core.SteamClient;
+import app.achievementtracker.core.ThemeMath;
 import app.achievementtracker.core.TradingCards;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The Trading cards page (under Library): your cards across every game. Games with drops still to come, sets that are close to done, spare copies to trade
- * and the cards you are missing, each with a button to its market page. It is worked out from the card list of each game; "Read my games" reads the ones not
- * read yet, slowly (one every second or two) so Steam does not turn the app away, and it can be stopped at any time.
+ * The Trading cards page: a collection book. Each page is one set (a game's cards, the ones you own in colour and the missing ones faded), two pages are open
+ * at a time, and the arrow in the bottom corner of the right page turns forward (the left page's turns back). Views: all sets, only the sets close to done
+ * (missing at most two cards), and spare copies (only games where you hold a card twice or more, with a badge showing how many spares). "Read my games"
+ * reads the games not read yet, slowly (one every second or two) so Steam does not turn the app away, and it can be stopped at any time.
  */
 final class CardsHubPanel extends JPanel {
+    private static final int PER_PAGE = 8, COLS = 4;
     private final Ctx ctx;
-    private String view = "drops";
+    private String view = "all";
+    private int spread;
     private volatile boolean reading;
     private volatile String progress = "";
+
+    /** One page of the book: a game and the cards on it (a long set carries on over the next page). */
+    private static final class Leaf {
+        CardStats.Row row;
+        List<TradingCards.Card> cards;
+        int part, parts;
+    }
 
     CardsHubPanel(Ctx ctx) {
         super(new BorderLayout());
@@ -28,48 +40,70 @@ final class CardsHubPanel extends JPanel {
         rebuild();
     }
 
+    private List<Leaf> leaves(List<CardStats.Row> rows) {
+        List<Leaf> out = new ArrayList<>();
+        for (CardStats.Row r : rows) {
+            if (view.equals("close") && r.missing > 2) continue;
+            if (view.equals("spare") && r.spares == 0) continue;
+            int parts = Math.max(1, (r.info.cards.size() + PER_PAGE - 1) / PER_PAGE);
+            for (int p = 0; p < parts; p++) {
+                Leaf l = new Leaf();
+                l.row = r;
+                l.part = p;
+                l.parts = parts;
+                l.cards = r.info.cards.subList(p * PER_PAGE, Math.min(r.info.cards.size(), (p + 1) * PER_PAGE));
+                out.add(l);
+            }
+        }
+        return out;
+    }
+
     void rebuild() {
         removeAll();
         final Store s = ctx.store();
         final List<CardStats.Row> rows = CardStats.rows(s);
         int[] sm = CardStats.summary(rows);
         final int left = CardStats.toRead(s, ctx.now()).size();
-
-        JPanel col = new JPanel(new BorderLayout(0, 12));
-        col.setBackground(Look.c(Look.bg));
-        col.setBorder(BorderFactory.createEmptyBorder(4, 4, 20, 14));
+        final List<Leaf> pages = leaves(rows);
+        int spreads = Math.max(1, (pages.size() + 1) / 2);
+        if (spread >= spreads) spread = spreads - 1;
+        if (spread < 0) spread = 0;
 
         JPanel head = new JPanel(new BorderLayout(10, 0));
         head.setOpaque(false);
-        String line = rows.isEmpty() ? "Read your games to see your cards here."
-            : sm[1] + " of " + sm[2] + " cards  \u00B7  " + sm[3] + " sets done  \u00B7  " + sm[4] + " spare  \u00B7  " + sm[5] + " drops to come";
+        int hidden = 0;
+        for (CardStats.Row r : rows) if (view.equals("close") ? r.missing > 2 : view.equals("spare") && r.spares == 0) hidden++;
+        String line = rows.isEmpty() ? "Read your games to fill the book."
+            : sm[1] + " of " + sm[2] + " cards  \u00B7  " + sm[3] + " sets done  \u00B7  " + sm[4] + " spare  \u00B7  " + sm[5] + " drops to come"
+              + (hidden > 0 ? "  \u00B7  " + hidden + " hidden" : "");
         head.add(Look.label(line, 13, Look.muted, false), BorderLayout.CENTER);
         JPanel acts = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         acts.setOpaque(false);
         if (!progress.isEmpty()) acts.add(Look.label(progress, 12, Look.muted, false));
         if (reading) acts.add(Look.button("Stop", false, e -> { reading = false; }));
-        else acts.add(Look.button(left > 0 ? "Read my games (" + left + ")" : "Read again", true, e -> startReading()));
+        else acts.add(Look.button(left > 0 ? "Read my games (" + left + ")" : "Read again", false, e -> startReading()));
         head.add(acts, BorderLayout.EAST);
 
         JPanel chips = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
         chips.setOpaque(false);
-        String[][] defs = {{"drops", "Drops left " + CardStats.dropsLeft(rows).size()}, {"close", "Close to done " + CardStats.closeToDone(rows, 2).size()},
-            {"spare", "Spare copies " + CardStats.withSpares(rows).size()}, {"missing", "Missing cards " + CardStats.withMissing(rows).size()}};
-        for (final String[] d : defs) chips.add(Look.button(d[1], view.equals(d[0]), e -> { view = d[0]; rebuild(); }));
+        String[][] defs = {{"all", "All sets"}, {"close", "Close to done"}, {"spare", "Spare copies"}};
+        for (final String[] d : defs) chips.add(Look.button(d[1], view.equals(d[0]), e -> { view = d[0]; spread = 0; rebuild(); }));
         JPanel top = new JPanel(new BorderLayout(0, 10));
         top.setOpaque(false);
         top.add(head, BorderLayout.NORTH);
         top.add(chips, BorderLayout.CENTER);
 
-        JPanel list = new JPanel();
-        list.setOpaque(false);
-        list.setLayout(new BoxLayout(list, BoxLayout.Y_AXIS));
-        List<CardStats.Row> shown = view.equals("drops") ? CardStats.dropsLeft(rows) : view.equals("close") ? CardStats.closeToDone(rows, 2)
-            : view.equals("spare") ? CardStats.withSpares(rows) : CardStats.withMissing(rows);
-        for (CardStats.Row r : shown) list.add(tile(s, r));
-        if (shown.isEmpty()) list.add(Look.wrapped(rows.isEmpty() ? "Nothing read yet. Use Read my games: it goes through your Steam games one by one." : view.equals("drops") ? "No card drops are waiting in the games read so far." : view.equals("close") ? "No set is within two cards of done." : view.equals("spare") ? "You do not hold spare copies of any card." : "No card is missing.", 13, Look.muted));
+        JPanel book = new JPanel(new GridLayout(1, 2, 0, 0));
+        book.setOpaque(false);
+        final int a = spread * 2;
+        book.add(page(s, a < pages.size() ? pages.get(a) : null, a + 1, spread > 0 ? -1 : 0, rows.isEmpty()));
+        book.add(page(s, a + 1 < pages.size() ? pages.get(a + 1) : null, a + 2, spread < spreads - 1 ? 1 : 0, false));
+
+        JPanel col = new JPanel(new BorderLayout(0, 12));
+        col.setBackground(Look.c(Look.bg));
+        col.setBorder(BorderFactory.createEmptyBorder(4, 4, 20, 14));
         col.add(top, BorderLayout.NORTH);
-        col.add(list, BorderLayout.CENTER);
+        col.add(book, BorderLayout.CENTER);
         JPanel hold = new JPanel(new BorderLayout());
         hold.setOpaque(false);
         hold.add(col, BorderLayout.NORTH);
@@ -78,39 +112,102 @@ final class CardsHubPanel extends JPanel {
         repaint();
     }
 
-    /** One game: its name (click to open it), what is true of it for this view, and where useful its cards. */
-    private JComponent tile(final Store s, final CardStats.Row r) {
-        Look.Card tile = new Look.Card(new BorderLayout(0, 8), 14);
-        JPanel top = new JPanel(new BorderLayout(10, 0));
-        top.setOpaque(false);
-        JLabel name = (JLabel) Look.label(r.name.isEmpty() ? "Game " + r.appid : r.name, 14, Look.text, true);
-        name.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        name.addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mouseClicked(java.awt.event.MouseEvent e) { GameInfo.show(ctx, r.appid, "steam"); } });
-        top.add(name, BorderLayout.CENTER);
-        String facts = r.owned + " of " + r.total + " cards";
-        if (view.equals("drops")) facts = r.info.drops + (r.info.drops == 1 ? " drop left" : " drops left") + "  \u00B7  " + facts;
-        else if (view.equals("close") || view.equals("missing")) facts = r.missing + " missing  \u00B7  " + facts;
-        else facts = r.spares + (r.spares == 1 ? " spare copy" : " spare copies") + "  \u00B7  " + facts;
-        top.add(Look.label(facts, 12, Look.muted, false), BorderLayout.EAST);
-        tile.add(top, BorderLayout.NORTH);
-        if (view.equals("close") || view.equals("missing")) {   // the missing cards, faded, laid out like the game's Cards tab
+    /** One page. turn is -1 for a back arrow (bottom left), 1 for a forward arrow (bottom right), 0 for none. */
+    private JComponent page(final Store s, final Leaf l, int number, final int turn, boolean nothingRead) {
+        final boolean left = turn <= 0 && number % 2 == 1;
+        Look.Card pg = new Look.Card(new BorderLayout(0, 8), 14);
+        pg.setBorder(BorderFactory.createEmptyBorder(8, 10, 6, 10));
+        if (l != null) {
+            final CardStats.Row r = l.row;
+            JPanel top = new JPanel(new BorderLayout(0, 2));
+            top.setOpaque(false);
+            JLabel name = (JLabel) Look.label((r.name.isEmpty() ? "Game " + r.appid : r.name) + (l.parts > 1 ? "  (" + (l.part + 1) + " of " + l.parts + ")" : ""), 15, Look.text, true);
+            name.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            name.setToolTipText("Open the game");
+            name.addMouseListener(new java.awt.event.MouseAdapter() { @Override public void mouseClicked(java.awt.event.MouseEvent e) { GameInfo.show(ctx, r.appid, "steam"); } });
+            String sub = view.equals("spare") ? r.spares + (r.spares == 1 ? " spare copy" : " spare copies") + " to trade"
+                : r.owned + " of " + r.total + " cards" + (r.missing > 0 ? "  \u00B7  " + r.missing + " missing" : "  \u00B7  complete")
+                  + (r.info.drops > 0 ? "  \u00B7  " + r.info.drops + (r.info.drops == 1 ? " drop left" : " drops left") : "");
+            top.add(name, BorderLayout.NORTH);
+            top.add(Look.label(sub, 12, Look.muted, false), BorderLayout.CENTER);
+            pg.add(top, BorderLayout.NORTH);
             java.util.Map<String, String> names = TradingCards.loadMarketNames(s, r.appid);
-            JPanel grid = new JPanel(new GridLayout(0, 6, 10, 10));
+            JPanel grid = new BookGrid(l.cards.size());
             grid.setOpaque(false);
-            for (TradingCards.Card c : r.missingCards) grid.add(CardsTab.cell(c, r.appid, names));
-            while (grid.getComponentCount() % 6 != 0) { JPanel pad = new JPanel(); pad.setOpaque(false); grid.add(pad); }
-            tile.add(grid, BorderLayout.CENTER);
-        } else if (view.equals("spare")) {
-            StringBuilder sb = new StringBuilder();
-            for (TradingCards.Card c : r.spareCards) sb.append(sb.length() > 0 ? ",  " : "").append(c.name).append(" \u00D7").append(c.copies);
-            tile.add(Look.wrapped(sb.toString(), 12, Look.muted), BorderLayout.CENTER);
+            for (TradingCards.Card c : l.cards) grid.add(CardsTab.cell(c, r.appid, names, view.equals("spare")));
+            while (grid.getComponentCount() % COLS != 0) { JPanel pad = new JPanel(); pad.setOpaque(false); grid.add(pad); }
+            pg.add(ProfilePanel.wrapClear(grid), BorderLayout.CENTER);
+        } else {
+            String msg = nothingRead ? "Nothing read yet. Use Read my games: it goes through your Steam games one by one."
+                : view.equals("close") ? "No more sets close to done." : view.equals("spare") ? "No more spare copies." : "No more sets.";
+            pg.add(Look.wrapped(msg, 13, Look.muted), BorderLayout.CENTER);
         }
-        JPanel row = new JPanel(new BorderLayout());
-        row.setOpaque(false);
-        row.setAlignmentX(LEFT_ALIGNMENT);
-        row.setBorder(BorderFactory.createEmptyBorder(0, 0, 8, 0));
-        row.add(tile, BorderLayout.CENTER);
-        return row;
+        JPanel foot = new JPanel(new BorderLayout());
+        foot.setOpaque(false);
+        JLabel num = (JLabel) Look.label(String.valueOf(number), 12, Look.muted, false);
+        num.setHorizontalAlignment(SwingConstants.CENTER);
+        foot.add(num, BorderLayout.CENTER);
+        if (turn != 0) {
+            JComponent arrow = new Arrow(turn < 0, () -> { spread += turn; rebuild(); });
+            foot.add(arrow, turn < 0 ? BorderLayout.WEST : BorderLayout.EAST);
+        } else {
+            JPanel gap = new JPanel();
+            gap.setOpaque(false);
+            gap.setPreferredSize(new Dimension(Math.round(34 * Look.scale), Math.round(34 * Look.scale)));
+            foot.add(gap, left ? BorderLayout.WEST : BorderLayout.EAST);
+        }
+        pg.add(foot, BorderLayout.SOUTH);
+        return pg;
+    }
+
+    /** The cards of one page: COLS to a row, each row as tall as a card needs at the width the page has. */
+    private static final class BookGrid extends JPanel {
+        private final int rows;
+        private int lastW;
+        BookGrid(int cards) {
+            super(new GridLayout(0, COLS, 8, 8));
+            rows = Math.max(1, (cards + COLS - 1) / COLS);
+            addComponentListener(new java.awt.event.ComponentAdapter() {
+                @Override public void componentResized(java.awt.event.ComponentEvent e) { if (getWidth() != lastW) { lastW = getWidth(); revalidate(); } }
+            });
+        }
+        @Override public Dimension getPreferredSize() {
+            int w = getWidth() > 0 ? getWidth() : Math.round(520 * Look.scale);
+            int col = (w - 8 * (COLS - 1)) / COLS, cw = Math.min(col - 8, Math.round(120 * Look.scale));
+            int cell = Math.round(cw * 1.3f) + Math.round(34 * Look.scale) + Math.round(28 * Look.scale);
+            return new Dimension(w, rows * cell + (rows - 1) * 8);
+        }
+        @Override public Dimension getMaximumSize() { return new Dimension(Short.MAX_VALUE, getPreferredSize().height); }
+    }
+
+    /** The round page-turn button in a bottom corner. */
+    private static final class Arrow extends JComponent {
+        private final boolean back;
+        private boolean hover;
+        Arrow(boolean back, final Runnable go) {
+            this.back = back;
+            setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            setToolTipText(back ? "Previous page" : "Next page");
+            addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override public void mouseClicked(java.awt.event.MouseEvent e) { go.run(); }
+                @Override public void mouseEntered(java.awt.event.MouseEvent e) { hover = true; repaint(); }
+                @Override public void mouseExited(java.awt.event.MouseEvent e) { hover = false; repaint(); }
+            });
+        }
+        @Override public Dimension getPreferredSize() { int d = Math.round(34 * Look.scale); return new Dimension(d, d); }
+        @Override protected void paintComponent(Graphics g0) {
+            Graphics2D g = (Graphics2D) g0.create();
+            Look.aa(g);
+            int d = Math.min(getWidth(), getHeight()) - 2, x = (getWidth() - d) / 2, y = (getHeight() - d) / 2;
+            g.setColor(Look.c(hover ? Look.acc : ThemeMath.mix(Look.card, Look.line, 0.5)));
+            g.fillOval(x, y, d, d);
+            g.setColor(hover ? Color.WHITE : Look.c(Look.text));
+            g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            float cx = x + d / 2f, cy = y + d / 2f, h = d * 0.2f, w = d * 0.12f;
+            float dir = back ? -1 : 1;
+            g.draw(new java.awt.geom.Path2D.Float() {{ moveTo(cx - dir * w, cy - h); lineTo(cx + dir * w, cy); lineTo(cx - dir * w, cy + h); }});
+            g.dispose();
+        }
     }
 
     /** Reads the games not read yet on a background thread: first your inventory (the exact market names), then each game's card page, one at a time. */

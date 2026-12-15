@@ -37,8 +37,8 @@ public final class DesktopApp implements Ctx {
     private static final String[] STATUSES = {"Auto", "Backlog", "Active", "Idle", "Completed"};
     private static final String[] FILTERS = {"All", "Active", "Idle", "Backlog", "Completed"};
     /** The sidebar: Library and Social each hold several pages, switched by buttons at the top of the page. */
-    private static final String[][] NAV = {{"profile", "Profile"}, {"extras", "Highlights"}, {"goals", "Goals"}, {"levels", "Levels"}, {"stats", "Statistics"}, {"library", "Library"}, {"other", "Other games"}, {"social", "Social"}, {"settings", "Settings"}};
-    private static final String[][] GROUPS = {{"library", "steam", "Steam", "retro", "RetroAchievements", "buy", "To buy", "favs", "Favourites", "cards", "Trading cards"}, {"social", "friends", "Friends", "chat", "Chat"}};
+    private static final String[][] NAV = {{"profile", "Profile"}, {"extras", "Highlights"}, {"goals", "Goals"}, {"levels", "Levels"}, {"stats", "Statistics"}, {"library", "Library"}, {"other", "Other games"}, {"cards", "Trading cards"}, {"social", "Social"}, {"settings", "Settings"}};
+    private static final String[][] GROUPS = {{"library", "steam", "Steam", "retro", "RetroAchievements", "buy", "To buy", "favs", "Favourites"}, {"social", "friends", "Friends", "chat", "Chat"}};
 
     /** The sidebar button a page belongs under (the page itself when it is not in a group). */
     private static String navOf(String pageId) {
@@ -333,7 +333,7 @@ public final class DesktopApp implements Ctx {
         final Runnable social = () -> show(resolve("social"), false);
         final Runnable home = () -> { show("settings", false); if (settingsPage != null) settingsPage.showHome(); };
         st.add(new Tour.Step("Welcome", "This tour points at each part of the program, one at a time: the pages, how to arrange your cards, your library and wishlist, goals, friends and every group of settings. Use Next and Back, the arrow keys, or press Esc to leave. You can start it again from Settings whenever you like.", profile, null));
-        st.add(new Tour.Step("The menu", "Every page lives here. Drag a button up or down to reorder them, and press Ctrl+1 to Ctrl+8 to jump to a page. Your level is always shown at the bottom.", profile, () -> radial != null ? radial : navBox, "Try it: click a page in the menu to open it. Next goes on with the tour."));
+        st.add(new Tour.Step("The menu", "Every page lives here. Drag a button up or down to reorder them. Your level is always shown at the bottom.", profile, () -> radial != null ? radial : navBox, "Try it: click a page in the menu to open it. Next goes on with the tour."));
         st.add(new Tour.Step("Profile", "Your player card with your level, XP bar and badges, and below it cards you arrange yourself: recently played, challenges, showcase, badges and goals.", profile, () -> content));
         st.add(new Tour.Step("Customising your cards", "Drag a card by its title to move it, and pull any edge or corner to resize it. Cards snap to the page edges and to each other and never overlap. Right-click a card to hide it or reset it.", profile, () -> content, "Try it: drag a card somewhere new. Reset layout puts everything back."));
         st.add(new Tour.Step("Manage cards", "Switch cards on and off here. A card you turn back on appears below the others. You can also add empty spacer cards to leave gaps wherever you want them.", profile, () -> buttonNamed("Manage cards"), "Try it: open Manage cards, switch a card off and on again."));
@@ -716,10 +716,6 @@ public final class DesktopApp implements Ctx {
         bind(im, am, KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F5, 0), "upd", () -> { if (!busy) startUpdate(false); });
         bind(im, am, KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_R, ctrl), "upd2", () -> { if (!busy) startUpdate(false); });
         bind(im, am, KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_COMMA, ctrl), "set", () -> show("settings"));
-        for (int i = 0; i < NAV.length && i < 9; i++) {
-            final int slot = i;
-            bind(im, am, KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_1 + i, ctrl), "page" + i, () -> show(resolve(navList.isEmpty() ? NAV[slot][0] : navList.get(slot).id)));
-        }
     }
 
     private static void bind(InputMap im, ActionMap am, KeyStroke k, String name, Runnable r) {
