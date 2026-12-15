@@ -102,10 +102,13 @@ final class CardsTab {
     }
 
     /** One card: its picture (dimmed when you do not own it), its name, its place in the set and how many copies you have. */
-    static JComponent cell(final TradingCards.Card c, final int appid, final java.util.Map<String, String> names) { return cell(c, appid, names, false); }
+    static JComponent cell(final TradingCards.Card c, final int appid, final java.util.Map<String, String> names) { return cell(c, appid, names, false, 120); }
 
     /** The same, with spare = true for the collection book's "Spare copies only" box: cards held once are dimmed (cards held more than once always carry a +N badge). */
-    static JComponent cell(final TradingCards.Card c, final int appid, final java.util.Map<String, String> names, final boolean spare) {
+    static JComponent cell(final TradingCards.Card c, final int appid, final java.util.Map<String, String> names, final boolean spare) { return cell(c, appid, names, spare, 120); }
+
+    /** The same, with the widest the card picture may be (in pixels at normal size): the binder uses smaller cards so three rows fit a page. */
+    static JComponent cell(final TradingCards.Card c, final int appid, final java.util.Map<String, String> names, final boolean spare, final int cap) {
         final JComponent[] self = new JComponent[1];
         final boolean[] hover = new boolean[1];
         self[0] = new JComponent() {
@@ -114,7 +117,7 @@ final class CardsTab {
                 Graphics2D g = (Graphics2D) g0.create();
                 Look.aa(g);
                 int w = getWidth(), textH = Math.round(34 * Look.scale);
-                int cw = Math.min(w - 8, Math.round(120 * Look.scale)), cx = (w - cw) / 2, ph = Math.round(cw * 1.3f);
+                int cw = Math.min(w - 8, Math.round(cap * Look.scale)), cx = (w - cw) / 2, ph = Math.round(cw * 1.3f);
                 Shape clip = new Look.RR(cx, 0, cw, ph, 8, 8);
                 g.setColor(Look.c(ThemeMath.mix(Look.card, Look.bg, 0.6)));
                 g.fill(clip);
@@ -175,7 +178,7 @@ final class CardsTab {
         self[0].setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         self[0].addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
             @Override public void mouseMoved(java.awt.event.MouseEvent e) {
-                int w = self[0].getWidth(), cw = Math.min(w - 8, Math.round(120 * Look.scale)), ph = Math.round(cw * 1.3f);
+                int w = self[0].getWidth(), cw = Math.min(w - 8, Math.round(cap * Look.scale)), ph = Math.round(cw * 1.3f);
                 boolean on = marketRect(w, ph, Math.round(34 * Look.scale)).contains(e.getPoint());
                 if (on != hover[0]) { hover[0] = on; self[0].repaint(); }
             }
@@ -186,7 +189,7 @@ final class CardsTab {
                 JRootPane rp = SwingUtilities.getRootPane(self[0]);
                 if (rp == null || !SwingUtilities.isLeftMouseButton(e)) return;
                 int w = self[0].getWidth();
-                int cw = Math.min(w - 8, Math.round(120 * Look.scale)), cx = (w - cw) / 2, ph = Math.round(cw * 1.3f);
+                int cw = Math.min(w - 8, Math.round(cap * Look.scale)), cx = (w - cw) / 2, ph = Math.round(cw * 1.3f);
                 if (marketRect(w, ph, Math.round(34 * Look.scale)).contains(e.getPoint())) { SteamLink.openPage(TradingCards.marketPage(appid, c.name, names)); return; }
                 Point at = SwingUtilities.convertPoint(self[0], cx, 0, rp.getLayeredPane());
                 Zoom.open(rp.getLayeredPane(), new Rectangle(at.x, at.y, cw, ph), c, appid, names);

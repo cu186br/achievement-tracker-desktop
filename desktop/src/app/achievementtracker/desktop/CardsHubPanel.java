@@ -19,7 +19,7 @@ import java.util.List;
  * reads the games not read yet, slowly (one every second or two) so Steam does not turn the app away, and it can be stopped at any time.
  */
 final class CardsHubPanel extends JPanel {
-    private static final int PER_PAGE = 8, COLS = 4;
+    private static final int PER_PAGE = 9, COLS = 3, CAP = 80;    // a binder page is 3 x 3 cards
     private final Ctx ctx;
     private String view = "all";
     private boolean spareOnly, collectedOnly;
@@ -67,6 +67,12 @@ final class CardsHubPanel extends JPanel {
         });
         Look.style(sortBox);
         Look.style(dirBox);
+        for (JComboBox<String> bx : java.util.Arrays.asList(viewBox, sortBox, dirBox)) {      // wide enough for the longest choice, so none is cut short
+            int w = 0;
+            FontMetrics fm = bx.getFontMetrics(bx.getFont());
+            for (int i = 0; i < bx.getItemCount(); i++) w = Math.max(w, fm.stringWidth(bx.getItemAt(i)));
+            bx.setPreferredSize(new Dimension(w + Math.round(52 * Look.scale), Math.round(34 * Look.scale)));
+        }
         sortBox.setToolTipText("What the games are ordered by");
         dirBox.setToolTipText("Descending: the most recent, the most hours or Z to A first. Ascending: the other way round.");
         try {
@@ -108,6 +114,22 @@ final class CardsHubPanel extends JPanel {
         getActionMap().put("bookBack", new AbstractAction() { @Override public void actionPerformed(java.awt.event.ActionEvent e) { turnKey(-1); } });
         getActionMap().put("bookNext", new AbstractAction() { @Override public void actionPerformed(java.awt.event.ActionEvent e) { turnKey(1); } });
         rebuild();
+    }
+
+    private long lastWheel;
+    private double wheelSum;
+
+    /** The mouse wheel over the book turns the page (down goes forward). Over the rest of the page, or by the scroll bar, it still scrolls. */
+    private void wheel(JComponent book, java.awt.event.MouseWheelEvent e) {
+        long now = System.currentTimeMillis();
+        wheelSum += e.getPreciseWheelRotation();
+        if (now - lastWheel < 180) { wheelSum = 0; return; }           // one page per flick, not a spin through the whole book
+        if (Math.abs(wheelSum) < 1) return;                            // a touchpad sends many small steps
+        int d = wheelSum > 0 ? 1 : -1;
+        wheelSum = 0;
+        lastWheel = now;
+        int to = Math.max(0, Math.min(spreads - 1, spread + d));
+        if (to != spread) { spread = to; rebuild(); }
     }
 
     /** Turns the page from the keyboard, unless the arrow was meant for a text box. */
@@ -226,6 +248,7 @@ final class CardsHubPanel extends JPanel {
             final int a = spread * 2;
             two.add(page(s, a < pages.size() ? pages.get(a) : null, a + 1, spread > 0 ? -1 : 0, rows.isEmpty()));
             two.add(page(s, a + 1 < pages.size() ? pages.get(a + 1) : null, a + 2, spread < spreads - 1 ? 1 : 0, false));
+            two.addMouseWheelListener(e -> wheel(two, e));
             book = two;
         }
 
@@ -263,9 +286,9 @@ final class CardsHubPanel extends JPanel {
             top.add(Look.label(sub, 12, Look.muted, false), BorderLayout.CENTER);
             pg.add(top, BorderLayout.NORTH);
             java.util.Map<String, String> names = TradingCards.loadMarketNames(s, r.appid);
-            JPanel grid = new BookGrid(l.cards.size(), COLS, 0);
+            JPanel grid = new BookGrid(l.cards.size(), COLS, 0, CAP);
             grid.setOpaque(false);
-            for (TradingCards.Card c : l.cards) grid.add(CardsTab.cell(c, r.appid, names, false));
+            for (TradingCards.Card c : l.cards) grid.add(CardsTab.cell(c, r.appid, names, false, CAP));
             while (grid.getComponentCount() % COLS != 0) { JPanel pad = new JPanel(); pad.setOpaque(false); grid.add(pad); }
             pg.add(ProfilePanel.wrapClear(grid), BorderLayout.CENTER);
         } else {
@@ -293,10 +316,11 @@ final class CardsHubPanel extends JPanel {
 
     /** The cards of one page: COLS to a row, each row as tall as a card needs at the width the page has. */
     private static final class BookGrid extends JPanel {
-        private final int rows, cols, extra;
+        private final int rows, cols, extra, cap;
         private int lastW;
-        BookGrid(int cards, int cols, int extra) {
+        BookGrid(int cards, int cols, int extra, int cap) {
             super(new GridLayout(0, cols, 8, 8));
+            this.cap = cap;
             this.cols = cols;
             this.extra = extra;
             rows = Math.max(1, (cards + cols - 1) / cols);
@@ -306,7 +330,7 @@ final class CardsHubPanel extends JPanel {
         }
         @Override public Dimension getPreferredSize() {
             int w = getWidth() > 0 ? getWidth() : Math.round(520 * Look.scale);
-            int col = (w - 8 * (cols - 1)) / cols, cw = Math.min(col - 8, Math.round(120 * Look.scale));
+            int col = (w - 8 * (cols - 1)) / cols, cw = Math.min(col - 8, Math.round(cap * Look.scale));
             int cell = Math.round(cw * 1.3f) + Math.round(34 * Look.scale) + Math.round(28 * Look.scale) + extra;
             return new Dimension(w, rows * cell + (rows - 1) * 8);
         }
@@ -384,7 +408,7 @@ final class CardsHubPanel extends JPanel {
         int n = 0;
         for (Leaf l : pages) n += l.cards.size();
         if (n == 0) return Look.wrapped(nothingRead ? "Nothing read yet. Use Read my games: it goes through your Steam games one by one." : !search.getText().trim().isEmpty() ? "Nothing matches your search." : spareOnly ? "No spare copies." : "No cards here.", 13, Look.muted);
-        JPanel grid = new BookGrid(n, cols, Math.round(20 * Look.scale));
+        JPanel grid = new BookGrid(n, cols, Math.round(20 * Look.scale), 120);
         grid.setOpaque(false);
         for (Leaf l : pages) {
             java.util.Map<String, String> names = TradingCards.loadMarketNames(s, l.row.appid);

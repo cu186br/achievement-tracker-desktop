@@ -1242,3 +1242,8 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.84.0
 - **Trading cards sorting reworked.** Two drop-downs: what to sort by (**Recently played**, **Name** or **Hours played**) and the direction (**Descending** or **Ascending**). The default is recently played, most recent first. Choosing Name switches the direction to Ascending (A to Z), and the other two to Descending; change the direction afterwards if you want it the other way. Both are remembered between runs.
+
+### 1.85.0
+- **The mouse wheel turns the pages of the binder** (scroll down for forward, up for back, one page per flick; a touchpad works too). It turns pages while the pointer is over the book; over the rest of the page it scrolls as before.
+- **The binder is a 3 x 3 grid per page** (nine cards a page; a set with more carries on over the next page). The cards on a binder page are a little smaller so three rows fit.
+- The Sort and View drop-downs are wide enough for their longest choice (they were clipping "Recently played" and "Descending").
