@@ -1,6 +1,6 @@
 # Maintainer: cu186br
 pkgname=achievement-tracker-bin
-pkgver=1.87.4
+pkgver=1.88.0
 pkgrel=1
 pkgdesc='Track Steam and RetroAchievements progress, levels, badges and friends (desktop app)'
 arch=('any')
@@ -11,12 +11,12 @@ optdepends=('libnotify: desktop notifications' 'steam: start games and see what 
 provides=('achievement-tracker')
 conflicts=('achievement-tracker')
 options=('!strip')
-source=("achievement-tracker-$pkgver.jar::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/c45389f51c56d1a211d33180250514273254ae7a/release/achievement-tracker.jar"
-        "achievement-tracker::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/c45389f51c56d1a211d33180250514273254ae7a/linux/achievement-tracker"
-        "achievement-tracker.desktop::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/c45389f51c56d1a211d33180250514273254ae7a/linux/achievement-tracker.desktop"
-        "achievement-tracker.png::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/c45389f51c56d1a211d33180250514273254ae7a/linux/achievement-tracker.png")
+source=("achievement-tracker-$pkgver.jar::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/d810480028e8c8a56acc1066b326c5c137e2f4c5/release/achievement-tracker.jar"
+        "achievement-tracker::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/d810480028e8c8a56acc1066b326c5c137e2f4c5/linux/achievement-tracker"
+        "achievement-tracker.desktop::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/d810480028e8c8a56acc1066b326c5c137e2f4c5/linux/achievement-tracker.desktop"
+        "achievement-tracker.png::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/d810480028e8c8a56acc1066b326c5c137e2f4c5/linux/achievement-tracker.png")
 noextract=("achievement-tracker-$pkgver.jar")
-sha256sums=('b56e40fd58461ea1543cd091c405f88c4ffdf15f80fa20a75480ea99aa2747f4'
+sha256sums=('f85f0c24e34055e6582c67294fc2e3ee87d7259236be7ca6c3c5fba7d7c07fc7'
             '80dedfcc98fa0c2b8d53e75fb51de3e425c2305571e7e97d1f9529b2596b5832'
             '7f8310fc2fd93fe479bc622ccee41cca69d4a2462dce816ee168ecd97e084074'
             '27004e7565ccdbf5bd642f394ac361e0ef47c8dc78d2e0befb4cd4cdfea3900c')
