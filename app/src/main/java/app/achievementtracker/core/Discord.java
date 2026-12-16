@@ -11,7 +11,7 @@ public final class Discord {
     private Discord() { }
 
     public static boolean looksLikeWebhook(String url) {
-        return url != null && url.trim().matches("https://(discord|discordapp)\\.com/api/webhooks/\\d+/[\\w-]+.*");
+        return url != null && url.trim().matches("https://(?:(?:canary|ptb)\\.)?(?:discord|discordapp)\\.com/api(?:/v\\d+)?/webhooks/\\d+/[\\w-]+.*");
     }
 
     /**

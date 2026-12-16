@@ -1271,3 +1271,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.88.0
 - Challenges like "Unlock X in Game Y": click the challenge to open that game on its Achievements tab with the achievement already searched for.
+
+### 1.88.1
+- Discord webhook links from Discord Canary and PTB (canary.discord.com, ptb.discord.com) and versioned links (/api/v10/webhooks) are accepted.
