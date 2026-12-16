@@ -29,6 +29,14 @@ final class GameInfo {
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("MMM d, yyyy");
 
     /** Opens the window for a Steam game (kind "steam", key = appid) or a RetroAchievements game (any other kind, key = game id). */
+    /** Opens the game on its Achievements tab with that achievement searched for, so it is the one in view. */
+    static void show(final Ctx ctx, final int key, final String kind, final String achievement) {
+        if (achievement != null && !achievement.isEmpty()) { startTab = "ach"; AchTab.preset = achievement; }
+        show(ctx, key, kind);
+    }
+
+    private static String startTab = "overview";
+
     static void show(final Ctx ctx, final int key, final String kind) {
         final Store store = ctx.store();
         final boolean steam = kind.equals("steam");
@@ -100,7 +108,9 @@ final class GameInfo {
                 bar.repaint();
             }
         };
-        open.accept("overview");
+        String first = startTab;
+        startTab = "overview";
+        open.accept(first);
         StoreInfo known = StoreInfo.cached(store, key);
         if (steam && tabs.size() == 4 && (known == null || (!known.cardsKnown && !known.fresh(System.currentTimeMillis())))) {      // not known yet: ask the store, and drop the tab if the game has no cards
             new SwingWorker<StoreInfo, Void>() {

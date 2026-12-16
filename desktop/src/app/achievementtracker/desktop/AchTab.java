@@ -47,6 +47,9 @@ final class AchTab {
     /** What a hidden achievement says until you look. */
     static final String HIDDEN_NOTE = "This achievement's details are hidden. To see them, look at the achievement info in Steam.";
 
+    /** An achievement name to search for as soon as the next tab is built (set by whatever sends you to a particular achievement). */
+    static String preset = "";
+
     static JComponent build(final Ctx ctx, final boolean steam, final int key, final String title) {
         final Store store = ctx.store();
         final int pinKey = steam ? key : -key;
@@ -143,6 +146,7 @@ final class AchTab {
             @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { go(); }
         });
         sorter.addActionListener(e -> { sort[0] = sorter.getSelectedIndex(); shown[0] = PAGE; redraw[0].run(); });
+        if (!preset.isEmpty()) { String p = preset; preset = ""; search.setText(p); }
 
         // ---- data: what is saved shows at once, then the full list is read from Steam
         rows.addAll(saved(store, steam, key));

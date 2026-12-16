@@ -1037,6 +1037,13 @@ final class ProfilePanel extends JPanel {
             r.setAlignmentX(LEFT_ALIGNMENT);
             r.setMaximumSize(new Dimension(Integer.MAX_VALUE, 62));
             JComponent t = new Look.Marquee((c.done ? "✓  " : "") + c.title, 13, c.done ? Look.acc : Look.text, true);
+            if ("pick".equals(c.kind) && !c.ach.isEmpty() && c.gameId > 0) {             // "Unlock X in game Y": click to see that game and achievement
+                t.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+                t.setToolTipText("Open " + c.ach + " in its game");
+                t.addMouseListener(new MouseAdapter() {
+                    @Override public void mouseClicked(MouseEvent e) { GameInfo.show(ctx, c.gameId, "steam", c.ach); }
+                });
+            }
             JLabel xp = Look.label("+" + c.xp + " XP", 12, c.done ? Look.acc : Look.muted, true);
             JPanel top = new JPanel(new BorderLayout(8, 0));
             top.setOpaque(false);

@@ -24,7 +24,7 @@ On the Profile page, **Challenges** has Daily, Weekly and Monthly tabs.
 
 - XP is paid once, after an update.
 - Challenges never ask for achievements that say "in X hours", "play X hours", daily rewards, days in a row, or finishing the game, and never for ones at 0.0%.
-- **Pick a game** challenge: the app picks a random game from your library and one random unearned achievement in it; unlock it to finish the challenge. Finishing games are weekly and monthly challenges.
+- **Pick a game** challenge: the app picks a random game from your library and one random unearned achievement in it; unlock it to finish the challenge. Click the challenge to open that game on its Achievements tab with the achievement searched for. Finishing games are weekly and monthly challenges.
 - Only **daily** challenges count towards your **streak**.
 - Weekly challenges can also ask you to play several different games, start games you have not played yet, be active on several different days, or earn a set amount of XP.
 - Finishing every challenge in a category pays a bonus: **+100** daily, **+300** weekly, **+800** monthly.
