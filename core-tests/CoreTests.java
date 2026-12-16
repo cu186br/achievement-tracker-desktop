@@ -633,6 +633,9 @@ public class CoreTests {
         check(Emulators.seconds(es, 9) == 120, "emulator time adds up");
         check(NowPlaying.parseVdf("\t\t\t\t\"RunningAppID\"\t\t\"1794680\"\n") == 1794680 && NowPlaying.parseVdf("\"RunningAppID\"\t\t\"0\"") == 0 && NowPlaying.parseVdf("nothing") == -1, "the running game is read from Steam's registry.vdf on Linux");
         check(NowPlaying.parseRegistry("    RunningAppID    REG_DWORD    0x1b8\r\n") == 440 && NowPlaying.parseRegistry("    RunningAppID    REG_DWORD    0x0") == 0 && NowPlaying.parseRegistry("nothing") == 0, "the running game is read from the Steam registry text");
+        check("Team Fortress 2".equals(NowPlaying.parseStoreName("{\"440\":{\"success\":true,\"data\":{\"type\":\"game\",\"name\":\"Team Fortress 2\",\"steam_appid\":440}}}", 440)) && NowPlaying.parseStoreName("{\"9\":{\"success\":false}}", 9).isEmpty() && "Portal 2".equals(NowPlaying.parseManifestName("\"AppState\"\n{\n\t\"appid\"\t\t\"620\"\n\t\"name\"\t\t\"Portal 2\"\n}")), "a game's name is read from the store answer and from Steam's install file");
+        NowPlaying.learn(es, 3164500, "Resident Evil Requiem");
+        check("Resident Evil Requiem".equals(NowPlaying.title(es, 3164500, "")) && "Resident Evil Requiem".equals(NowPlaying.title(es, 3164500, "App 3164500")) && "App 77".equals(NowPlaying.title(es, 77, "")), "a shared game shows its learned name, not its number");
         check(NowPlaying.tick(es, 440, "Team Fortress 2", 10, 1000) && NowPlaying.app(es) == 440 && !NowPlaying.tick(es, 440, "", 20, 1020) && NowPlaying.seconds(es, 440) == 20, "a started game is noticed and its time counted");
         check(Social.snapshot(es, 1000_000, 0).containsKey("playing"), "friends are told which game is running");
         check(NowPlaying.tick(es, 0, "", 20, 1040) && NowPlaying.app(es) == 0 && !Social.snapshot(es, 1000_000, 0).containsKey("playing"), "a closed game is noticed and no longer shared");

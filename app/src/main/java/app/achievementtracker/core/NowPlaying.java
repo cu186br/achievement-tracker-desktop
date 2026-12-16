@@ -11,11 +11,34 @@ public final class NowPlaying {
     /** Seconds this program has watched you play a game. */
     public static long seconds(Store s, int appid) { try { return Long.parseLong(s.pref("np_time_" + appid, "0")); } catch (NumberFormatException e) { return 0; } }
 
+    /** The game's name out of a store page answer ({"440":{"success":true,"data":{"name":"Team Fortress 2",...}}}), "" if there is none. */
+    public static String parseStoreName(String json, int appid) {
+        if (json == null) return "";
+        int at = json.indexOf("\"" + appid + "\"");
+        if (at < 0 || !json.substring(at).matches("(?s)^\"\\d+\"\\s*:\\s*\\{\\s*\"success\"\\s*:\\s*true.*")) return "";
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"").matcher(json.substring(at));
+        if (!m.find()) return "";
+        return m.group(1).replace("\\\"", "\"").replace("\\/", "/").replace("\\u2122", "\u2122").replace("\\u00ae", "\u00ae").replace("\\\\", "\\").trim();
+    }
+
+    /** The game's name out of a Steam appmanifest_N.acf file ("name"  "Portal 2"), "" if there is none. */
+    public static String parseManifestName(String acf) {
+        if (acf == null) return "";
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"name\"\\s+\"([^\"]*)\"").matcher(acf);
+        return m.find() ? m.group(1).trim() : "";
+    }
+
+    /** A name worked out earlier for a game that is not in your list (for example one shared with you by family sharing). */
+    public static String learned(Store s, int appid) { return s.pref("np_known_" + appid, ""); }
+    public static void learn(Store s, int appid, String name) { if (name != null && !name.isEmpty()) s.setPref("np_known_" + appid, name); }
+
     /** A name for the game: the one in your list, else the one Steam gave, else the number. */
     public static String title(Store s, int appid, String given) {
         Models.Game g = s.game(appid);
         if (g != null && g.name != null && !g.name.isEmpty()) return g.name;
-        return given != null && !given.isEmpty() ? given : "App " + appid;
+        if (given != null && !given.isEmpty() && !given.matches("App \\d+")) return given;
+        String k = learned(s, appid);
+        return k.isEmpty() ? "App " + appid : k;
     }
 
     /**

@@ -486,6 +486,8 @@ public final class DesktopApp implements Ctx {
                     lastApi = System.currentTimeMillis();
                 } catch (Exception ex) { lastApi = System.currentTimeMillis(); }
             }
+            if (id > 0 && name.isEmpty() && store.game(id) == null && app.achievementtracker.core.NowPlaying.learned(store, id).isEmpty())
+                app.achievementtracker.core.NowPlaying.learn(store, id, lookUpName(id));   // not in your list (family sharing, a free game): ask Steam what it is called
             final int found = id;
             final String nm = name;
             SwingUtilities.invokeLater(() -> {
@@ -503,6 +505,51 @@ public final class DesktopApp implements Ctx {
         }, "now-playing");
         t.setDaemon(true);
         t.start();
+    }
+
+    /** The name of a game that is not in your list: Steam's own install file on this computer first, then the public store page. "" if neither knows. */
+    private String lookUpName(int id) {
+        try {
+            java.util.List<java.io.File> dirs = new java.util.ArrayList<>();
+            String home = System.getProperty("user.home");
+            String os = System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT);
+            if (os.contains("win")) {
+                for (String pf : new String[]{"C:\\Program Files (x86)\\Steam", "C:\\Program Files\\Steam"}) dirs.add(new java.io.File(pf, "steamapps"));
+                try {
+                    Process p = new ProcessBuilder("reg", "query", "HKCU\\Software\\Valve\\Steam", "/v", "SteamPath").redirectErrorStream(true).start();
+                    String out = new String(p.getInputStream().readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+                    p.waitFor(5, java.util.concurrent.TimeUnit.SECONDS);
+                    java.util.regex.Matcher m = java.util.regex.Pattern.compile("SteamPath\\s+REG_SZ\\s+(.+)").matcher(out);
+                    if (m.find()) dirs.add(new java.io.File(m.group(1).trim(), "steamapps"));
+                } catch (Exception ex) { /* the usual folders are tried anyway */ }
+            } else {
+                for (String rel : new String[]{".steam/steam/steamapps", ".local/share/Steam/steamapps", ".var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps"}) dirs.add(new java.io.File(home, rel));
+            }
+            java.util.List<java.io.File> more = new java.util.ArrayList<>();
+            for (java.io.File d : dirs) {                      // other library folders Steam knows about
+                java.io.File lf = new java.io.File(d, "libraryfolders.vdf");
+                if (!lf.isFile()) continue;
+                java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"path\"\\s+\"([^\"]+)\"").matcher(new String(java.nio.file.Files.readAllBytes(lf.toPath()), java.nio.charset.StandardCharsets.UTF_8));
+                while (m.find()) more.add(new java.io.File(m.group(1).replace("\\\\", "\\"), "steamapps"));
+            }
+            dirs.addAll(more);
+            for (java.io.File d : dirs) {
+                java.io.File mf = new java.io.File(d, "appmanifest_" + id + ".acf");
+                if (!mf.isFile()) continue;
+                String n = app.achievementtracker.core.NowPlaying.parseManifestName(new String(java.nio.file.Files.readAllBytes(mf.toPath()), java.nio.charset.StandardCharsets.UTF_8));
+                if (!n.isEmpty()) return n;
+            }
+        } catch (Exception ex) { /* fall through to the store */ }
+        try {
+            java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL("https://store.steampowered.com/api/appdetails?appids=" + id + "&filters=basic").openConnection();
+            c.setConnectTimeout(8000);
+            c.setReadTimeout(10000);
+            c.setRequestProperty("User-Agent", "AchievementTracker-Desktop/1.0");
+            if (c.getResponseCode() == 200) {
+                try (java.io.InputStream in = c.getInputStream()) { return app.achievementtracker.core.NowPlaying.parseStoreName(new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8), id); }
+            }
+        } catch (Exception ex) { /* offline: the number is shown until it works */ }
+        return "";
     }
 
     private void watchTick() {
