@@ -1265,3 +1265,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.87.3
 - The RetroAchievements "Last played" post now uses the game's icon as its picture instead of the first in-game screenshot.
+
+### 1.87.4
+- The Recently played tiles for RetroAchievements games show the game icon (whole, on a darkened backdrop of itself) instead of the first in-game screenshot.

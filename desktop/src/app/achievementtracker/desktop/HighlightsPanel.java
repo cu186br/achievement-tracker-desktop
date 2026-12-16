@@ -713,10 +713,27 @@ final class HighlightsPanel extends JPanel {
                     g.fill(sh);
                     Graphics2D gi = (Graphics2D) g.create();
                     gi.clip(sh);
-                    String[] urls = gm.retro ? new String[]{app.achievementtracker.core.RaClient.mediaUrl(gm.banner.isEmpty() ? gm.icon : gm.banner), app.achievementtracker.core.RaClient.mediaUrl(gm.icon)} : SteamClient.bannerUrls(gm.id);
+                    boolean iconTile = gm.retro && !gm.icon.isEmpty();       // a retro game's icon is small and square: shown whole, not stretched over the tile
+                    String[] urls = gm.retro ? new String[]{app.achievementtracker.core.RaClient.mediaUrl(gm.icon.isEmpty() ? gm.banner : gm.icon), app.achievementtracker.core.RaClient.mediaUrl(gm.icon)} : SteamClient.bannerUrls(gm.id);
                     BufferedImage img = Images.first(urls, gm.retro ? -gm.id : gm.id, () -> later.restart());
-                    if (img != null) Images.cover(gi, img, x, 0, tw, th);
-                    gi.setPaint(new GradientPaint(0, th * 0.35f, new Color(0, 0, 0, 0), 0, th, new Color(0, 0, 0, 220)));
+                    if (iconTile) {
+                        gi.setColor(new Color(24, 26, 32));
+                        gi.fillRect(x, 0, tw, th);
+                        if (img != null) {
+                            Images.cover(gi, img, x, 0, tw, th);                  // the icon, blown up and darkened, as the backdrop
+                            gi.setColor(new Color(0, 0, 0, 170));
+                            gi.fillRect(x, 0, tw, th);
+                            int sz = Math.round(th * 0.52f), ix = x + (tw - sz) / 2, iy = Math.round(th * 0.12f);
+                            Graphics2D gz = (Graphics2D) gi.create();
+                            gz.clip(new Look.RR(ix, iy, sz, sz, 12, 12));
+                            gz.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+                            gz.drawImage(img, ix, iy, sz, sz, null);
+                            gz.dispose();
+                            gi.setColor(new Color(255, 255, 255, 70));
+                            gi.draw(new Look.RR(ix + 0.5f, iy + 0.5f, sz - 1, sz - 1, 12, 12));
+                        }
+                    } else if (img != null) Images.cover(gi, img, x, 0, tw, th);
+                    gi.setPaint(new GradientPaint(0, th * 0.35f, new Color(0, 0, 0, 0), 0, th, new Color(0, 0, 0, iconTile ? 150 : 220)));
                     gi.fillRect(x, 0, tw, th);
                     gi.dispose();
                     g.setFont(Look.f(13, true));
