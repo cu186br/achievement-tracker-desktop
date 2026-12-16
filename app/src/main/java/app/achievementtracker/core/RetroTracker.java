@@ -84,7 +84,7 @@ public final class RetroTracker {
                     u.hardcore = g.hardcore;
                     u.before = before;
                     u.lastPlayed = g.lastAward;
-                    if (!g.banner.isEmpty()) u.image = RaClient.mediaUrl(g.banner); else if (!g.icon.isEmpty()) u.image = RaClient.mediaUrl(g.icon);
+                    if (!g.icon.isEmpty()) u.image = RaClient.mediaUrl(g.icon); else if (!g.banner.isEmpty()) u.image = RaClient.mediaUrl(g.banner);   // the game icon, not a screenshot
                     res.newUnlocks.add(u);
                 }
                 if (!seen && lastRun > 0) {              // a game the app had not looked at yet (you started it since the last update): count what was earned since then
@@ -96,7 +96,7 @@ public final class RetroTracker {
                         u.hardcore = g.hardcore;
                         u.before = Math.max(0, g.collected - newCount);
                         u.lastPlayed = g.lastAward;
-                        if (!g.banner.isEmpty()) u.image = RaClient.mediaUrl(g.banner); else if (!g.icon.isEmpty()) u.image = RaClient.mediaUrl(g.icon);
+                        if (!g.icon.isEmpty()) u.image = RaClient.mediaUrl(g.icon); else if (!g.banner.isEmpty()) u.image = RaClient.mediaUrl(g.banner);   // the game icon, not a screenshot
                         res.newUnlocks.add(u);
                     }
                 }

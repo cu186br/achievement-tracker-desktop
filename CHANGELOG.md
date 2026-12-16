@@ -1262,3 +1262,6 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 
 ### 1.87.2
 - Playing now shows the real name for games that are not in your own list (family-shared games, free games), instead of "App 1234567". The name is taken from Steam's install file on this computer, else the public store page, and remembered.
+
+### 1.87.3
+- The RetroAchievements "Last played" post now uses the game's icon as its picture instead of the first in-game screenshot.
