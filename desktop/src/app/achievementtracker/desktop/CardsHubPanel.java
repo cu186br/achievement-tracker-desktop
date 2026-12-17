@@ -20,7 +20,11 @@ import java.util.List;
  * reads the games not read yet, slowly (one every second or two) so Steam does not turn the app away, and it can be stopped at any time.
  */
 final class CardsHubPanel extends JPanel {
-    private static final int PER_PAGE = 9, COLS = 3, CAP = 80;    // a binder page is 3 x 3 cards
+    private static final String[] SIZES = {"2 x 3", "3 x 3", "4 x 3", "4 x 4"};          // rows x cards per row on a binder page
+    private static final String[] SIZE_KEYS = {"2x3", "3x3", "4x3", "4x4"};
+    private int rows = 3, cols = 3, perPage = 9, cap = 80;              // the page size; taller pages get smaller cards so they stay readable
+    private final JComponent sizeLabel = Look.label("Page size", 12, Look.muted, false);
+    private final JComboBox<String> sizeBox = new JComboBox<>(SIZES);
     private final Ctx ctx;
     private String view = "all";
     private boolean spareOnly, collectedOnly;
@@ -69,9 +73,21 @@ final class CardsHubPanel extends JPanel {
             spread = 0;
             rebuild();
         });
+        applySize(ctx.store().pref("cards_grid", "3x3"));
+        Look.style(sizeBox);
+        sizeBox.setToolTipText("Rows \u00d7 cards per row on each binder page");
+        sizeBox.setSelectedIndex(java.util.Arrays.asList(SIZE_KEYS).indexOf(rows + "x" + cols));
+        sizeBox.addActionListener(e -> {
+            if (setting) return;
+            String key = SIZE_KEYS[Math.max(0, sizeBox.getSelectedIndex())];
+            ctx.store().setPref("cards_grid", key);
+            applySize(key);
+            spread = 0;
+            rebuild();
+        });
         Look.style(sortBox);
         Look.style(dirBox);
-        for (JComboBox<String> bx : java.util.Arrays.asList(viewBox, sortBox, dirBox)) {      // wide enough for the longest choice, so none is cut short
+        for (JComboBox<String> bx : java.util.Arrays.asList(viewBox, sizeBox, sortBox, dirBox)) {      // wide enough for the longest choice, so none is cut short
             int w = 0;
             FontMetrics fm = bx.getFontMetrics(bx.getFont());
             for (int i = 0; i < bx.getItemCount(); i++) w = Math.max(w, fm.stringWidth(bx.getItemAt(i)));
@@ -180,13 +196,13 @@ final class CardsHubPanel extends JPanel {
                 cards.add(c);
             }
             if (cards.isEmpty()) continue;
-            int parts = Math.max(1, (cards.size() + PER_PAGE - 1) / PER_PAGE);
+            int parts = Math.max(1, (cards.size() + perPage - 1) / perPage);
             for (int p = 0; p < parts; p++) {
                 Leaf l = new Leaf();
                 l.row = r;
                 l.part = p;
                 l.parts = parts;
-                l.cards = cards.subList(p * PER_PAGE, Math.min(cards.size(), (p + 1) * PER_PAGE));
+                l.cards = cards.subList(p * perPage, Math.min(cards.size(), (p + 1) * perPage));
                 out.add(l);
             }
         }
@@ -221,41 +237,22 @@ final class CardsHubPanel extends JPanel {
         else acts.add(Look.button(left > 0 ? "Read my games (" + left + ")" : "Read again", false, e -> startReading()));
         head.add(acts, BorderLayout.EAST);
 
-        JPanel chips = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
-        chips.setOpaque(false);
+        // every control in one flowing bar: on a wide window they sit in two rows, on a narrow one they wrap instead of being cut off
+        JPanel bar = new JPanel(new BadgesPanel.WrapLayout(FlowLayout.LEFT, 8, 6));
+        bar.setOpaque(false);
         String[][] defs = {{"all", "All sets"}, {"close", "Close to done"}};
-        for (final String[] d : defs) chips.add(Look.button(d[1], view.equals(d[0]), e -> { view = d[0]; spread = 0; rebuild(); }));
-        JPanel checks = new JPanel(new FlowLayout(FlowLayout.LEFT, 14, 0));
-        checks.setOpaque(false);
-        checks.add(collectedBox);
-        checks.add(spareBox);
-        JPanel find = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-        find.setOpaque(false);
-        find.add(Look.label("View", 12, Look.muted, false));
-        find.add(viewBox);
-        find.add(Look.label("Search", 12, Look.muted, false));
-        find.add(search);
-        JPanel row2 = new JPanel(new BorderLayout(10, 0));
-        row2.setOpaque(false);
-        row2.add(chips, BorderLayout.CENTER);
-        row2.add(find, BorderLayout.EAST);
+        for (final String[] d : defs) bar.add(Look.button(d[1], view.equals(d[0]), e -> { view = d[0]; spread = 0; rebuild(); }));
+        bar.add(group(Look.label("View", 12, Look.muted, false), viewBox));
+        JPanel sizeGroup = group(sizeLabel, sizeBox);
+        sizeGroup.setVisible(mode.equals("binder"));        // the page size only matters in the binder; a hidden group takes no room
+        bar.add(sizeGroup);
+        bar.add(group(Look.label("Search", 12, Look.muted, false), search));
+        bar.add(group(Look.label("Sort", 12, Look.muted, false), sortBox, dirBox));
+        bar.add(group(collectedBox, spareBox));
         JPanel top = new JPanel(new BorderLayout(0, 10));
         top.setOpaque(false);
         top.add(head, BorderLayout.NORTH);
-        JPanel lower = new JPanel(new BorderLayout(0, 6));
-        lower.setOpaque(false);
-        lower.add(row2, BorderLayout.NORTH);
-        JPanel sortRow = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-        sortRow.setOpaque(false);
-        sortRow.add(Look.label("Sort", 12, Look.muted, false));
-        sortRow.add(sortBox);
-        sortRow.add(dirBox);
-        JPanel under = new JPanel(new BorderLayout(10, 0));
-        under.setOpaque(false);
-        under.add(checks, BorderLayout.CENTER);
-        under.add(sortRow, BorderLayout.EAST);
-        lower.add(under, BorderLayout.CENTER);
-        top.add(lower, BorderLayout.CENTER);
+        top.add(bar, BorderLayout.CENTER);
 
         JComponent book;
         if (mode.equals("list")) book = listView(s, pages, rows.isEmpty());
@@ -308,10 +305,10 @@ final class CardsHubPanel extends JPanel {
             top.add(Look.label(sub, 12, Look.muted, false), BorderLayout.CENTER);
             pg.add(top, BorderLayout.NORTH);
             java.util.Map<String, String> names = TradingCards.loadMarketNames(s, r.appid);
-            JPanel grid = new BookGrid(PER_PAGE, COLS, 0, CAP);
+            JPanel grid = new BookGrid(perPage, cols, 0, cap);
             grid.setOpaque(false);
-            for (TradingCards.Card c : l.cards) grid.add(CardsTab.cell(c, r.appid, names, false, CAP));
-            while (grid.getComponentCount() < PER_PAGE) grid.add(new Silhouette());      // empty slots, so every page is a full 3 x 3
+            for (TradingCards.Card c : l.cards) grid.add(CardsTab.cell(c, r.appid, names, false, cap));
+            while (grid.getComponentCount() < perPage) grid.add(new Silhouette(cap));      // empty slots, so every page is full
             pg.add(ProfilePanel.wrapClear(grid), BorderLayout.CENTER);
         } else {
             String msg = nothingRead ? "Nothing read yet. Use Read my games: it goes through your Steam games one by one."
@@ -336,12 +333,31 @@ final class CardsHubPanel extends JPanel {
         return pg;
     }
 
+    /** A label and its control kept together, so a wrapping toolbar never separates them. */
+    private static JPanel group(JComponent... parts) {
+        JPanel g = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        g.setOpaque(false);
+        for (JComponent c : parts) g.add(c);
+        return g;
+    }
+
+    /** Sets rows, cols, perPage and the card size from a saved size ("2x3", "3x3", "4x3", "4x4"); anything else is 3x3. */
+    private void applySize(String key) {
+        if ("2x3".equals(key)) { rows = 2; cols = 3; cap = 110; }
+        else if ("4x3".equals(key)) { rows = 4; cols = 3; cap = 64; }
+        else if ("4x4".equals(key)) { rows = 4; cols = 4; cap = 64; }
+        else { rows = 3; cols = 3; cap = 80; }
+        perPage = rows * cols;
+    }
+
     /** An empty slot on a binder page: the outline of a card with nothing in it. */
     private static final class Silhouette extends JComponent {
+        private final int cap;
+        Silhouette(int cap) { this.cap = cap; }
         @Override protected void paintComponent(Graphics g0) {
             Graphics2D g = (Graphics2D) g0.create();
             Look.aa(g);
-            int w = getWidth(), cw = Math.min(w - 8, Math.round(CAP * Look.scale)), cx = (w - cw) / 2, ph = Math.round(cw * 1.3f);
+            int w = getWidth(), cw = Math.min(w - 8, Math.round(cap * Look.scale)), cx = (w - cw) / 2, ph = Math.round(cw * 1.3f);
             Shape clip = new Look.RR(cx, 0, cw, ph, 8, 8);
             g.setColor(Look.c(ThemeMath.mix(Look.card, Look.bg, 0.6)));
             g.fill(clip);
@@ -356,7 +372,7 @@ final class CardsHubPanel extends JPanel {
         }
     }
 
-    /** The cards of one page: COLS to a row, each row as tall as a card needs at the width the page has. */
+    /** The cards of one page: cols to a row, each row as tall as a card needs at the width the page has. */
     private static final class BookGrid extends JPanel {
         private final int rows, cols, extra, cap;
         private int lastW;
