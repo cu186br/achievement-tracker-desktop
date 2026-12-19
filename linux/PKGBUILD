@@ -1,6 +1,6 @@
 # Maintainer: cu186br
 pkgname=achievement-tracker-bin
-pkgver=1.89.1
+pkgver=1.89.2
 pkgrel=1
 pkgdesc='Track Steam and RetroAchievements progress, levels, badges and friends (desktop app)'
 arch=('any')
@@ -11,12 +11,12 @@ optdepends=('libnotify: desktop notifications' 'steam: start games and see what 
 provides=('achievement-tracker')
 conflicts=('achievement-tracker')
 options=('!strip')
-source=("achievement-tracker-$pkgver.jar::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/ddba1db68f45910f2c06f859d5003675958952a2/release/achievement-tracker.jar"
-        "achievement-tracker::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/ddba1db68f45910f2c06f859d5003675958952a2/linux/achievement-tracker"
-        "achievement-tracker.desktop::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/ddba1db68f45910f2c06f859d5003675958952a2/linux/achievement-tracker.desktop"
-        "achievement-tracker.png::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/ddba1db68f45910f2c06f859d5003675958952a2/linux/achievement-tracker.png")
+source=("achievement-tracker-$pkgver.jar::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/5cac6613cd4b4dcf0c03d4a8f1e187668bed881f/release/achievement-tracker.jar"
+        "achievement-tracker::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/5cac6613cd4b4dcf0c03d4a8f1e187668bed881f/linux/achievement-tracker"
+        "achievement-tracker.desktop::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/5cac6613cd4b4dcf0c03d4a8f1e187668bed881f/linux/achievement-tracker.desktop"
+        "achievement-tracker.png::https://raw.githubusercontent.com/cu186br/achievement-tracker-desktop/5cac6613cd4b4dcf0c03d4a8f1e187668bed881f/linux/achievement-tracker.png")
 noextract=("achievement-tracker-$pkgver.jar")
-sha256sums=('3b08cc52e2be13ee45007065a0c5514ebd6a20a00894e40f7212134931624ed6'
+sha256sums=('875786b4397c8230b960b77a20eff35be07260f51fe69fcd642de77f3361a048'
             '80dedfcc98fa0c2b8d53e75fb51de3e425c2305571e7e97d1f9529b2596b5832'
             '7f8310fc2fd93fe479bc622ccee41cca69d4a2462dce816ee168ecd97e084074'
             '27004e7565ccdbf5bd642f394ac361e0ef47c8dc78d2e0befb4cd4cdfea3900c')
