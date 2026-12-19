@@ -116,6 +116,8 @@
     "navIcons": {
       "profile": "assets/nav/profile.png",
       "extras": "assets/nav/extras.png",
+      "goals": "assets/nav/goals.png",
+      "cards": "assets/nav/cards.png",
       "levels": "assets/nav/levels.png",
       "stats": "assets/nav/stats.png",
       "library": "assets/nav/library.png",

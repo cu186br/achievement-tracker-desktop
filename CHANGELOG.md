@@ -1278,3 +1278,7 @@ Sounds: removed the warble at the end. The pad tones no longer drift in pitch or
 ### 1.89.0
 - Trading cards: a **Page size** drop-down in the Binder view (2 x 3, 3 x 3, 4 x 3, 4 x 4 cards per page; rows x cards per row). The card size follows the page size so taller pages stay readable. It is remembered (setting `cards_grid`) and hidden in List and Array views.
 - The Trading cards controls now wrap onto more lines on a narrow window instead of being cut off.
+
+### 1.89.1
+- Statistics: the weekly date under the Steam achievements per day chart no longer prints over the "today" label.
+- All themes that have menu icons (Windows 95, Windows 7, Windows XP, 16-bit, Summit, Balatro, Blue menu, Aurora) now have icons for Goals and Trading cards. Theme makers can set `goals` and `cards` in `navIcons`.

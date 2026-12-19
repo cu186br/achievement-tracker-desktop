@@ -54,7 +54,7 @@
     "sidebar": "",
     "cardBackground": "", "cardBackgroundMode": "cover", "cardBackgroundAlpha": 1,
     "cardFallback": "", "cardFrame": "", "cardFrameSlice": 16,
-    "logo": "", "navIcons": { "profile": "", "extras": "", "levels": "", "stats": "", "library": "", "other": "", "social": "", "settings": "" },
+    "logo": "", "navIcons": { "profile": "", "extras": "", "goals": "", "levels": "", "stats": "", "library": "", "other": "", "cards": "", "social": "", "settings": "" },
     "titleIcons": { "0": "", "1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "7": "", "8": "", "9": "" },
     "overlay": "", "overlayMode": "tile", "overlayAlpha": 1,
     "cursors": { "default": "", "hand": "", "text": "", "move": "", "wait": "" }, "cursorHotspots": { "default": [0, 0], "hand": [0, 0] },

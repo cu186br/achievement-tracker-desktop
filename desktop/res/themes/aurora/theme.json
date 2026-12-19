@@ -35,7 +35,9 @@
     "cardFrameSlice": 16,
     "logo": "assets/logo.png",
     "navIcons": {
-      "profile": "assets/nav/profile.png", "extras": "assets/nav/extras.png", "levels": "assets/nav/levels.png", "stats": "assets/nav/stats.png",
+      "profile": "assets/nav/profile.png", "extras": "assets/nav/extras.png",
+ "goals": "assets/nav/goals.png",
+ "cards": "assets/nav/cards.png", "levels": "assets/nav/levels.png", "stats": "assets/nav/stats.png",
       "library": "assets/nav/library.png", "other": "assets/nav/other.png", "social": "assets/nav/social.png", "settings": "assets/nav/settings.png"
     }
   }

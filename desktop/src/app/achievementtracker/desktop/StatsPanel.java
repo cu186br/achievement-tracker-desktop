@@ -222,7 +222,9 @@ final class StatsPanel extends JPanel {
                 g.setColor(Look.c(Look.muted));
                 for (int i = 0; i < n; i += 7) {                                  // a date every week, counted back from today
                     String t = today.minusDays(n - 1 - i).format(dfmt);
-                    g.drawString(t, Math.round(lx + i * (bw + gap)), getHeight() - 3);
+                    int tx = Math.round(lx + i * (bw + gap));
+                    if (tx + fm.stringWidth(t) + 8 > w - fm.stringWidth("today")) continue;   // too close to "today" at the right: leave it out instead of printing over it
+                    g.drawString(t, tx, getHeight() - 3);
                 }
                 String t = "today";
                 g.drawString(t, w - fm.stringWidth(t), getHeight() - 3);
