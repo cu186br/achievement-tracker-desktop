@@ -132,7 +132,7 @@ public class SkinTest {
         ok(dos != null && dos.sidebarImage != null && dos.sounds.size() == 3 && dos.frame.equals("double") && dos.bars.equals("blocks"), "DOS theme pieces load");
         Skin au = null;
         for (Skin k : Skins.all()) if (k.id.equals("aurora")) au = k;
-        ok(au != null && au.problems.isEmpty() && au.background != null && au.cardFrame != null && au.logo != null && au.navIcons.size() == 8 && au.cardOpacity < 1f, "Aurora Glass ships and loads: " + (au == null ? "" : au.problems));
+        ok(au != null && au.problems.isEmpty() && au.background != null && au.cardFrame != null && au.logo != null && au.navIcons.size() == 10 && au.cardOpacity < 1f, "Aurora Glass ships and loads: " + (au == null ? "" : au.problems));
         Skin dm = null;
         for (Skin k : Skins.all()) if (k.id.equals("dos-menu")) dm = k;
         ok(dm != null && dm.problems.isEmpty() && dm.sideAt.equals("top"), "DOS Menu Bar ships and has no problems: " + (dm == null ? "" : dm.problems));
